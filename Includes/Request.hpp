@@ -1,0 +1,32 @@
+#ifndef REQUEST_HPP
+#define REQUEST_HPP
+
+#include <iostream>
+#include <string>
+#include <sstream>
+#include <map>
+#include "../Includes/Parsing.hpp"
+
+
+class req {
+    public:
+        std::istringstream *iss_ptr;
+        req(std::string str);
+        ~req();
+        std::map<std::string, std::string> Header;
+        void status_error(std::string str);
+        void request_line(std::string line);
+        void contentFill(std::string req_line);
+        void fillMap(std::string str);
+        void contentCheck();
+        void GET();
+        void POST();
+        void DELETE();
+        std::string method;
+        std::string uri;
+        std::string http_version;
+        std::string status_code;
+        std::string ALLOWED_CHARS;
+};
+
+#endif
