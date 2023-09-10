@@ -18,6 +18,7 @@ class req {
         void request_line(std::string line);
         void contentFill(std::string req_line);
         void fillMap(std::string str);
+        void parse_uri();
         void contentCheck();
         void GET();
         void POST();
@@ -27,6 +28,10 @@ class req {
         std::string http_version;
         std::string status_code;
         std::string ALLOWED_CHARS;
+        std::string location;
+        std::string resource;
+        std::string query;
+        std::string fragment;
 };
 
 #endif

@@ -6,11 +6,13 @@
 /*   By: omi <omi@student.42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/30 01:42:40 by omi               #+#    #+#             */
-/*   Updated: 2023/09/10 03:40:19 by omi              ###   ########.fr       */
+/*   Updated: 2023/09/10 04:49:32 by omi              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../Includes/Request.hpp"
+#include "../Includes/Parsing.hpp"
+#include "../Includes/Response.hpp"
 
 req::req(std::string str){   
     request_line(str);
@@ -85,8 +87,11 @@ void req::contentCheck(){
         std::cout << "DELETING" << std::endl;
 }
 
+void req::parse_uri(){
+    //check if the uri exist in the location vector
+}
 void req::GET(){
-    // std::c 
+    parse_uri();
     //if the uri is not found in root get_requesed_respuce return 404
     //if uri is found get_resource_type return the type of the resource
     //if res is dir check if has '/' at the end if not return 301
