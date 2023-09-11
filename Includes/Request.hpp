@@ -6,6 +6,7 @@
 #include <sstream>
 #include <map>
 #include "../Includes/Parsing.hpp"
+#include "../Includes/Multiplexing.hpp"
 
 
 class req {

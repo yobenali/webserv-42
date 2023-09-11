@@ -127,9 +127,10 @@ void Multiplexing::Start(Servers &server, ClientBlock &client)
 					}
 					else {
 						//mehdi aji
+
 						char *buffer = new char[1024000];
 						recv(client.socket, buffer, 100000, 0);
-						std::cout << "buffer : " << buffer << std::endl;
+						req(req(buffer));
 					}
 				}
 				else if (fds[i].revents & POLLOUT)

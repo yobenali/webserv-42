@@ -1,6 +1,7 @@
 #ifndef MULTIPLEXING_HPP
 # define MULTIPLEXING_HPP
 #include "../Includes/Parsing.hpp"
+#include "../Includes/Request.hpp"
 #include <poll.h>
 
 class ClientBlock {
