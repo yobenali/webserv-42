@@ -12,5 +12,4 @@ class Response {
     
 }
 
-
 #endif

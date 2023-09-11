@@ -78,12 +78,13 @@ int Multiplexing::CreatSocket(const char* host, const char *port)
  		std::cerr << "listen() failed. (" << errno << ")" << std::endl;
  		exit(1);
  	}
+    setsockopt(socket_listen, SOL_SOCKET, SO_REUSEADDR, &optval, sizeof(optval));
 	fcntl(socket_listen, F_SETFL, O_NONBLOCK, FD_CLOEXEC);
 	std::cout << "Setting socket..." << std::endl;
-    setsockopt(socket_listen, SOL_SOCKET, SO_REUSEADDR, &optval, sizeof(optval));
 	AddSocket(socket_listen);
 	SetEvents(socket_listen, POLLIN);
 	fdSockets.push_back(socket_listen);
+	std::cout << "Socket created successfully" << std::endl;
 	return (socket_listen);
 }
 
@@ -105,15 +106,19 @@ void Multiplexing::Start(Servers &server, ClientBlock &client)
         // std::cout << ll[x].host << " " << ll[x].port << std::endl;
 		ll[x].sockfd = CreatSocket(ll[x].host.c_str(), ll[x].port.c_str());
 	}
+	std::cout << "Waiting for connection..." << std::endl;
 	while (1)
 	{
 		re = poll(fds, nfds, 1000);
+		// std::cout << re << std::endl;
 		if (re < 0)
 			continue ;
 		for (long unsigned int i = 0; i < nfds && re > 0; i++) {
 			if (fds[i].fd != -1 && fds[i].revents != 0){
+				//std::cout << re << std::endl;
 				if (fds[i].revents & POLLIN)
 				{
+				
 					if (CheckFds(fds[i].fd, server))
 					{
 						client.socket = accept(fds[i].fd, (struct sockaddr *) &(client.addr), &(client.addr_len));
@@ -122,6 +127,9 @@ void Multiplexing::Start(Servers &server, ClientBlock &client)
 					}
 					else {
 						//mehdi aji
+						char *buffer = new char[1024000];
+						recv(client.socket, buffer, 100000, 0);
+						std::cout << "buffer : " << buffer << std::endl;
 					}
 				}
 				else if (fds[i].revents & POLLOUT)

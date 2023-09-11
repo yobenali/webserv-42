@@ -6,13 +6,13 @@
 /*   By: omi <omi@student.42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/30 01:42:40 by omi               #+#    #+#             */
-/*   Updated: 2023/09/10 04:49:32 by omi              ###   ########.fr       */
+/*   Updated: 2023/09/10 18:28:54 by omi              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../Includes/Request.hpp"
 #include "../Includes/Parsing.hpp"
-#include "../Includes/Response.hpp"
+// #include "../Includes/Response.hpp"
 
 req::req(std::string str){   
     request_line(str);
