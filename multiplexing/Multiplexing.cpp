@@ -130,6 +130,7 @@ void Multiplexing::Start(Servers &server, ClientBlock &client)
 
 						char *buffer = new char[1024000];
 						recv(client.socket, buffer, 100000, 0);
+						// req(req(buffer, server));
 						req(req(buffer));
 					}
 				}

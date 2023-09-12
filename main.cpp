@@ -77,9 +77,9 @@ int main(int ac, char **av)
 		}
     }
     else {
-    std::string request = "GET /home/omi/Desktop/42/webserv/web-serv/tmp_loc/text.txt/ HTTP/1.1\r\nContent-Length: 473\r\nTransfer-Encoding: chunked\r\nHost: localhost\r\nUser-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/90.0.4430.212 Safari/537.36\r\nAccept: text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,/;q=0.8\r\nAccept-Language: en-US,en;q=0.9\r\nAuthorization: Bearer abcdef1234567890\r\nCache-Control: max-age=0\r\n\r\n";
-    req req(request);
-    std::cout << "method : " << req.method << std::endl;
+    // std::string request = "GET /home/omi/Desktop/42/webserv/web-serv/tmp_loc/text.txt/ HTTP/1.1\r\nContent-Length: 473\r\nTransfer-Encoding: chunked\r\nHost: localhost\r\nUser-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/90.0.4430.212 Safari/537.36\r\nAccept: text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,/;q=0.8\r\nAccept-Language: en-US,en;q=0.9\r\nAuthorization: Bearer abcdef1234567890\r\nCache-Control: max-age=0\r\n\r\n";
+    // req req(request);
+    // std::cout << "method : " << req.method << std::endl;
     std::cerr << "Invalid Input" << std::endl;}
     return 0;
 }

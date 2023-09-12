@@ -6,7 +6,7 @@
 /*   By: omi <omi@student.42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/30 01:42:40 by omi               #+#    #+#             */
-/*   Updated: 2023/09/10 18:28:54 by omi              ###   ########.fr       */
+/*   Updated: 2023/09/11 23:47:48 by omi              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,6 +88,10 @@ void req::contentCheck(){
 }
 
 void req::parse_uri(){
+    // ServerBlock Server_Block;
+    // std::vector<ServerBlock>::iterator it = ServerBlock->locations.begin(); 
+    // // ServerBlock Server_Block;
+    // std::cout << it->first << std::endl;
     //check if the uri exist in the location vector
 }
 void req::GET(){
