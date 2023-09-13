@@ -63,5 +63,6 @@ public:
 int	CheckFile(char** av);
 void CheckMethods(std::vector<std::string> &methods);
 void CheckCgi(std::vector<std::string> &tmpV);
+void CheckPages(std::vector<std::string> &tmp);
 
 #endif

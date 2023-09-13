@@ -114,6 +114,32 @@ std::vector<ServerBlock> Servers::getServers(void) const
 	return (this->server_list);
 }
 
+void CheckPages(std::vector<std::string> &tmp)
+{
+	for (long unsigned int i = 1; i < tmp.size() - 1; i++){
+		if (tmp[i] != "400" && tmp[i] != "403" && tmp[i] != "404" && tmp[i] != "501")
+		{
+			std::cerr << "Invalide Error Pages" << std::endl;
+			exit(1);
+		}
+	}
+	long unsigned int i = 1;
+	while (i < tmp.size() - 1)
+	{
+		long unsigned int j = i + 1;
+		while (j < tmp.size() - 1)
+		{
+			if (tmp[i] == tmp[j])
+			{
+				std::cerr << "Invalide Error Pages" << std::endl;
+				exit(1);
+			}
+			j++;
+		}
+		i++;
+	}
+}
+
 void CheckMethods(std::vector<std::string> &methods)
 {
 	long unsigned int i = 0;
@@ -359,6 +385,7 @@ void	Servers::Server_parsing(std::vector<std::string> &tmpV, Servers &server, Se
 						tmp.push_back(word);
 					}
 				}
+				CheckPages(tmp);
 				char *ptr;
 				long ntmp;
                 for (long unsigned int i = 0; i < tmp.size() - 1; i++){
