@@ -22,6 +22,7 @@ class req {
         void parse_uri();
         void contentCheck(ServerBlock &cur_server);
         void GET(ServerBlock &cur_server);
+        std::string check_type(ServerBlock &cur_server); 
         void POST();
         void DELETE();
         std::string method;

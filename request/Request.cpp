@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Request.cpp                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: omi <omi@student.42.fr>                    +#+  +:+       +#+        */
+/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/30 01:42:40 by omi               #+#    #+#             */
-/*   Updated: 2023/09/14 03:08:44 by omi              ###   ########.fr       */
+/*   Updated: 2023/09/14 19:04:54 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,6 +88,18 @@ void req::contentCheck(ServerBlock &cur_server){
         std::cout << "DELETING" << std::endl;
 }
 
+std::string req::check_type(ServerBlock &cur_server){
+    struct stat state
+    if (stat(this.uri.c_str(), &state) != 0)
+        return ("File Not Found");
+    else if (S_ISDIR(state.st_mode))
+        return ("Directory");
+    else if (S_ISREG(state.st_mode))
+        return ("File");
+    else
+        return ("Unknown");
+}
+
 void req::parse_uri(){
     // ServerBlock Server_Block;
     // std::vector<ServerBlock>::iterator it = ServerBlock->locations.begin(); 
@@ -97,6 +109,7 @@ void req::parse_uri(){
 }
 void req::GET(ServerBlock &cur_server){
     std::cout << cur_server.server_name << std::endl;
+    check_type(cur_server);
     parse_uri();
 
     //if the uri is not found in root get_requesed_respuce return 404

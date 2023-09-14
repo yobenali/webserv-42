@@ -109,7 +109,7 @@ void Multiplexing::Start(Servers &server, ClientBlock &client, ServerBlock &cur_
 	std::cout << "Waiting for connection..." << std::endl;
 	while (1)
 	{
-		re = poll(fds, nfds, 1000);
+		re = poll(fds, 1024, 1000);
 		// std::cout << re << std::endl;
 		if (re < 0)
 			continue ;
