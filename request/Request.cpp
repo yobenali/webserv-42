@@ -6,20 +6,21 @@
 /*   By: omi <omi@student.42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/30 01:42:40 by omi               #+#    #+#             */
-/*   Updated: 2023/09/11 23:47:48 by omi              ###   ########.fr       */
+/*   Updated: 2023/09/14 03:08:44 by omi              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../Includes/Request.hpp"
 #include "../Includes/Parsing.hpp"
+#include "../Includes/Multiplexing.hpp"
 // #include "../Includes/Response.hpp"
 
-req::req(std::string str){   
-    request_line(str);
+req::req(std::string str, ServerBlock &cur_server){   
+    request_line(str, cur_server);
     ALLOWED_CHARS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._~:/?#[]@!$&'()*+,;=%";
 }
 
-void req::request_line(std::string str){
+void req::request_line(std::string str, ServerBlock &cur_server){
     std::string line;
     std::istringstream iss(str);
     std::getline(iss, line);
@@ -27,10 +28,10 @@ void req::request_line(std::string str){
     this->uri = line.substr(line.find(" ") + 1, line.find(" ", line.find(" ") + 1) - line.find(" ") - 1);
     this->http_version = line.substr(line.find(" ", line.find(" ") + 1) + 1, line.find("\r\n") - line.find(" ", line.find(" ") + 1) - 1);
     std::cout<< "uri : " << this->uri << std::endl;
-    fillMap(str);
+    fillMap(str, cur_server);
 }
 
-void req::fillMap(std::string str){
+void req::fillMap(std::string str,ServerBlock &cur_server){
     std::string line;
     std::istringstream iss(str);
     std::getline(iss, line);
@@ -41,10 +42,10 @@ void req::fillMap(std::string str){
         this->Header.insert(std::pair<std::string, std::string>(key, value));
         }
     std::map<std::string, std::string>::iterator it;
-    for (it = this->Header.begin(); it != this->Header.end(); ++it) {
-        std::cout << "Key: " << it->first << " | Value: " << it->second << std::endl;
-    }
-    contentCheck();
+    // for (it = this->Header.begin(); it != this->Header.end(); ++it) {
+    //     std::cout << "Key: " << it->first << " | Value: " << it->second << std::endl;
+    // }
+    contentCheck(cur_server);
 
 }
 
@@ -57,7 +58,7 @@ void req::status_error(std::string str){
     std::cout << "status code: " << this->status_code << std::endl;
 }
 
-void req::contentCheck(){
+void req::contentCheck(ServerBlock &cur_server){
     std::map<std::string, std::string>::iterator it;
     std::cout << "uri length : " <<this->uri.length() << std::endl;
     for (unsigned long int i = 0; i < this->uri.length(); i++){
@@ -80,7 +81,7 @@ void req::contentCheck(){
     }
     //check if the location match the uri ()
     if(method == "GET")
-        GET();
+        GET(cur_server);
     else if(method == "POST")
         std::cout << "POSTING" << std::endl;
     else if(method == "DELETE")
@@ -94,8 +95,10 @@ void req::parse_uri(){
     // std::cout << it->first << std::endl;
     //check if the uri exist in the location vector
 }
-void req::GET(){
+void req::GET(ServerBlock &cur_server){
+    std::cout << cur_server.server_name << std::endl;
     parse_uri();
+
     //if the uri is not found in root get_requesed_respuce return 404
     //if uri is found get_resource_type return the type of the resource
     //if res is dir check if has '/' at the end if not return 301

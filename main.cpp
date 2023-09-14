@@ -33,7 +33,7 @@ int main(int ac, char **av)
                 tmpV.clear();
             }
         }
-        multiplexing.Start(server, client);
+        multiplexing.Start(server, client, cur_server);
         std::vector<ServerBlock> ll = server.server_list;
 		// for (int x = 0; x < ll.size(); x++){
         //     // std::cout << ll[x].host << " " << ll[x].port << std::endl;

@@ -98,7 +98,7 @@ bool Multiplexing::CheckFds(int fd, Servers &server)
 	return (false);
 }
 
-void Multiplexing::Start(Servers &server, ClientBlock &client)
+void Multiplexing::Start(Servers &server, ClientBlock &client, ServerBlock &cur_server)
 {
 	int re;
 	std::vector<ServerBlock> &ll = server.server_list;
@@ -131,11 +131,13 @@ void Multiplexing::Start(Servers &server, ClientBlock &client)
 						char *buffer = new char[1024000];
 						recv(client.socket, buffer, 100000, 0);
 						// req(req(buffer, server));
-						req(req(buffer));
+						std::cout << buffer << std::endl;
+						req(req(buffer,cur_server));
 					}
 				}
 				else if (fds[i].revents & POLLOUT)
 				{
+
 					
 				}
 			}	
