@@ -128,10 +128,12 @@ void Multiplexing::Start(Servers &server, ClientBlock &client, ServerBlock &cur_
 					else {
 						//mehdi aji
 
-						char *buffer = new char[1024000];
-						recv(client.socket, buffer, 100000, 0);
+						char *buffer = new char[10000];
+						recv(client.socket, buffer, 1000, 0);
+						if (recv(client.socket, buffer, 1000, 0) < 0)
+							exit(10);
 						// req(req(buffer, server));
-						std::cout << buffer << std::endl;
+						// std::cout << buffer << std::endl;
 						req(req(buffer,cur_server));
 					}
 				}

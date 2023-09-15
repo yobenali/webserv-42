@@ -6,7 +6,7 @@
 /*   By: omi <omi@student.42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/30 01:42:40 by omi               #+#    #+#             */
-/*   Updated: 2023/09/15 01:57:39 by omi              ###   ########.fr       */
+/*   Updated: 2023/09/15 05:47:29 by omi              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ void req::request_line(std::string str, ServerBlock &cur_server){
     this->method = line.substr(0, line.find(" "));
     this->uri = line.substr(line.find(" ") + 1, line.find(" ", line.find(" ") + 1) - line.find(" ") - 1);
     this->http_version = line.substr(line.find(" ", line.find(" ") + 1) + 1, line.find("\r\n") - line.find(" ", line.find(" ") + 1) - 1);
-    std::cout<< "uri : " << this->uri << std::endl;
+    // std::cout<< "uri : " << this->uri << std::endl;
     fillMap(str, cur_server);
 }
 
@@ -59,8 +59,9 @@ void req::status_error(std::string str){
 }
 
 void req::contentCheck(ServerBlock &cur_server){
+    // (void)cur_server;
     std::map<std::string, std::string>::iterator it;
-    std::cout << "uri length : " <<this->uri.length() << std::endl;
+    // std::cout << "uri length : " <<this->uri.length() << std::endl;
     for (unsigned long int i = 0; i < this->uri.length(); i++){
         if (this->ALLOWED_CHARS.find(this->uri[i]) != std::string::npos){
             status_error("400 Bad Request : URI contains bad character");
@@ -81,6 +82,7 @@ void req::contentCheck(ServerBlock &cur_server){
     }
     //check if the location match the uri ()
     if(method == "GET")
+        // std::cout << "GETTING" << std::endl;
         GET(cur_server);
     else if(method == "POST")
         std::cout << "POSTING" << std::endl;
@@ -103,16 +105,16 @@ std::string req::check_type(){
 std::string req::file_handler(std::string uri){
     //first we need to check if the location has cgi
     std::string path = uri;
+    this->file_content = "";
     std::string line;
     std::ifstream myfile(path.c_str());
-    if (myfile.is_open()){
-        while (getline(myfile, line)){
-            std::cout << line << std::endl;
-        }
-        myfile.close();
-    }
-    else
-        std::cout << "Unable to open file" << std::endl;
+    if (!myfile.is_open())
+        std::cerr << "Unable to open file" << std::endl;
+    std::ostringstream oss;
+    oss << myfile.rdbuf();
+    line = oss.str();
+    // std::cout << line << std::endl;
+    // std::cout << file_content << std::endl;
     return (line);
 }
 
@@ -126,7 +128,7 @@ std::string req::file_handler(std::string uri){
 // }
 void req::GET(ServerBlock &cur_server){
     std::cout << cur_server.server_name << std::endl;
-    std::cout << this->uri << std::endl;
+    // std::cout << this->uri << std::endl;
     check_type();
     if (check_type() == "File")
         file_handler(this->uri);
