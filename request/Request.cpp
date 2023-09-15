@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Request.cpp                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
+/*   By: omi <omi@student.42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/30 01:42:40 by omi               #+#    #+#             */
-/*   Updated: 2023/09/14 19:04:54 by marvin           ###   ########.fr       */
+/*   Updated: 2023/09/15 01:57:39 by omi              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,9 +88,9 @@ void req::contentCheck(ServerBlock &cur_server){
         std::cout << "DELETING" << std::endl;
 }
 
-std::string req::check_type(ServerBlock &cur_server){
-    struct stat state
-    if (stat(this.uri.c_str(), &state) != 0)
+std::string req::check_type(){
+    struct stat state;
+    if (stat(this->uri.c_str(), &state) != 0)
         return ("File Not Found");
     else if (S_ISDIR(state.st_mode))
         return ("Directory");
@@ -100,17 +100,38 @@ std::string req::check_type(ServerBlock &cur_server){
         return ("Unknown");
 }
 
-void req::parse_uri(){
-    // ServerBlock Server_Block;
-    // std::vector<ServerBlock>::iterator it = ServerBlock->locations.begin(); 
-    // // ServerBlock Server_Block;
-    // std::cout << it->first << std::endl;
-    //check if the uri exist in the location vector
+std::string req::file_handler(std::string uri){
+    //first we need to check if the location has cgi
+    std::string path = uri;
+    std::string line;
+    std::ifstream myfile(path.c_str());
+    if (myfile.is_open()){
+        while (getline(myfile, line)){
+            std::cout << line << std::endl;
+        }
+        myfile.close();
+    }
+    else
+        std::cout << "Unable to open file" << std::endl;
+    return (line);
 }
+
+// void req::parse_uri(){
+    
+//     // ServerBlock Server_Block;
+//     // std::vector<ServerBlock>::iterator it = ServerBlock->locations.begin(); 
+//     // // ServerBlock Server_Block;
+//     // std::cout << it->first << std::endl;
+//     //check if the uri exist in the location vector
+// }
 void req::GET(ServerBlock &cur_server){
     std::cout << cur_server.server_name << std::endl;
-    check_type(cur_server);
-    parse_uri();
+    std::cout << this->uri << std::endl;
+    check_type();
+    if (check_type() == "File")
+        file_handler(this->uri);
+    
+    // parse_uri();
 
     //if the uri is not found in root get_requesed_respuce return 404
     //if uri is found get_resource_type return the type of the resource

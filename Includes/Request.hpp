@@ -4,6 +4,8 @@
 #include <iostream>
 #include <string>
 #include <sstream>
+#include <sys/types.h>
+#include <sys/stat.h>
 #include <map>
 #include "../Includes/Parsing.hpp"
 #include "../Includes/Multiplexing.hpp"
@@ -22,7 +24,8 @@ class req {
         void parse_uri();
         void contentCheck(ServerBlock &cur_server);
         void GET(ServerBlock &cur_server);
-        std::string check_type(ServerBlock &cur_server); 
+        std::string check_type();
+        std::string file_handler(std::string path);
         void POST();
         void DELETE();
         std::string method;
@@ -34,6 +37,7 @@ class req {
         std::string resource;
         std::string query;
         std::string fragment;
+        std::string file_content;
 };
 
 #endif
