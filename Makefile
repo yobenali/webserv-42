@@ -1,6 +1,6 @@
 NAME = Webserv
 
-SRC = main.cpp parsing/ParsingConfig.cpp multiplexing/Multiplexing.cpp request/Request.cpp
+SRC = main.cpp parsing/ParsingConfig.cpp multiplexing/Multiplexing.cpp request/Request.cpp response/Response.cpp
 
 CC = g++
 

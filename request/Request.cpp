@@ -3,15 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   Request.cpp                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: omi <omi@student.42.fr>                    +#+  +:+       +#+        */
+/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/30 01:42:40 by omi               #+#    #+#             */
-/*   Updated: 2023/09/15 05:47:29 by omi              ###   ########.fr       */
+/*   Updated: 2023/09/16 00:28:13 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../Includes/Request.hpp"
 #include "../Includes/Parsing.hpp"
+#include "../Includes/Response.hpp"
 #include "../Includes/Multiplexing.hpp"
 // #include "../Includes/Response.hpp"
 
@@ -83,67 +84,15 @@ void req::contentCheck(ServerBlock &cur_server){
     //check if the location match the uri ()
     if(method == "GET")
         // std::cout << "GETTING" << std::endl;
-        GET(cur_server);
+        Response res(cur_server, *this);
     else if(method == "POST")
         std::cout << "POSTING" << std::endl;
     else if(method == "DELETE")
         std::cout << "DELETING" << std::endl;
 }
 
-std::string req::check_type(){
-    struct stat state;
-    if (stat(this->uri.c_str(), &state) != 0)
-        return ("File Not Found");
-    else if (S_ISDIR(state.st_mode))
-        return ("Directory");
-    else if (S_ISREG(state.st_mode))
-        return ("File");
-    else
-        return ("Unknown");
-}
 
-std::string req::file_handler(std::string uri){
-    //first we need to check if the location has cgi
-    std::string path = uri;
-    this->file_content = "";
-    std::string line;
-    std::ifstream myfile(path.c_str());
-    if (!myfile.is_open())
-        std::cerr << "Unable to open file" << std::endl;
-    std::ostringstream oss;
-    oss << myfile.rdbuf();
-    line = oss.str();
-    // std::cout << line << std::endl;
-    // std::cout << file_content << std::endl;
-    return (line);
-}
 
-// void req::parse_uri(){
-    
-//     // ServerBlock Server_Block;
-//     // std::vector<ServerBlock>::iterator it = ServerBlock->locations.begin(); 
-//     // // ServerBlock Server_Block;
-//     // std::cout << it->first << std::endl;
-//     //check if the uri exist in the location vector
-// }
-void req::GET(ServerBlock &cur_server){
-    std::cout << cur_server.server_name << std::endl;
-    // std::cout << this->uri << std::endl;
-    check_type();
-    if (check_type() == "File")
-        file_handler(this->uri);
-    
-    // parse_uri();
-
-    //if the uri is not found in root get_requesed_respuce return 404
-    //if uri is found get_resource_type return the type of the resource
-    //if res is dir check if has '/' at the end if not return 301
-    //if res is dir check if has index.html if not and autoindex is off then return 403 else return 200 with autoindex page
-    
-    //if res is file check if location has CGI 
-    
-    
-}
 
 req::~req(){
     // std::cout << "request destructor called" << std::endl;

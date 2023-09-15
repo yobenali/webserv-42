@@ -23,9 +23,10 @@ class req {
         void fillMap(std::string str, ServerBlock &cur_server);
         void parse_uri();
         void contentCheck(ServerBlock &cur_server);
-        void GET(ServerBlock &cur_server);
-        std::string check_type();
-        std::string file_handler(std::string path);
+        // void GET(ServerBlock &cur_server);
+        // std::string check_type();
+        // std::string file_handler(std::string path);
+        // std::string dir_handler(std::string uri);
         void POST();
         void DELETE();
         std::string method;
