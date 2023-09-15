@@ -87,7 +87,6 @@ ServerBlock::ServerBlock(const ServerBlock &obj)
 ServerBlock &ServerBlock::operator=(const ServerBlock &obj)
 {
 	this->sockfd = obj.sockfd;
-
 	this->listen_ports = obj.listen_ports;
 	this->port = obj.port;
 	this->server_name = obj.server_name;
@@ -117,7 +116,7 @@ std::vector<ServerBlock> Servers::getServers(void) const
 void CheckPages(std::vector<std::string> &tmp)
 {
 	for (long unsigned int i = 1; i < tmp.size() - 1; i++){
-		if (tmp[i] != "400" && tmp[i] != "403" && tmp[i] != "404" && tmp[i] != "501")
+		if (tmp[i] != "400" && tmp[i] != "403" && tmp[i] != "404" && tmp[i] != "501" && tmp[i] != "413")
 		{
 			std::cerr << "Invalide Error Pages" << std::endl;
 			exit(1);
@@ -147,33 +146,33 @@ void CheckMethods(std::vector<std::string> &methods)
 	bool post = false;
 	bool del = false;
 	if (methods.size() > 3){
-		std::cerr << "Error in methods 1" << std::endl;
+		std::cerr << "Error in methods" << std::endl;
 		std::exit(1);
 	}	
 	while (i < methods.size())
 	{
 		if (!(methods[i] == "GET") && !(methods[i] == "POST") && !(methods[i] == "DELETE")){
-			std::cerr << "Error in methods 2" << std::endl;
+			std::cerr << "Error in methods" << std::endl;
 			std::exit(1);
 		}
 
 		if (methods[i] == "GET"){
 			if (get) {
-				std::cerr << "Error in methods 3" << std::endl;
+				std::cerr << "Error in methods" << std::endl;
 				std::exit(1);
 			}
 			get = true;
 		}
 		else if (methods[i] == "POST"){
 			if (post) {
-				std::cerr << "Error in methods 4" << std::endl;
+				std::cerr << "Error in methods" << std::endl;
 				std::exit(1);
 			}
 			post = true;
 		}
 		else if (methods[i] == "DELETE") {
 			if (del){
-				std::cerr << "Error in methods 5" << std::endl;
+				std::cerr << "Error in methods" << std::endl;
 				std::exit(1);
 			}
 			del = true;
@@ -209,6 +208,10 @@ void    ServerBlock::Location_parsing(std::vector<std::string> &tmpS, ServerBloc
 	int nb;
 	while (p_it != l_it)
 	{
+		if (p_it->find("#") !=std::string::npos){
+			p_it++;
+			continue ;
+		}
 		if (p_it->find("location") != std::string::npos){
 			std::string location = "location";
 			std::string brackets;
@@ -333,24 +336,46 @@ void	Servers::Server_parsing(std::vector<std::string> &tmpV, Servers &server, Se
 	cur_server.sockfd = -1;
 	while (p_it != l_it)
 	{
+		if (p_it->find("#") !=std::string::npos){
+			p_it++;
+			continue ;
+		}
 		if (p_it->find("server {") != std::string::npos);
 		else if (p_it->find("listen") != std::string::npos){
-                std::string port = "listen";
-                long p_num;
-                std::istringstream listenStrem(*p_it);
-				std::stringstream ss;
-				listenStrem >> port >> p_num;
-				ss << p_num;
-				if (!listenStrem.good() || (p_num < 1024 || p_num > 65535)){
-					std::cerr << "Invalide config file" << std::endl;
-					exit(1);
+            long p_num;
+            std::string port = "listen";
+			std::vector<std::string> tmp;
+            std::istringstream listenStrem(*p_it);
+			while (std::getline(listenStrem, word, ' ')){
+				if (word == port)
+					continue ;
+				if (!word.empty())
+					tmp.push_back(word);
+			}
+			char *ptr;
+            for (long unsigned int i = 0; i < tmp.size() - 1; i++){
+				p_num = std::strtol(tmp[i].c_str(), &ptr, 10);
+				if (*ptr != '\0' || (p_num < 1024 && p_num > 65535)){
+					std::cerr << "Invalide listen port\n";
+					std::exit(1);	
 				}
-				// check if the string stream had an error while converting the 
-				// the port number and check the border of the possible 
-				// port numbers aka (from 0 to 65bla bla);
-                cur_server.listen_ports  = p_num;
-				cur_server.port = ss.str();
-
+				cur_server.listen_ports.push_back(p_num);
+			}
+			word = tmp[tmp.size() - 1];
+			nb = tmp[tmp.size() - 1].size() - 1;
+			if (word[nb] == ';'){
+				word = tmp[tmp.size() -1].erase(tmp[tmp.size() - 1].size() - 1);
+				p_num = std::strtol(word.c_str(), &ptr, 10);
+				if (*ptr != '\0' || (p_num < 1024 && p_num > 65535)){
+					std::cerr << "Invalide listen port\n";
+					std::exit(1);	
+				}
+				cur_server.listen_ports.push_back(p_num);
+			}
+            else {
+				std::cerr << "Invalide listen port\n";
+				std::exit(1);
+			}
         }
         else if (p_it->find("server_name") != std::string::npos){
                 std::string s_name = "server_name";

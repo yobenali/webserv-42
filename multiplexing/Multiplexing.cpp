@@ -102,8 +102,8 @@ void Multiplexing::Start(Servers &server, ClientBlock &client)
 	int re;
 	std::vector<ServerBlock> &ll = server.server_list;
 	for (long unsigned int x = 0; x < ll.size(); x++){
-        // std::cout << ll[x].host << " " << ll[x].port << std::endl;
-		ll[x].sockfd = CreatSocket(ll[x].host.c_str(), ll[x].port.c_str());
+		for (long unsigned int y = 0; y << ll[x].listen_ports.size(); y++)
+			ll[x].sockfd = CreatSocket(ll[x].host.c_str(), ll[x].port[y].c_str());
 	}
 	while (1)
 	{

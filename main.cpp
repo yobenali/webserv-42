@@ -7,7 +7,7 @@ int main(int ac, char **av)
 	Servers server;
 	ServerBlock cur_server;
     Multiplexing multiplexing;
-    ClientBlock client;
+    // ClientBlock client;
     std::vector<std::string> tmpV;
     if (ac == 2)
     {
@@ -33,7 +33,7 @@ int main(int ac, char **av)
                 tmpV.clear();
             }
         }
-        multiplexing.Start(server, client);
+        // multiplexing.Start(server, client);
         std::vector<ServerBlock> ll = server.server_list;
 		// for (int x = 0; x < ll.size(); x++){
         //     // std::cout << ll[x].host << " " << ll[x].port << std::endl;
@@ -42,7 +42,8 @@ int main(int ac, char **av)
         // 3 function of poll and allocate the arry (add, remove, setevent);
 		for(long unsigned int i = 0; i < ll.size(); i++)
 		{
-            std::cout << "port : " << ll[i].listen_ports << std::endl;
+            for (long unsigned int z = 0; z < ll[i].listen_ports.size(); z++)
+                std::cout << "port : " << ll[i].listen_ports[z] << std::endl;
             std::cout << "server_name : " << ll[i].server_name << std::endl;
             std::cout << "host : " << ll[i].host << std::endl;
             std::cout << "error path : " << ll[i].error_path << std::endl;
