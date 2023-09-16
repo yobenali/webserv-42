@@ -30,10 +30,12 @@ public:
 class ServerBlock {
 public:
     int sockfd;
-    std::vector<long> listen_ports;
-    std::vector<std::string> port;
+    int clientMsize;
+    int listen_ports;
+    std::string port;
     std::string server_name;
     std::string host;
+    std::string upload_path;
     std::string error_path;
     std::vector<int> error_page;
     std::vector<LocationBlock> locations;
