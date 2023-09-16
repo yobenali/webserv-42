@@ -92,13 +92,15 @@ bool Multiplexing::CheckFds(int fd, Servers &server)
 {
 	std::vector<ServerBlock> &ll = server.server_list;
 	for (long unsigned int i = 0; i < ll.size(); i++){
-		if (fd == ll[i].sockfd)
+		if (fd == ll[i].sockfd){
+			server.index_server = i;
 			return (true);
+		}
 	}
 	return (false);
 }
 
-void Multiplexing::Start(Servers &server, ClientBlock &client, ServerBlock &cur_server)
+void Multiplexing::Start(Servers &server, ClientBlock &client)
 {
 	int re;
 	std::vector<ServerBlock> &ll = server.server_list;
@@ -134,7 +136,7 @@ void Multiplexing::Start(Servers &server, ClientBlock &client, ServerBlock &cur_
 							exit(10);
 						// req(req(buffer, server));
 						// std::cout << buffer << std::endl;
-						req(req(buffer,cur_server));
+						req(req(buffer, server.server_list[server.index_server]));
 					}
 				}
 				else if (fds[i].revents & POLLOUT)

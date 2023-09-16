@@ -6,7 +6,7 @@
 /*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/10 04:45:48 by omi               #+#    #+#             */
-/*   Updated: 2023/09/16 07:31:13 by marvin           ###   ########.fr       */
+/*   Updated: 2023/09/17 04:15:02 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,40 @@ void Response::uri_fix(std::string &uri){
     // std::cout << uri << std::endl;
 }
 
+void Response::set_autoindex(std::string uri){
+    std::cout << "set_autoindex" << std::endl;
+    std::vector<std::string> directoryContents;
+    DIR* dir = opendir(uri.c_str());
+    if (dir == NULL) {
+        std::cerr << "Error opening directory." << std::endl;
+        return;
+    }
+
+    dirent* entry;
+    while ((entry = readdir(dir)) != NULL) {
+        directoryContents.push_back(entry->d_name);
+    }
+
+    closedir(dir);
+    std::string location = uri + "autoindex.html";
+    
+    std::ofstream outputFile(location.c_str());
+    if (!outputFile) {
+        std::cerr << "Error opening output file." << std::endl;
+        return;
+    }
+    // Generate HTML auto-index page
+    outputFile << "<html><head><title>Auto Index</title></head><body>" << std::endl;
+    outputFile << "<h1>Auto Index</h1>" << std::endl;
+    outputFile << "<ul>" << std::endl;
+    for (size_t i = 0; i < directoryContents.size(); ++i) { 
+        outputFile << "<li><a href=\"" << directoryContents[i] << "\">" << directoryContents[i] << "</a></li>" << std::endl;
+    }
+    outputFile << "</ul>" << std::endl;
+    outputFile << "</body></html>" << std::endl;
+    std::cout << outputFile << std::endl;
+}
+
 std::string Response::file_handler(std::string uri){
     //first we need to check if the location has cgi
     std::string path = uri;
@@ -51,10 +85,29 @@ void Response::dir_handler(std::string uri, ServerBlock &cur_server){
     (void) cur_server;
     if (uri[uri.length() - 1] != '/'){
         this->status_code = "301 Moved Permanently";  
+        uri += '/';
+        std::cout << "uri : " << uri << std::endl;
         std::cout << "301 Moved Permanently" << std::endl;      
         }
-    else if (uri[uri.length() - 1] == '/')
-        this->status_code = "200 OK";
+    if (uri[uri.length() - 1] == '/'){
+        DIR* dir = opendir(uri.c_str());
+        dirent* entry;
+        bool foundIndexHtml = false;
+        while ((entry = readdir(dir)) != NULL) {
+            if (std::strcmp(entry->d_name, "index.html") == 0) {
+                closedir(dir);
+                foundIndexHtml = true;
+                break;// Found index.html in the directory
+            }
+        }
+        // closedir(dir);
+        if (foundIndexHtml == true)
+            std::cout << "yay" << std::endl;
+        else if (foundIndexHtml == false)
+            set_autoindex(uri);
+    }
+        //check if dir has index.html
+        // this->status_code = "200 OK"; // Check if index.html exists
     else
         this->status_code = "404 Not Found";
 }
@@ -75,10 +128,10 @@ std::string Response::check_type(){
 void Response::loc_match(std::string uri, ServerBlock &cur_server) {
     this->index = 0;
     std::string location;
-    std::cout << "size : " << cur_server.loc_size << std::endl;
+    std::cout << "sizssse : " << cur_server.loc_size << std::endl;
     
-    while (this->index < cur_server.loc_size) {
-        location = cur_server.locations[2].path;
+    while (this->index < cur_server.locations.size()) {
+        location = cur_server.locations[this->index].path;
         std::cout << "location : " << location << std::endl;
         std::cout << "uri : " << uri << std::endl;
         
@@ -113,9 +166,10 @@ void Response::loc_match(std::string uri, ServerBlock &cur_server) {
 void Response::GET(ServerBlock &cur_server){
     // std::cout << "1st : size : " << cur_server.locations.size() << std::endl;
     // std::cout << cur_server.server_name << std::endl;
-    loc_match(this->uri, cur_server);
+    // loc_match(this->uri, cur_server);
+    // std::cout << "index : " << cur_server.server_name << std::endl;
     // std::cout << this->uri << std::endl;
-//    std::cout << check_type() << std::endl;
+    // std::cout << check_type() << std::endl;
     if (check_type() == "File")
        file_handler(this->uri);
     else if (check_type() == "Directory")

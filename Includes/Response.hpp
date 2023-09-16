@@ -1,6 +1,7 @@
 #ifndef RESPONSE_HPP
 #define RESPONSE_HPP
 
+#include <dirent.h>
 #include "../Includes/Request.hpp"
 #include "../Includes/Parsing.hpp"
 #include "../Includes/Multiplexing.hpp"
@@ -18,6 +19,7 @@ class Response {
     void GET(ServerBlock &cur_server);
     void uri_fix(std::string &uri);
     void dir_handler(std::string uri, ServerBlock &cur_server);
+    void set_autoindex(std::string uri);
 
     
 };

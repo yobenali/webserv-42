@@ -29,16 +29,17 @@ public:
 
 class ServerBlock {
 public:
-    long unsigned int loc_size;
     int sockfd;
-    long listen_ports;
+    int clientMsize;
+    int listen_ports;
+    unsigned long int loc_size;
     std::string port;
     std::string server_name;
     std::string host;
+    std::string upload_path;
     std::string error_path;
     std::vector<int> error_page;
     std::vector<LocationBlock> locations;
-
 
     ServerBlock() {};
     ServerBlock(const ServerBlock &obj);
@@ -49,6 +50,7 @@ public:
 
 class Servers {
 public:
+    int index_server;
     std::vector<ServerBlock> server_list;
 
     Servers() {};
@@ -64,5 +66,6 @@ public:
 int	CheckFile(char** av);
 void CheckMethods(std::vector<std::string> &methods);
 void CheckCgi(std::vector<std::string> &tmpV);
+void CheckPages(std::vector<std::string> &tmp);
 
 #endif

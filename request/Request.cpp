@@ -6,7 +6,7 @@
 /*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/30 01:42:40 by omi               #+#    #+#             */
-/*   Updated: 2023/09/16 04:59:28 by marvin           ###   ########.fr       */
+/*   Updated: 2023/09/17 03:05:05 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@
 
 req::req(std::string str, ServerBlock &cur_server){   
     request_line(str, cur_server);
+    // std::cout << "size :::: " << cur_server.locations.size() << std::endl;
     ALLOWED_CHARS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._~:/?#[]@!$&'()*+,;=%";
 }
 
@@ -77,7 +78,7 @@ void req::contentCheck(ServerBlock &cur_server){
         else if (it->first == "Content-Length" && it->second.length() > 2048)
             status_error("414 URI Too Long");
         else if(it->second != "chunked\r" || (this->method != "GET" && this->method != "POST" && this->method != "DELETE")){
-            status_error("501 Not Implemented");
+            // status_error("501 Not Implemented");
               break;
         }
     }
