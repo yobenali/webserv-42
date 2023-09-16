@@ -6,7 +6,7 @@
 /*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/10 04:45:48 by omi               #+#    #+#             */
-/*   Updated: 2023/09/16 05:57:29 by marvin           ###   ########.fr       */
+/*   Updated: 2023/09/16 07:23:47 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@
 Response::Response(ServerBlock &cur_server, req &request){
     this->uri = request.uri;
     // std::cout << this->uri << std::endl;
-    uri_fix(this->uri);
+    // uri_fix(this->uri);
     GET(cur_server);   
 }
 
@@ -72,24 +72,42 @@ std::string Response::check_type(){
         return ("Unknown");
 }
 
-void Response::loc_match(std::string uri, ServerBlock &cur_server){
+void Response::loc_match(std::string uri, ServerBlock &cur_server) {
     this->index = 0;
     std::string location;
     std::cout << "size : " << cur_server.loc_size << std::endl;
-    // std::cout << "empty : " << cur_server.locations.empty() << std::endl;
-    while (this->index < cur_server.loc_size){
-        location = cur_server.locations[this->index].path;
-            std::cout << "LOCA : " << location << std::endl;
+    
+    while (this->index < cur_server.loc_size) {
+        location = cur_server.locations[2].path;
+        std::cout << "location : " << location << std::endl;
+        std::cout << "uri : " << uri << std::endl;
         
-        if (uri.find(location) != std::string::npos){
-            // std::cout << "index : " << this->index << std::endl;
-            std::cout << "CORRECT LOCA : " << location << std::endl;
-
-            std::cout << "location found" << std::endl;
+        // Check if the uri and location completely match
+        if (uri == location) {
+            std::cout << "Exact match found: " << location << std::endl;
             break;
         }
+        
+        // Check if the uri starts with the location
+        else if (uri.find(location) == 0) {
+            std::cout << "Partial match found: " << location << std::endl;
+            break;
+        }
+        
+        // Remove the last path segment from the uri and try again
+        size_t lastSlashPos = uri.rfind('/');
+        if (lastSlashPos != std::string::npos) {
+            uri = uri.substr(0, lastSlashPos);
+        } else {
+            // No more path segments to remove, set uri to "/"
+            uri = "/";
+        }
+        
         this->index++;
     }
+    
+    // If the loop completes without finding a match, uri is set to "/"
+    
     // std::cout << "location not found" << std::endl;
 }
 void Response::GET(ServerBlock &cur_server){
