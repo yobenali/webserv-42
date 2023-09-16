@@ -6,7 +6,7 @@
 /*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/30 01:42:40 by omi               #+#    #+#             */
-/*   Updated: 2023/09/16 00:28:13 by marvin           ###   ########.fr       */
+/*   Updated: 2023/09/16 04:59:28 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,6 +84,7 @@ void req::contentCheck(ServerBlock &cur_server){
     //check if the location match the uri ()
     if(method == "GET")
         // std::cout << "GETTING" << std::endl;
+
         Response res(cur_server, *this);
     else if(method == "POST")
         std::cout << "POSTING" << std::endl;

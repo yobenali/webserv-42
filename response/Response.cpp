@@ -6,7 +6,7 @@
 /*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/10 04:45:48 by omi               #+#    #+#             */
-/*   Updated: 2023/09/16 04:32:55 by marvin           ###   ########.fr       */
+/*   Updated: 2023/09/16 05:57:29 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ void Response::uri_fix(std::string &uri){
         uri.erase(0, 1);
     if (uri[uri.length() - 1] == '/')
         uri.erase(uri.length() - 1, 1);
-    std::cout << uri << std::endl;
+    // std::cout << uri << std::endl;
 }
 
 std::string Response::file_handler(std::string uri){
@@ -75,11 +75,16 @@ std::string Response::check_type(){
 void Response::loc_match(std::string uri, ServerBlock &cur_server){
     this->index = 0;
     std::string location;
-    std::cout << "zise : " << cur_server.locations.size() << std::endl;
-    while (this->index <= cur_server.locations.size()){
-        location = cur_server.locations[2].index;
-        std::cout << "LOCA : " << location << std::endl;
+    std::cout << "size : " << cur_server.loc_size << std::endl;
+    // std::cout << "empty : " << cur_server.locations.empty() << std::endl;
+    while (this->index < cur_server.loc_size){
+        location = cur_server.locations[this->index].path;
+            std::cout << "LOCA : " << location << std::endl;
+        
         if (uri.find(location) != std::string::npos){
+            // std::cout << "index : " << this->index << std::endl;
+            std::cout << "CORRECT LOCA : " << location << std::endl;
+
             std::cout << "location found" << std::endl;
             break;
         }
@@ -88,6 +93,7 @@ void Response::loc_match(std::string uri, ServerBlock &cur_server){
     // std::cout << "location not found" << std::endl;
 }
 void Response::GET(ServerBlock &cur_server){
+    // std::cout << "1st : size : " << cur_server.locations.size() << std::endl;
     // std::cout << cur_server.server_name << std::endl;
     loc_match(this->uri, cur_server);
     // std::cout << this->uri << std::endl;

@@ -29,6 +29,7 @@ public:
 
 class ServerBlock {
 public:
+    long unsigned int loc_size;
     int sockfd;
     long listen_ports;
     std::string port;

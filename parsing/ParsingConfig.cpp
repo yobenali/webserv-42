@@ -295,6 +295,7 @@ void    ServerBlock::Location_parsing(std::vector<std::string> &tmpS, ServerBloc
 	}
 	cur_server.locations.push_back(cur_location);
 	cur_location.methods.clear();
+
 }
 
 void	Servers::Server_parsing(std::vector<std::string> &tmpV, Servers &server, ServerBlock &cur_server)
@@ -399,6 +400,7 @@ void	Servers::Server_parsing(std::vector<std::string> &tmpV, Servers &server, Se
 			}
 		}
 		p_it++;
+		cur_server.loc_size = cur_server.locations.size();
     }
 	std::vector<ServerBlock> sl = server.server_list;
 	for (long unsigned int i = 0; i < sl.size(); i++)
