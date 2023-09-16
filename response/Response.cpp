@@ -6,7 +6,7 @@
 /*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/10 04:45:48 by omi               #+#    #+#             */
-/*   Updated: 2023/09/16 07:23:47 by marvin           ###   ########.fr       */
+/*   Updated: 2023/09/16 07:31:13 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -136,5 +136,5 @@ void Response::GET(ServerBlock &cur_server){
 }
 
 Response::~Response(){
-    std::cout << "Response destructor called" << std::endl;
+    std::cout << "Responsse destructor called" << std::endl;
 }
