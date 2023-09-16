@@ -6,7 +6,7 @@
 /*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/10 04:45:48 by omi               #+#    #+#             */
-/*   Updated: 2023/09/16 00:39:42 by marvin           ###   ########.fr       */
+/*   Updated: 2023/09/16 04:32:55 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,9 +19,17 @@
 
 Response::Response(ServerBlock &cur_server, req &request){
     this->uri = request.uri;
-    std::cout << "Response constructor called" << std::endl;
-    // (void) request;
+    // std::cout << this->uri << std::endl;
+    uri_fix(this->uri);
     GET(cur_server);   
+}
+
+void Response::uri_fix(std::string &uri){
+    if (uri[0] == '/')
+        uri.erase(0, 1);
+    if (uri[uri.length() - 1] == '/')
+        uri.erase(uri.length() - 1, 1);
+    std::cout << uri << std::endl;
 }
 
 std::string Response::file_handler(std::string uri){
@@ -39,17 +47,21 @@ std::string Response::file_handler(std::string uri){
     // std::cout << file_content << std::endl;
     return (line);
 }
-std::string Response::dir_handler(std::string uri){
-    if (uri[uri.length() - 1] != '/')
-        return ("301 Moved Permanently");
+void Response::dir_handler(std::string uri, ServerBlock &cur_server){
+    (void) cur_server;
+    if (uri[uri.length() - 1] != '/'){
+        this->status_code = "301 Moved Permanently";  
+        std::cout << "301 Moved Permanently" << std::endl;      
+        }
     else if (uri[uri.length() - 1] == '/')
-        return ("200 OK");
+        this->status_code = "200 OK";
     else
-        return ("403 Forbidden");
+        this->status_code = "404 Not Found";
 }
 
 std::string Response::check_type(){
     struct stat state;
+    // std::cout << stat(this->uri.c_str(), &state) << std::endl;
     if (stat(this->uri.c_str(), &state) != 0)
         return ("File Not Found");
     else if (S_ISDIR(state.st_mode))
@@ -60,14 +72,30 @@ std::string Response::check_type(){
         return ("Unknown");
 }
 
+void Response::loc_match(std::string uri, ServerBlock &cur_server){
+    this->index = 0;
+    std::string location;
+    std::cout << "zise : " << cur_server.locations.size() << std::endl;
+    while (this->index <= cur_server.locations.size()){
+        location = cur_server.locations[2].index;
+        std::cout << "LOCA : " << location << std::endl;
+        if (uri.find(location) != std::string::npos){
+            std::cout << "location found" << std::endl;
+            break;
+        }
+        this->index++;
+    }
+    // std::cout << "location not found" << std::endl;
+}
 void Response::GET(ServerBlock &cur_server){
-    std::cout << cur_server.server_name << std::endl;
+    // std::cout << cur_server.server_name << std::endl;
+    loc_match(this->uri, cur_server);
     // std::cout << this->uri << std::endl;
-    check_type();
+//    std::cout << check_type() << std::endl;
     if (check_type() == "File")
-       std::cout << file_handler(this->uri) << std::endl;
+       file_handler(this->uri);
     else if (check_type() == "Directory")
-       std::cout << dir_handler(this->uri) << std::endl;
+      dir_handler(this->uri, cur_server);
     else
         std::cout << "File Not Found" << std::endl;
     
