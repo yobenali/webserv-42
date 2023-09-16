@@ -6,7 +6,7 @@
 /*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/10 04:45:48 by omi               #+#    #+#             */
-/*   Updated: 2023/09/17 04:15:02 by marvin           ###   ########.fr       */
+/*   Updated: 2023/09/17 04:45:33 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -166,7 +166,7 @@ void Response::loc_match(std::string uri, ServerBlock &cur_server) {
 void Response::GET(ServerBlock &cur_server){
     // std::cout << "1st : size : " << cur_server.locations.size() << std::endl;
     // std::cout << cur_server.server_name << std::endl;
-    // loc_match(this->uri, cur_server);
+    loc_match(this->uri, cur_server);
     // std::cout << "index : " << cur_server.server_name << std::endl;
     // std::cout << this->uri << std::endl;
     // std::cout << check_type() << std::endl;

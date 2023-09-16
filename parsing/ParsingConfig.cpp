@@ -486,6 +486,13 @@ void	Servers::Server_parsing(std::vector<std::string> &tmpV, Servers &server, Se
 	std::vector<ServerBlock> sl = server.server_list;
 	for (long unsigned int i = 0; i < sl.size(); i++)
 	{
+		for (long unsigned int j = 0; j < sl[i].locations.size(); j++)
+		{
+			if ((sl[i].locations[j].index.empty() && !sl[i].locations[j].autoindex) || (!sl[i].locations[j].index.empty() && sl[i].locations[j].autoindex)){
+				std::cout << "Invalide conf file" << std::endl;
+				exit(1);
+			}
+		}
 		if (sl[i].listen_ports == cur_server.listen_ports && sl[i].host == cur_server.host){
 			if (sl[i].server_name == cur_server.server_name){
 				std::cout << "Invalide conf file" << std::endl;
