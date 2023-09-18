@@ -6,7 +6,7 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/10 04:45:48 by omi               #+#    #+#             */
-/*   Updated: 2023/09/18 22:52:00 by OMI              ###   ########.fr       */
+/*   Updated: 2023/09/19 00:32:09 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,11 +30,15 @@ Response::Response(ServerBlock &cur_server, req &request){
     GET(cur_server);   
 }
 
-void Response::uri_fix(std::string &uri){
-    if (uri[0] == '/')
-        uri.erase(0, 1);
-    if (uri[uri.length() - 1] == '/')
-        uri.erase(uri.length() - 1, 1);
+void Response::uri_fix(std::string &uri, ServerBlock &cur_server){
+    // if (uri[0] == '/')
+    //     uri.erase(0, 1);
+    // if (uri[uri.length() - 1] == '/')
+    //     uri.erase(uri.length() - 1, 1);
+    // (void) uri;
+    this->fixed_uri = cur_server.locations[this->index].root + uri;
+    std::cout << "fixed_uri : " << this->fixed_uri << std::endl;
+    // std::cout << "fixeddd : uri : " << uri << std::endl;
     // std::cout << uri << std::endl;
 }
 
@@ -139,34 +143,26 @@ void Response::loc_match(std::string uri, ServerBlock &cur_server) {
     std::cout << "uri : " << uri << std::endl;
     while (this->index < cur_server.locations.size()) {
         location = cur_server.locations[this->index].path;
-        std::cout << "location : " << location << std::endl;
         
         // Check if the uri and location completely match
         if (uri == location) {
             this->location = location;
-            std::cout << "yay" << std::endl;
-            std::cout << "BEST MATCH : " << this->location << std::endl;
-            
+            std::cout << this->index << std::endl;
             return;  // Exact match found, no need to continue searching
         }
-        
         // Check if the uri starts with the location and it's a longer match
         if (uri.find(location) == 0 && location.length() > best_match_length) {
-            std::cout << "nope" << std::endl;
             best_match = location;
             best_match_length = location.length();
         }
-        
         this->index++;
     }
-
     // If we reached here, no exact match was found, use the best prefix match
     if (!best_match.empty()) {
         this->location = best_match;
     } else {
         // No match found, use a default location
         this->location = "/";
-    std::cout << this->location << std::endl;
     }
 }
 
@@ -195,6 +191,11 @@ void Response::GET(ServerBlock &cur_server){
     // std::cout << "1st : size : " << cur_server.locations.size() << std::endl;
     // std::cout << cur_server.server_name << std::endl;
     loc_match(this->uri, cur_server);
+    std::cout << "location : " << this->location << std::endl;
+    uri_fix(this->location, cur_server);
+    std::cout << "new_location : " << this->location << std::endl;
+    
+    
     // std::cout << "index : " << cur_server.server_name << std::endl;
     // std::cout << this->uri << std::endl;
     // std::cout << check_type() << std::endl;

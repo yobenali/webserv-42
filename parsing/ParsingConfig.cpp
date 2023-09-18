@@ -58,6 +58,8 @@ LocationBlock::LocationBlock(const LocationBlock &obj)
 	this->methods = obj.methods;
 	this->cgi_path = obj.cgi_path;
 	this->cgi_exec = obj.cgi_exec;
+	this->upload_path = obj.upload_path;
+	this->redirect_path = obj.redirect_path;
 }
 
 LocationBlock &LocationBlock::operator=(const LocationBlock &obj)
@@ -69,6 +71,8 @@ LocationBlock &LocationBlock::operator=(const LocationBlock &obj)
 	this->methods = obj.methods;
 	this->cgi_path = obj.cgi_path;
 	this->cgi_exec = obj.cgi_exec;
+	this->upload_path = obj.upload_path;
+	this->redirect_path = obj.redirect_path;
 	return (*this);
 }
 
@@ -343,6 +347,33 @@ void    ServerBlock::Location_parsing(std::vector<std::string> &tmpS, ServerBloc
 				std::exit(1);
 			}
 		}
+		else if (p_it->find("upload") != std::string::npos) {
+			std::string word;
+			str = "upload";
+			std::stringstream uploadStream(*p_it);
+			word.clear();
+			uploadStream >> str >> word;
+			if (!word.empty() && word[0] != ';')
+				cur_location.upload_path = word.erase(word.size() - 1);
+			else {
+				std::cerr << "Invaide upload path" << std::endl;
+				std::exit(1);
+			}
+		}
+		else if (p_it->find("return 301") != std::string::npos){
+			int index = 0;
+			std::string word;
+			str = "return";
+			std::stringstream returnStream(*p_it);
+			word.clear();
+			returnStream >> str >> index >> word;
+			if (!word.empty() && word[0] != ';')
+				cur_location.redirect_path = word.erase(word.size() - 1);
+			else {
+				std::cerr << "Invaide return 301" << std::endl;
+				std::exit(1);
+			}
+		}
 		else {
 			std::cout << "Invalide conf file" << std::endl;
 			exit(1);
@@ -395,18 +426,6 @@ void	Servers::Server_parsing(std::vector<std::string> &tmpV, Servers &server, Se
 			clientStream >> str >> word;
 			if (CheckClientBodySize(word, nb))
 				cur_server.clientMsize = nb;
-		}
-		else if (p_it->find("upload") != std::string::npos) {
-			str = "upload";
-			std::stringstream uploadStream(*p_it);
-			word.clear();
-			uploadStream >> str >> word;
-			if (!word.empty() && word[0] != ';')
-				cur_server.upload_path = word.erase(word.size() - 1);
-			else {
-				std::cerr << "Invaide upload path" << std::endl;
-				std::exit(1);
-			}
 		}
 		else if (p_it->find("server_name") != std::string::npos){
                 std::string s_name = "server_name";

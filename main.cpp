@@ -60,6 +60,8 @@ int main(int ac, char **av)
                 std::cout << "  index : " << ll[i].locations[j].index << std::endl;
                 std::cout << "  root : " << ll[i].locations[j].root << std::endl;
                 std::cout << "  auto : " << ll[i].locations[j].autoindex << std::endl;
+                std::cout << "  upload path : " << ll[i].locations[j].upload_path << std::endl;
+                std::cout << "  redirect path : " << ll[i].locations[j].redirect_path << std::endl;
                 std::cout << "Exec : ";
                 std::vector<std::string> Cgi = ll[i].locations[j].cgi_exec;
                 for (long unsigned int y = 0; y < Cgi.size(); y++)
