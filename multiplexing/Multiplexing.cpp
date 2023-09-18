@@ -99,6 +99,23 @@ bool Multiplexing::CheckFds(int fd, Servers &server)
 	}
 	return (false);
 }
+std::string Multiplexing::buffer_append(ClientBlock &client)
+{
+	std::string buffer;
+	char *buf = new char[10000];
+	int re;
+	while (1)
+	{
+		re = recv(client.socket, buf, 10000, 0);
+		if (re < 0)
+			break ;
+		buf[re] = '\0';
+		buffer.append(buf);
+		if (re == 0)
+			break ;
+	}
+	return (buffer);
+}
 
 void Multiplexing::Start(Servers &server, ClientBlock &client)
 {
@@ -131,18 +148,18 @@ void Multiplexing::Start(Servers &server, ClientBlock &client)
 					}
 					else {
 						//mehdi aji
-
-						char *buffer = new char[10000];
+						// char *buffer = new char[10000];
+						std::string buffer = buffer_append(client);
+						// std::cout << " buffer  :  "  << buffer << std::endl;
 						// recv(client.socket, buffer, 1000, 0);
-						if (recv(client.socket, buffer, 1000, 0) < 0){
-							// I need to create a method that takes the buffer and appends it to a string and then returns the string for the request to take place.
-							// things to take notice of : need to append the buffer to the string and then check for the carriage return to not lose any extra data.
-							//store the body in a seperate file no need to store it in the request class.
+						// if (recv(client.socket, buffer, 1000, MSG_DONTWAIT) < 0){
+						// 	// I need to create a method that takes the buffer and appends it to a string and then returns the string for the request to take place.
+						// 	// things to take notice of : need to append the buffer to the string and then check for the carriage return to not lose any extra data.
+						// 	// store the body in a seperate file no need to store it in the request class.
 							
-							std::cout << "errrr---------------------------" << std::endl;			
-							exit(10);
-						}
-						req req();
+						// 	std::cout << "errrr---------------------------" << std::endl;			
+						// 	exit(10);
+						// }
 						// req(req(buffer, server));
 						// std::cout << buffer << std::endl;
 						req(buffer, server.server_list[server.index_server]);
@@ -162,7 +179,7 @@ void Multiplexing::Start(Servers &server, ClientBlock &client)
 									"Accept-Encoding: gzip, deflate, br\r\n"
 									"Connection: keep-alive\r\n"
 									"Content-Length: 313\r\n"
-									"Content-Type: text/plain\r\n"
+									"Content-Type: text/html\r\n"
 									"Host: localhost:8081\r\n"
 									"Postman-Token: 214f192d-8588-43cd-a5e6-1fb707951073\r\n"
 									"Transfer-Encoding: image/gif\r\n"

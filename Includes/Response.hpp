@@ -9,6 +9,7 @@ class Response {
     public:
     long unsigned int index;
     std::string uri;
+    std::string location;
     std::string file_content;
     std::string status_code;
     std::string method;

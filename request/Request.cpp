@@ -6,7 +6,7 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/30 01:42:40 by omi               #+#    #+#             */
-/*   Updated: 2023/09/18 03:34:29 by OMI              ###   ########.fr       */
+/*   Updated: 2023/09/18 22:18:42 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,10 +51,10 @@ void req::fillMap(std::string str,ServerBlock &cur_server){
         }
     // std::cout << "body : " << this->body;
     // std::cout << this->body << std::endl;
-    std::map<std::string, std::string>::iterator it;
-    for (it = this->Header.begin(); it != this->Header.end(); ++it) {
-        std::cout << "Key: " << it->first << " | Value: " << it->second << std::endl;
-    }
+    // std::map<std::string, std::string>::iterator it;
+    // for (it = this->Header.begin(); it != this->Header.end(); ++it) {
+    //     std::cout << "Key: " << it->first << " | Value: " << it->second << std::endl;
+    // }
     // exit(10);
     contentCheck(cur_server);
 

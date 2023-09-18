@@ -6,7 +6,7 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/10 04:45:48 by omi               #+#    #+#             */
-/*   Updated: 2023/09/18 01:39:10 by OMI              ###   ########.fr       */
+/*   Updated: 2023/09/18 22:52:00 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@
 Response::Response(ServerBlock &cur_server, req &request){
     this->uri = request.uri;
     this->Header = request.Header;
-    // this->status_code = request.status_code;
+    this->status_code = request.status_code;
     // std::cout << "this : " << this->status_code << std::endl;
     this->http_version = request.http_version;
     this->method = request.method;
@@ -133,41 +133,41 @@ std::string Response::check_type(){
 
 void Response::loc_match(std::string uri, ServerBlock &cur_server) {
     this->index = 0;
+    std::string best_match;  // Store the best matching location path
+    long unsigned int best_match_length = 0;  // Store the length of the best match
     std::string location;
-    // std::cout << "sizssse : " << cur_server.loc_size << std::endl;
-    
+    std::cout << "uri : " << uri << std::endl;
     while (this->index < cur_server.locations.size()) {
         location = cur_server.locations[this->index].path;
-        // std::cout << "location : " << location << std::endl;
-        // std::cout << "uri : " << uri << std::endl;
+        std::cout << "location : " << location << std::endl;
         
         // Check if the uri and location completely match
         if (uri == location) {
-            std::cout << "Exact match found: " << location << std::endl;
-            break;
+            this->location = location;
+            std::cout << "yay" << std::endl;
+            std::cout << "BEST MATCH : " << this->location << std::endl;
+            
+            return;  // Exact match found, no need to continue searching
         }
         
-        // Check if the uri starts with the location
-        else if (uri.find(location) == 0) {
-            std::cout << "Partial match found: " << location << std::endl;
-            break;
-        }
-        
-        // Remove the last path segment from the uri and try again
-        size_t lastSlashPos = uri.rfind('/');
-        if (lastSlashPos != std::string::npos) {
-            uri = uri.substr(0, lastSlashPos);
-        } else {
-            // No more path segments to remove, set uri to "/"
-            uri = "/";
+        // Check if the uri starts with the location and it's a longer match
+        if (uri.find(location) == 0 && location.length() > best_match_length) {
+            std::cout << "nope" << std::endl;
+            best_match = location;
+            best_match_length = location.length();
         }
         
         this->index++;
     }
-    
-    // If the loop completes without finding a match, uri is set to "/"
-    
-    // std::cout << "location not found" << std::endl;
+
+    // If we reached here, no exact match was found, use the best prefix match
+    if (!best_match.empty()) {
+        this->location = best_match;
+    } else {
+        // No match found, use a default location
+        this->location = "/";
+    std::cout << this->location << std::endl;
+    }
 }
 
 void Response::response_generator(){
@@ -186,7 +186,7 @@ void Response::response_generator(){
         this->response_string += "\n";
     }
     this->response_string += this->body;
-    std::cout << this->response_string << std::endl;
+    // std::cout << this->response_string << std::endl;
     // std::cout << this->response_string << std::endl;
     // this=>
     // return ("hi");
