@@ -2,7 +2,7 @@
 
 Multiplexing::Multiplexing()
 {
-    this->nfds = 4000;
+    this->nfds = 1024;
     this->fds = new struct pollfd [nfds];
 	for (long unsigned int i = 0; i < nfds; i++)
 		fds[i].fd = -1;
@@ -53,6 +53,8 @@ void Multiplexing::SetEvents(int fd, int event)
 
 int Multiplexing::CreatSocket(const char* host, const char *port)
 {
+	int optval;
+	int socket_listen;
 	struct addrinfo hints;
 	std::memset(&hints, 0, sizeof(hints));
 	hints.ai_family = AF_INET;
@@ -60,9 +62,9 @@ int Multiplexing::CreatSocket(const char* host, const char *port)
 	hints.ai_flags = AI_PASSIVE;
 	struct addrinfo *bind_address;
 	getaddrinfo(host, port, &hints, &bind_address);
-	int optval = 1;
-	int socket_listen;
 	socket_listen = socket(bind_address->ai_family, bind_address->ai_socktype, bind_address->ai_protocol);
+	fcntl(socket_listen, F_SETFL, O_NONBLOCK, FD_CLOEXEC);
+    setsockopt(socket_listen, SOL_SOCKET, SO_REUSEADDR, &optval, sizeof(optval));
 	if (socket_listen < 0) {
 		std::cerr << "socket() failed. (" << errno << ")" << std::endl;
 		exit(1);	std::cout << "| " << host << " " << port << std::endl;
@@ -78,8 +80,6 @@ int Multiplexing::CreatSocket(const char* host, const char *port)
  		std::cerr << "listen() failed. (" << errno << ")" << std::endl;
  		exit(1);
  	}
-    setsockopt(socket_listen, SOL_SOCKET, SO_REUSEADDR, &optval, sizeof(optval));
-	fcntl(socket_listen, F_SETFL, O_NONBLOCK, FD_CLOEXEC);
 	std::cout << "Setting socket..." << std::endl;
 	AddSocket(socket_listen);
 	SetEvents(socket_listen, POLLIN);
@@ -108,14 +108,15 @@ void Multiplexing::Start(Servers &server, ClientBlock &client)
         // std::cout << ll[x].host << " " << ll[x].port << std::endl;
 		ll[x].sockfd = CreatSocket(ll[x].host.c_str(), ll[x].port.c_str());
 	}
+	signal(SIGPIPE, SIG_IGN);
 	std::cout << "Waiting for connection..." << std::endl;
 	while (1)
 	{
-		re = poll(fds, 1024, 1000);
+		re = poll(fds, nfds, 1000);
 		// std::cout << re << std::endl;
 		if (re < 0)
 			continue ;
-		for (long unsigned int i = 0; i < nfds && re > 0; i++) {
+		for (long unsigned int i = 0; i < nfds ; i++) {
 			if (fds[i].fd != -1 && fds[i].revents != 0){
 				//std::cout << re << std::endl;
 				if (fds[i].revents & POLLIN)
@@ -125,24 +126,67 @@ void Multiplexing::Start(Servers &server, ClientBlock &client)
 					{
 						client.socket = accept(fds[i].fd, (struct sockaddr *) &(client.addr), &(client.addr_len));
 						AddSocket(client.socket);
+						std::cout << "new request " << std::endl;
 						SetEvents(client.socket, POLLIN);
 					}
 					else {
 						//mehdi aji
 
 						char *buffer = new char[10000];
-						recv(client.socket, buffer, 1000, 0);
-						if (recv(client.socket, buffer, 1000, 0) < 0)
+						// recv(client.socket, buffer, 1000, 0);
+						if (recv(client.socket, buffer, 1000, 0) < 0){
+							// I need to create a method that takes the buffer and appends it to a string and then returns the string for the request to take place.
+							// things to take notice of : need to append the buffer to the string and then check for the carriage return to not lose any extra data.
+							//store the body in a seperate file no need to store it in the request class.
+							
+							std::cout << "errrr---------------------------" << std::endl;			
 							exit(10);
+						}
+						req req();
 						// req(req(buffer, server));
 						// std::cout << buffer << std::endl;
-						req(req(buffer, server.server_list[server.index_server]));
+						req(buffer, server.server_list[server.index_server]);
+						std::cout << re << std::endl;
+						// re--;
+						// 
+						SetEvents(client.socket, POLLOUT);
+
 					}
+
 				}
 				else if (fds[i].revents & POLLOUT)
 				{
+					// std::cout << "we are here +++++++++++++++++++++++++++++++++++++++++++" <<std::endl;
+					client.body = "HTTP/1.1 200 OK\r\n"
+									"Accept: */*\r\n"
+									"Accept-Encoding: gzip, deflate, br\r\n"
+									"Connection: keep-alive\r\n"
+									"Content-Length: 313\r\n"
+									"Content-Type: text/plain\r\n"
+									"Host: localhost:8081\r\n"
+									"Postman-Token: 214f192d-8588-43cd-a5e6-1fb707951073\r\n"
+									"Transfer-Encoding: image/gif\r\n"
+									"User-Agent: PostmanRuntime/7.33.0\r\n"
+									"\r\n"
+									"<!DOCTYPE html>\r\n"
+									"<html>\r\n"
+									"<head>\r\n"
+									"    <title>Sample HTML Page</title>\r\n"
+									"</head>\r\n"
+									"<body>\r\n"
+									"    <h1>Welcome to My Webpage</h1>\r\n"
+									"    <p>This is a sample HTML page.</p>\r\n"
+									"    <ul>\r\n"
+									"        <li>Item 1</li>\r\n"
+									"        <li>Item 2</li>\r\n"
+									"        <li>Item 3</li>\r\n"
+									"    </ul>\r\n"
+									"    <p>Thank you for visiting!</p>\r\n"
+									"</body>\r\n"
+									"</html>\r\n";
 
-					
+					send(client.socket, client.body.c_str(), client.body.size(), 0);
+					// SetEvents(client.socket, POLLIN);
 				}
 			}	
 		}

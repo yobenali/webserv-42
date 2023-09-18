@@ -14,6 +14,7 @@
 class req {
     public:
         std::istringstream *iss_ptr;
+        req();
         req(std::string str, ServerBlock &cur_server);
         ~req();
         std::map<std::string, std::string> Header;
@@ -30,8 +31,9 @@ class req {
         void POST();
         void DELETE();
         std::string method;
-        std::string uri;
+        std::string body;
         std::string http_version;
+        std::string uri;
         std::string status_code;
         std::string ALLOWED_CHARS;
         std::string location;

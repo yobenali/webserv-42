@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Response.cpp                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
+/*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/10 04:45:48 by omi               #+#    #+#             */
-/*   Updated: 2023/09/17 04:45:33 by marvin           ###   ########.fr       */
+/*   Updated: 2023/09/18 01:39:10 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,12 @@
 
 Response::Response(ServerBlock &cur_server, req &request){
     this->uri = request.uri;
+    this->Header = request.Header;
+    // this->status_code = request.status_code;
+    // std::cout << "this : " << this->status_code << std::endl;
+    this->http_version = request.http_version;
+    this->method = request.method;
+    this->body = request.body;
     // std::cout << this->uri << std::endl;
     // uri_fix(this->uri);
     GET(cur_server);   
@@ -63,7 +69,7 @@ void Response::set_autoindex(std::string uri){
     }
     outputFile << "</ul>" << std::endl;
     outputFile << "</body></html>" << std::endl;
-    std::cout << outputFile << std::endl;
+    // std::cout << outputFile << std::endl;
 }
 
 std::string Response::file_handler(std::string uri){
@@ -86,7 +92,7 @@ void Response::dir_handler(std::string uri, ServerBlock &cur_server){
     if (uri[uri.length() - 1] != '/'){
         this->status_code = "301 Moved Permanently";  
         uri += '/';
-        std::cout << "uri : " << uri << std::endl;
+        // std::cout << "uri : " << uri << std::endl;
         std::cout << "301 Moved Permanently" << std::endl;      
         }
     if (uri[uri.length() - 1] == '/'){
@@ -128,12 +134,12 @@ std::string Response::check_type(){
 void Response::loc_match(std::string uri, ServerBlock &cur_server) {
     this->index = 0;
     std::string location;
-    std::cout << "sizssse : " << cur_server.loc_size << std::endl;
+    // std::cout << "sizssse : " << cur_server.loc_size << std::endl;
     
     while (this->index < cur_server.locations.size()) {
         location = cur_server.locations[this->index].path;
-        std::cout << "location : " << location << std::endl;
-        std::cout << "uri : " << uri << std::endl;
+        // std::cout << "location : " << location << std::endl;
+        // std::cout << "uri : " << uri << std::endl;
         
         // Check if the uri and location completely match
         if (uri == location) {
@@ -163,6 +169,28 @@ void Response::loc_match(std::string uri, ServerBlock &cur_server) {
     
     // std::cout << "location not found" << std::endl;
 }
+
+void Response::response_generator(){
+    std::cout << "response called" << std::endl;;
+    std::cout << this->status_code << std::endl;
+    this->response_string = "";
+    // this->http_version = "HTTP/1.1";
+    this->response_string += "HTTP/1.1";
+    this->response_string += " ";
+    this->response_string += this->status_code;
+    // std::cout  << "response first line : " << this->response_string << std::endl;
+ 
+    std::map<std::string, std::string>::iterator it;
+    for (it = this->Header.begin(); it != this->Header.end(); ++it) {
+        this->response_string += it->first + it->second;
+        this->response_string += "\n";
+    }
+    this->response_string += this->body;
+    std::cout << this->response_string << std::endl;
+    // std::cout << this->response_string << std::endl;
+    // this=>
+    // return ("hi");
+}
 void Response::GET(ServerBlock &cur_server){
     // std::cout << "1st : size : " << cur_server.locations.size() << std::endl;
     // std::cout << cur_server.server_name << std::endl;
@@ -176,6 +204,7 @@ void Response::GET(ServerBlock &cur_server){
       dir_handler(this->uri, cur_server);
     else
         std::cout << "File Not Found" << std::endl;
+    response_generator();
     
     // parse_uri();
 

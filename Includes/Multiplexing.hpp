@@ -3,12 +3,16 @@
 #include "../Includes/Parsing.hpp"
 #include "../Includes/Request.hpp"
 #include <poll.h>
+#include <signal.h>
+#include <sys/types.h>
+#include <sys/socket.h>
 
 class ClientBlock {
 	public:
 		socklen_t addr_len;
 		struct sockaddr_storage addr;
 		int socket;
+		std::string body;
 };
 
 class Multiplexing {

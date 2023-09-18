@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Request.cpp                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
+/*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/30 01:42:40 by omi               #+#    #+#             */
-/*   Updated: 2023/09/17 03:05:05 by marvin           ###   ########.fr       */
+/*   Updated: 2023/09/18 03:34:29 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,9 @@
 #include "../Includes/Multiplexing.hpp"
 // #include "../Includes/Response.hpp"
 
+req::req(){
+    std::cout << "request constructor called" << std::endl;
+}
 req::req(std::string str, ServerBlock &cur_server){   
     request_line(str, cur_server);
     // std::cout << "size :::: " << cur_server.locations.size() << std::endl;
@@ -37,16 +40,22 @@ void req::fillMap(std::string str,ServerBlock &cur_server){
     std::string line;
     std::istringstream iss(str);
     std::getline(iss, line);
-    while (std::getline(iss, line)){
+    while (std::getline(iss, line) && line != "\r"){
         int colon_pos = line.find(": ");
         std::string key = line.substr(0, colon_pos);
         std::string value = line.substr(colon_pos + 2, line.find("\r\n") - colon_pos - 2);
         this->Header.insert(std::pair<std::string, std::string>(key, value));
+    }
+    while (std::getline(iss, line) && line != "\r"){
+        this->body += line + "\n" ;
         }
+    // std::cout << "body : " << this->body;
+    // std::cout << this->body << std::endl;
     std::map<std::string, std::string>::iterator it;
-    // for (it = this->Header.begin(); it != this->Header.end(); ++it) {
-    //     std::cout << "Key: " << it->first << " | Value: " << it->second << std::endl;
-    // }
+    for (it = this->Header.begin(); it != this->Header.end(); ++it) {
+        std::cout << "Key: " << it->first << " | Value: " << it->second << std::endl;
+    }
+    // exit(10);
     contentCheck(cur_server);
 
 }
