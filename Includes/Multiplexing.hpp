@@ -2,10 +2,14 @@
 # define MULTIPLEXING_HPP
 #include "../Includes/Parsing.hpp"
 #include "../Includes/Request.hpp"
+#include "../Includes/Response.hpp"
 #include <poll.h>
 #include <signal.h>
 #include <sys/types.h>
 #include <sys/socket.h>
+
+// class Response;
+// class req;
 
 class ClientBlock {
 	public:
@@ -13,6 +17,9 @@ class ClientBlock {
 		struct sockaddr_storage addr;
 		int socket;
 		std::string body;
+		req request;
+		Response response;
+
 };
 
 class Multiplexing {

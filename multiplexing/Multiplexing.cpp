@@ -133,7 +133,7 @@ void Multiplexing::Start(Servers &server, ClientBlock &client)
 		// std::cout << re << std::endl;
 		if (re < 0)
 			continue ;
-		for (long unsigned int i = 0; i < nfds ; i++) {
+		for (long unsigned int i = 0; i < nfds && re >= 0; i++) {
 			if (fds[i].fd != -1 && fds[i].revents != 0){
 				//std::cout << re << std::endl;
 				if (fds[i].revents & POLLIN)
@@ -145,8 +145,10 @@ void Multiplexing::Start(Servers &server, ClientBlock &client)
 						AddSocket(client.socket);
 						std::cout << "new request " << std::endl;
 						SetEvents(client.socket, POLLIN);
+						std::cout << "POLLIN SET" << std::endl;
 					}
 					else {
+						// std::cout << "new request " << std::endl;
 						//mehdi aji
 						// char *buffer = new char[10000];
 						std::string buffer = buffer_append(client);
@@ -156,56 +158,34 @@ void Multiplexing::Start(Servers &server, ClientBlock &client)
 						// 	// I need to create a method that takes the buffer and appends it to a string and then returns the string for the request to take place.
 						// 	// things to take notice of : need to append the buffer to the string and then check for the carriage return to not lose any extra data.
 						// 	// store the body in a seperate file no need to store it in the request class.
-							
+						client.request = req(buffer, server.server_list[server.index_server]);
 						// 	std::cout << "errrr---------------------------" << std::endl;			
 						// 	exit(10);
 						// }
 						// req(req(buffer, server));
 						// std::cout << buffer << std::endl;
-						req(buffer, server.server_list[server.index_server]);
-						std::cout << re << std::endl;
+						// req req(buffer, server.server_list[server.index_server]);
+						// std::cout << re << std::endl;
 						// re--;
 						// 
 						SetEvents(client.socket, POLLOUT);
+						std::cout << "POLLOUT SET" << std::endl;
 
 					}
 
 				}
 				else if (fds[i].revents & POLLOUT)
 				{
-					// std::cout << "we are here +++++++++++++++++++++++++++++++++++++++++++" <<std::endl;
-					client.body = "HTTP/1.1 200 OK\r\n"
-									"Accept: */*\r\n"
-									"Accept-Encoding: gzip, deflate, br\r\n"
-									"Connection: keep-alive\r\n"
-									"Content-Length: 313\r\n"
-									"Content-Type: text/html\r\n"
-									"Host: localhost:8081\r\n"
-									"Postman-Token: 214f192d-8588-43cd-a5e6-1fb707951073\r\n"
-									"Transfer-Encoding: image/gif\r\n"
-									"User-Agent: PostmanRuntime/7.33.0\r\n"
-									"\r\n"
-									"<!DOCTYPE html>\r\n"
-									"<html>\r\n"
-									"<head>\r\n"
-									"    <title>Sample HTML Page</title>\r\n"
-									"</head>\r\n"
-									"<body>\r\n"
-									"    <h1>Welcome to My Webpage</h1>\r\n"
-									"    <p>This is a sample HTML page.</p>\r\n"
-									"    <ul>\r\n"
-									"        <li>Item 1</li>\r\n"
-									"        <li>Item 2</li>\r\n"
-									"        <li>Item 3</li>\r\n"
-									"    </ul>\r\n"
-									"    <p>Thank you for visiting!</p>\r\n"
-									"</body>\r\n"
-									"</html>\r\n";
-
-					send(client.socket, client.body.c_str(), client.body.size(), 0);
+					client.response = Response(server.server_list[server.index_server], client.request);
+					std::cout << send(client.socket, client.response.response_string.c_str(), client.response.response_string.size(), 0) << std::endl;
+					std::cout << client.response.file.c_str() << std::endl;
+					// send(client.socket, client.response.response_string.c_str(), client.response.response_string.size(), 0);
+					// send(client.socket, client.file.c_str(), client.body.size(), 0);
 					// SetEvents(client.socket, POLLIN);
+					// exit(10);
 				}
 			}	
+			re--;
 		}
 	}
 }

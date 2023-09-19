@@ -6,7 +6,7 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/10 04:45:48 by omi               #+#    #+#             */
-/*   Updated: 2023/09/19 03:15:11 by OMI              ###   ########.fr       */
+/*   Updated: 2023/09/19 07:47:07 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,21 @@
 #include "../Includes/Multiplexing.hpp"
 #include "../Includes/Request.hpp"
 
+Response::Response(){
+    std::cout << "Response constructor called" << std::endl;
+}
 
+void Response::init(ServerBlock &cur_server, req &request){
+    std::cout << "---------------------------" <<   std::endl;
+    if(method == "GET")
+        // std::cout << "GETTING" << std::endl;
+        GET(cur_server);
+    else if(method == "POST")
+        std::cout << "POSTING" << std::endl;
+    else if(method == "DELETE")
+        std::cout << "DELETING" << std::endl;
+    (void) request;
+}
 
 Response::Response(ServerBlock &cur_server, req &request){
     this->uri = request.uri;
@@ -28,6 +42,7 @@ Response::Response(ServerBlock &cur_server, req &request){
     // std::cout << this->uri << std::endl;
     // uri_fix(this->uri);
     GET(cur_server);   
+    // (void) cur_server;
 }
 
 void Response::uri_fix(std::string &uri, ServerBlock &cur_server){
@@ -80,21 +95,53 @@ void Response::set_autoindex(std::string uri){
     // std::cout << outputFile << std::endl;
 }
 
-void Response::file_handler(std::string uri){
-    //first we need to check if the location has cgi
+void Response::file_handler(std::string uri) {
+        // First, we need to check if the location has CGI
+
+        std::string path = uri;
+        this->file_content = "";
+
+        std::ifstream myfile(path.c_str());
+
+        if (!myfile.is_open()) {
+            std::cerr << "Unable to open file" << std::endl;
+            return; // Exit the function if the file cannot be opened
+        }
+
+        // Calculate the content length of the file
+        myfile.seekg(0, std::ios::end);
+        std::streampos file_size = myfile.tellg();
+        myfile.seekg(0, std::ios::beg);
+
+        // Read the file into a string
+        std::ostringstream oss;
+        oss << myfile.rdbuf();
+        this->file = oss.str();
+        this->status_code = "200 OK\r\n";
+
+        // Set the content length in the response
+        std::ostringstream content_length_header;
+        content_length_header << "Content-Length: " << file_size << "\r\n";
+        this->content_length = content_length_header.str();
+
+        myfile.close();
+    }
+
+// void Response::file_handler(std::string uri){
+//     //first we need to check if the location has cgi
     
-    std::string path = uri;
-    this->file_content = "";
-    std::ifstream myfile(path.c_str());
-    if (!myfile.is_open())
-        std::cerr << "Unable to open file" << std::endl;
-    std::ostringstream oss;
-    oss << myfile.rdbuf();
-    this->file = oss.str();
-    this->status_code = "200 OK\r\n";
-    // std::cout << this->file << std::endl;
-    // std::cout << file_content << std::endl;
-}
+//     std::string path = uri;
+//     this->file_content = "";
+//     std::ifstream myfile(path.c_str());
+//     if (!myfile.is_open())
+//         std::cerr << "Unable to open file" << std::endl;
+//     std::ostringstream oss;
+//     oss << myfile.rdbuf();
+//     this->file = oss.str();
+//     this->status_code = "200 OK\r\n";
+//     // std::cout << this->file << std::endl;
+//     // std::cout << file_content << std::endl;
+// }
 
 void Response::dir_handler(std::string uri, ServerBlock &cur_server){
     (void) cur_server;
@@ -178,15 +225,23 @@ void Response::response_generator(){
     // this->http_version = "HTTP/1.1";
     this->response_string += "HTTP/1.1";
     this->response_string += " ";
-    this->response_string += this->status_code;
+    this->response_string += this->status_code + "\r\n";
     // std::cout  << "response first line : " << this->response_string << std::endl;
- 
+    // std::cout << "status code : " << this->status_code << std::endl;
+    std::ofstream myfile;
+    myfile.open ("example.html");
     std::map<std::string, std::string>::iterator it;
-    for (it = this->Header.begin(); it != this->Header.end(); ++it) {
-        this->response_string += it->first + it->second;
-        this->response_string += "\n";
-    }
-    this->response_string += this->file;
+    // this->response_string += "\n";
+    this->response_string += "Content-Type: text/html\r\n";
+    this->response_string += this->content_length + "\r\n\r\n";
+    // for (it = this->Header.begin(); it != this->Header.end(); ++it) {
+    //     this->response_string += it->first + it->second;
+    //     this->response_string += "\n";
+    // }
+    // std::cout << this->Header["Content-Type"] << std::endl;
+    this->response_string += this->file + "\r\n\r\n";
+    // std::cout << this->file << std::endl;
+    myfile << this->file;
     std::cout << "response : " << this->response_string << std::endl;
     // std::cout << this->response_string << std::endl;
     // std::cout << this->response_string << std::endl;

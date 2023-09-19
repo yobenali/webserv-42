@@ -6,7 +6,7 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/30 01:42:40 by omi               #+#    #+#             */
-/*   Updated: 2023/09/18 22:18:42 by OMI              ###   ########.fr       */
+/*   Updated: 2023/09/19 07:05:06 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,7 +70,7 @@ void req::status_error(std::string str){
 }
 
 void req::contentCheck(ServerBlock &cur_server){
-    // (void)cur_server;
+    (void)cur_server;
     std::map<std::string, std::string>::iterator it;
     // std::cout << "uri length : " <<this->uri.length() << std::endl;
     for (unsigned long int i = 0; i < this->uri.length(); i++){
@@ -91,15 +91,16 @@ void req::contentCheck(ServerBlock &cur_server){
               break;
         }
     }
-    //check if the location match the uri ()
-    if(method == "GET")
-        // std::cout << "GETTING" << std::endl;
 
-        Response res(cur_server, *this);
-    else if(method == "POST")
-        std::cout << "POSTING" << std::endl;
-    else if(method == "DELETE")
-        std::cout << "DELETING" << std::endl;
+    //check if the location match the uri ()
+    // if(method == "GET")
+    //     // std::cout << "GETTING" << std::endl;
+
+    //     Response res(cur_server, *this);
+    // else if(method == "POST")
+    //     std::cout << "POSTING" << std::endl;
+    // else if(method == "DELETE")
+    //     std::cout << "DELETING" << std::endl;
 }
 
 

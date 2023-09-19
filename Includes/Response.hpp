@@ -4,7 +4,7 @@
 #include <dirent.h>
 #include "../Includes/Request.hpp"
 #include "../Includes/Parsing.hpp"
-#include "../Includes/Multiplexing.hpp"
+// #include "../Includes/Multiplexing.hpp"
 class Response {
     public:
     long unsigned int index;
@@ -15,11 +15,13 @@ class Response {
     std::string status_code;
     std::string method;
     std::string http_version;
+    std::string content_length;
     std::string response_string;
     std::string body;
     std::string file;
     std::map<std::string, std::string> Header;
     Response(ServerBlock &cur_server, req &request);
+    Response();
     ~Response();
     std::string check_type();
     void file_handler(std::string path);
@@ -29,6 +31,7 @@ class Response {
     void uri_fix(std::string &uri, ServerBlock &cur_server);
     void dir_handler(std::string uri, ServerBlock &cur_server);
     void set_autoindex(std::string uri);
+    void init(ServerBlock &cur_server, req &request);
 
 
     
