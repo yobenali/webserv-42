@@ -17,11 +17,12 @@ class Response {
     std::string http_version;
     std::string response_string;
     std::string body;
+    std::string file;
     std::map<std::string, std::string> Header;
     Response(ServerBlock &cur_server, req &request);
     ~Response();
     std::string check_type();
-    std::string file_handler(std::string path);
+    void file_handler(std::string path);
     void response_generator();
     void loc_match(std::string uri, ServerBlock &cur_server);
     void GET(ServerBlock &cur_server);

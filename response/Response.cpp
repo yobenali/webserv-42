@@ -6,7 +6,7 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/10 04:45:48 by omi               #+#    #+#             */
-/*   Updated: 2023/09/19 00:32:09 by OMI              ###   ########.fr       */
+/*   Updated: 2023/09/19 03:15:11 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,15 +31,19 @@ Response::Response(ServerBlock &cur_server, req &request){
 }
 
 void Response::uri_fix(std::string &uri, ServerBlock &cur_server){
+    std::cout << "------uri_fix-------" << std::endl; 
     // if (uri[0] == '/')
     //     uri.erase(0, 1);
     // if (uri[uri.length() - 1] == '/')
     //     uri.erase(uri.length() - 1, 1);
-    // (void) uri;
-    this->fixed_uri = cur_server.locations[this->index].root + uri;
+    (void)uri;
+    this->fixed_uri = "";
+    std::cout << " uri pre : " << this->uri << std::endl;
+    this->uri.erase(0, this->location.length());
+    std::cout << "prefixed uri : " << this->uri << std::endl;
+    this->fixed_uri += cur_server.locations[this->index].root + this->uri;
     std::cout << "fixed_uri : " << this->fixed_uri << std::endl;
-    // std::cout << "fixeddd : uri : " << uri << std::endl;
-    // std::cout << uri << std::endl;
+
 }
 
 void Response::set_autoindex(std::string uri){
@@ -76,21 +80,22 @@ void Response::set_autoindex(std::string uri){
     // std::cout << outputFile << std::endl;
 }
 
-std::string Response::file_handler(std::string uri){
+void Response::file_handler(std::string uri){
     //first we need to check if the location has cgi
+    
     std::string path = uri;
     this->file_content = "";
-    std::string line;
     std::ifstream myfile(path.c_str());
     if (!myfile.is_open())
         std::cerr << "Unable to open file" << std::endl;
     std::ostringstream oss;
     oss << myfile.rdbuf();
-    line = oss.str();
-    // std::cout << line << std::endl;
+    this->file = oss.str();
+    this->status_code = "200 OK\r\n";
+    // std::cout << this->file << std::endl;
     // std::cout << file_content << std::endl;
-    return (line);
 }
+
 void Response::dir_handler(std::string uri, ServerBlock &cur_server){
     (void) cur_server;
     if (uri[uri.length() - 1] != '/'){
@@ -125,7 +130,7 @@ void Response::dir_handler(std::string uri, ServerBlock &cur_server){
 std::string Response::check_type(){
     struct stat state;
     // std::cout << stat(this->uri.c_str(), &state) << std::endl;
-    if (stat(this->uri.c_str(), &state) != 0)
+    if (stat(this->fixed_uri.c_str(), &state) != 0)
         return ("File Not Found");
     else if (S_ISDIR(state.st_mode))
         return ("Directory");
@@ -140,7 +145,6 @@ void Response::loc_match(std::string uri, ServerBlock &cur_server) {
     std::string best_match;  // Store the best matching location path
     long unsigned int best_match_length = 0;  // Store the length of the best match
     std::string location;
-    std::cout << "uri : " << uri << std::endl;
     while (this->index < cur_server.locations.size()) {
         location = cur_server.locations[this->index].path;
         
@@ -164,6 +168,7 @@ void Response::loc_match(std::string uri, ServerBlock &cur_server) {
         // No match found, use a default location
         this->location = "/";
     }
+    this->index--;
 }
 
 void Response::response_generator(){
@@ -181,7 +186,8 @@ void Response::response_generator(){
         this->response_string += it->first + it->second;
         this->response_string += "\n";
     }
-    this->response_string += this->body;
+    this->response_string += this->file;
+    std::cout << "response : " << this->response_string << std::endl;
     // std::cout << this->response_string << std::endl;
     // std::cout << this->response_string << std::endl;
     // this=>
@@ -191,18 +197,20 @@ void Response::GET(ServerBlock &cur_server){
     // std::cout << "1st : size : " << cur_server.locations.size() << std::endl;
     // std::cout << cur_server.server_name << std::endl;
     loc_match(this->uri, cur_server);
-    std::cout << "location : " << this->location << std::endl;
+    // std::cout << "location : " << this->location << std::endl;
     uri_fix(this->location, cur_server);
-    std::cout << "new_location : " << this->location << std::endl;
+    // std::cout << "new_location : " << this->fixed_uri << std::endl;
     
     
     // std::cout << "index : " << cur_server.server_name << std::endl;
     // std::cout << this->uri << std::endl;
     // std::cout << check_type() << std::endl;
-    if (check_type() == "File")
-       file_handler(this->uri);
+    if (check_type() == "File"){
+        std::cout << "File" << std::endl;
+       file_handler(this->fixed_uri);
+       }
     else if (check_type() == "Directory")
-      dir_handler(this->uri, cur_server);
+      dir_handler(this->fixed_uri, cur_server);
     else
         std::cout << "File Not Found" << std::endl;
     response_generator();
