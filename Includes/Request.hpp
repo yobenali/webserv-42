@@ -13,7 +13,7 @@
 
 class req {
     public:
-        std::istringstream *iss_ptr;
+        // std::istringstream *iss_ptr;
         req();
         req(std::string str, ServerBlock &cur_server);
         ~req();

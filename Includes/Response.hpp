@@ -26,6 +26,7 @@ class Response {
     std::string check_type();
     void init(ServerBlock &cur_server, req &request);
     void response_generator();
+    void content_type();
     //GET methods
     void GET(ServerBlock &cur_server);
     void loc_match(std::string uri, ServerBlock &cur_server);
@@ -36,8 +37,6 @@ class Response {
     //POST methods
     void POST(ServerBlock &cur_server);
 
-
-    
 };
 
 #endif

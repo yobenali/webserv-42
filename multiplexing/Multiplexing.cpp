@@ -139,7 +139,7 @@ void Multiplexing::Start(Servers &server)
 			continue ;
 		for (long unsigned int i = 0; i < nfds && re > 0; i++) {
 			if (fds[i].fd != -1 && fds[i].revents != 0){
-				std::cout << "well we here, re : " << re << " " << fds[i].fd << std::endl;
+				// std::cout << "well we here, re : " << re << " " << fds[i].fd << std::endl;
 				if (fds[i].revents & POLLIN)
 				{
 				
@@ -147,15 +147,15 @@ void Multiplexing::Start(Servers &server)
 					{
 						ClientBlock client;
 						client.socket = accept(fds[i].fd, (struct sockaddr *) &(client.addr), &(client.addr_len));
-						std::cout << "something " << client.socket << " " << fds[i].fd << " " << errno << std::endl;
+						// std::cout << "something " << client.socket << " " << fds[i].fd << " " << errno << std::endl;
 						AddSocket(client.socket);
 						// std::cout << "new request " << std::endl;
 						SetEvents(client.socket, POLLIN);
 						clientMap[client.socket] = client;
-						std::cout << "POLLIN SET " << clientMap[fds[i].fd].socket << std::endl;
+						// std::cout << "POLLIN SET " << clientMap[fds[i].fd].socket << std::endl;
 					}
 					else {
-						std::cout << "new request " << clientMap[fds[i].fd].socket << std::endl;
+						// std::cout << "new request " << clientMap[fds[i].fd].socket << std::endl;
 						//mehdi aji
 						// char *buffer = new char[10000];
 						std::string buffer = buffer_append(clientMap[fds[i].fd]);
@@ -176,8 +176,8 @@ void Multiplexing::Start(Servers &server)
 						// re--;
 						// 
 						SetEvents(clientMap[fds[i].fd].socket, POLLOUT);
-						std::cout << "POLLOUT SET " << clientMap[fds[i].fd].socket << std::endl;
-						std::cout << "fds[i].fd " << fds[i].fd << std::endl;
+						// std::cout << "POLLOUT SET " << clientMap[fds[i].fd].socket << std::endl;
+						// std::cout << "fds[i].fd " << fds[i].fd << std::endl;
 
 
 					}

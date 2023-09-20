@@ -6,7 +6,7 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/10 04:45:48 by omi               #+#    #+#             */
-/*   Updated: 2023/09/20 03:34:34 by OMI              ###   ########.fr       */
+/*   Updated: 2023/09/20 05:49:44 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -204,8 +204,15 @@ void Response::loc_match(std::string uri, ServerBlock &cur_server) {
     this->index--;
 }
 
+void Response::content_type(){
+    //check the type of the file and return the content type
+    std::cout << this->uri << std::endl;
+    
+}
+
 void Response::response_generator(){
-    std::cout << "response called" << std::endl;;
+    std::cout << "response called" << std::endl;
+    content_type();
     std::cout << this->status_code << std::endl;
     this->response_string = "";
     // this->http_version = "HTTP/1.1";
@@ -218,7 +225,7 @@ void Response::response_generator(){
     myfile.open ("example.html");
     std::map<std::string, std::string>::iterator it;
     // this->response_string += "\n";
-    this->response_string += "Content-Type: image/jpg\r\n";
+    this->response_string += "Content-Type: text/html\r\n";
     this->response_string += this->content_length + "\r\n\r\n";
     // for (it = this->Header.begin(); it != this->Header.end(); ++it) {
     //     this->response_string += it->first + it->second;
