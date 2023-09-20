@@ -6,7 +6,7 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/10 04:45:48 by omi               #+#    #+#             */
-/*   Updated: 2023/09/19 07:47:07 by OMI              ###   ########.fr       */
+/*   Updated: 2023/09/20 03:34:34 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,16 +16,17 @@
 #include "../Includes/Request.hpp"
 
 Response::Response(){
-    std::cout << "Response constructor called" << std::endl;
+    // std::cout << "Response constructor called" << std::endl;
 }
 
 void Response::init(ServerBlock &cur_server, req &request){
-    std::cout << "---------------------------" <<   std::endl;
+    std::cout << "you're using the init function" <<   std::endl;
     if(method == "GET")
         // std::cout << "GETTING" << std::endl;
         GET(cur_server);
     else if(method == "POST")
-        std::cout << "POSTING" << std::endl;
+        POST(cur_server);
+        // std::cout << "POSTING" << std::endl;
     else if(method == "DELETE")
         std::cout << "DELETING" << std::endl;
     (void) request;
@@ -127,21 +128,6 @@ void Response::file_handler(std::string uri) {
         myfile.close();
     }
 
-// void Response::file_handler(std::string uri){
-//     //first we need to check if the location has cgi
-    
-//     std::string path = uri;
-//     this->file_content = "";
-//     std::ifstream myfile(path.c_str());
-//     if (!myfile.is_open())
-//         std::cerr << "Unable to open file" << std::endl;
-//     std::ostringstream oss;
-//     oss << myfile.rdbuf();
-//     this->file = oss.str();
-//     this->status_code = "200 OK\r\n";
-//     // std::cout << this->file << std::endl;
-//     // std::cout << file_content << std::endl;
-// }
 
 void Response::dir_handler(std::string uri, ServerBlock &cur_server){
     (void) cur_server;
@@ -232,7 +218,7 @@ void Response::response_generator(){
     myfile.open ("example.html");
     std::map<std::string, std::string>::iterator it;
     // this->response_string += "\n";
-    this->response_string += "Content-Type: text/html\r\n";
+    this->response_string += "Content-Type: image/jpg\r\n";
     this->response_string += this->content_length + "\r\n\r\n";
     // for (it = this->Header.begin(); it != this->Header.end(); ++it) {
     //     this->response_string += it->first + it->second;
@@ -283,5 +269,12 @@ void Response::GET(ServerBlock &cur_server){
 }
 
 Response::~Response(){
-    std::cout << "Responsse destructor called" << std::endl;
+    // std::cout << "Responsse destructor called" << std::endl;
+}
+
+void Response::POST(ServerBlock &cur_server){
+    //Check if location supports upload
+    
+    loc_match(this->uri, cur_server);
+    std::cout << "location : " << this->location << std::endl;
 }

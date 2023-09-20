@@ -12,12 +12,14 @@ Multiplexing::Multiplexing(const Multiplexing &obj)
 {
     this->fds = obj.fds;
     this->nfds = obj.nfds;
+	this->clientMap = obj.clientMap;
 }
 
 Multiplexing &Multiplexing::operator=(const Multiplexing &obj)
 {
     this->fds = obj.fds;
     this->nfds = obj.nfds;
+	this->clientMap = obj.clientMap;
     return (*this);
 }
 
@@ -53,7 +55,7 @@ void Multiplexing::SetEvents(int fd, int event)
 
 int Multiplexing::CreatSocket(const char* host, const char *port)
 {
-	int optval;
+	int optval = 1;
 	int socket_listen;
 	struct addrinfo hints;
 	std::memset(&hints, 0, sizeof(hints));
@@ -63,8 +65,9 @@ int Multiplexing::CreatSocket(const char* host, const char *port)
 	struct addrinfo *bind_address;
 	getaddrinfo(host, port, &hints, &bind_address);
 	socket_listen = socket(bind_address->ai_family, bind_address->ai_socktype, bind_address->ai_protocol);
-	fcntl(socket_listen, F_SETFL, O_NONBLOCK, FD_CLOEXEC);
     setsockopt(socket_listen, SOL_SOCKET, SO_REUSEADDR, &optval, sizeof(optval));
+	optval = 1;
+    setsockopt(socket_listen, SOL_SOCKET, SO_REUSEPORT, &optval, sizeof(optval));
 	if (socket_listen < 0) {
 		std::cerr << "socket() failed. (" << errno << ")" << std::endl;
 		exit(1);	std::cout << "| " << host << " " << port << std::endl;
@@ -81,6 +84,7 @@ int Multiplexing::CreatSocket(const char* host, const char *port)
  		exit(1);
  	}
 	std::cout << "Setting socket..." << std::endl;
+	fcntl(socket_listen, F_SETFL, O_NONBLOCK, FD_CLOEXEC);
 	AddSocket(socket_listen);
 	SetEvents(socket_listen, POLLIN);
 	fdSockets.push_back(socket_listen);
@@ -104,20 +108,20 @@ std::string Multiplexing::buffer_append(ClientBlock &client)
 	std::string buffer;
 	char *buf = new char[10000];
 	int re;
-	while (1)
-	{
+			std::cout << "buffer append " << client.socket << std::endl;
+
 		re = recv(client.socket, buf, 10000, 0);
-		if (re < 0)
-			break ;
-		buf[re] = '\0';
+		if (re <= 0){
+			close(client.socket);
+			RemoveSocket(client.socket);
+			clientMap.erase(client.socket);
+			return "";
+		}
 		buffer.append(buf);
-		if (re == 0)
-			break ;
-	}
 	return (buffer);
 }
 
-void Multiplexing::Start(Servers &server, ClientBlock &client)
+void Multiplexing::Start(Servers &server)
 {
 	int re;
 	std::vector<ServerBlock> &ll = server.server_list;
@@ -130,35 +134,38 @@ void Multiplexing::Start(Servers &server, ClientBlock &client)
 	while (1)
 	{
 		re = poll(fds, nfds, 1000);
-		// std::cout << re << std::endl;
+		std::cout << re << std::endl;
 		if (re < 0)
 			continue ;
-		for (long unsigned int i = 0; i < nfds && re >= 0; i++) {
+		for (long unsigned int i = 0; i < nfds && re > 0; i++) {
 			if (fds[i].fd != -1 && fds[i].revents != 0){
-				//std::cout << re << std::endl;
+				std::cout << "well we here, re : " << re << " " << fds[i].fd << std::endl;
 				if (fds[i].revents & POLLIN)
 				{
 				
 					if (CheckFds(fds[i].fd, server))
 					{
+						ClientBlock client;
 						client.socket = accept(fds[i].fd, (struct sockaddr *) &(client.addr), &(client.addr_len));
+						std::cout << "something " << client.socket << " " << fds[i].fd << " " << errno << std::endl;
 						AddSocket(client.socket);
-						std::cout << "new request " << std::endl;
+						// std::cout << "new request " << std::endl;
 						SetEvents(client.socket, POLLIN);
-						std::cout << "POLLIN SET" << std::endl;
+						clientMap[client.socket] = client;
+						std::cout << "POLLIN SET " << clientMap[fds[i].fd].socket << std::endl;
 					}
 					else {
-						// std::cout << "new request " << std::endl;
+						std::cout << "new request " << clientMap[fds[i].fd].socket << std::endl;
 						//mehdi aji
 						// char *buffer = new char[10000];
-						std::string buffer = buffer_append(client);
+						std::string buffer = buffer_append(clientMap[fds[i].fd]);
 						// std::cout << " buffer  :  "  << buffer << std::endl;
 						// recv(client.socket, buffer, 1000, 0);
 						// if (recv(client.socket, buffer, 1000, MSG_DONTWAIT) < 0){
 						// 	// I need to create a method that takes the buffer and appends it to a string and then returns the string for the request to take place.
 						// 	// things to take notice of : need to append the buffer to the string and then check for the carriage return to not lose any extra data.
 						// 	// store the body in a seperate file no need to store it in the request class.
-						client.request = req(buffer, server.server_list[server.index_server]);
+						clientMap[fds[i].fd].request = req(buffer, server.server_list[server.index_server]);
 						// 	std::cout << "errrr---------------------------" << std::endl;			
 						// 	exit(10);
 						// }
@@ -168,24 +175,29 @@ void Multiplexing::Start(Servers &server, ClientBlock &client)
 						// std::cout << re << std::endl;
 						// re--;
 						// 
-						SetEvents(client.socket, POLLOUT);
-						std::cout << "POLLOUT SET" << std::endl;
+						SetEvents(clientMap[fds[i].fd].socket, POLLOUT);
+						std::cout << "POLLOUT SET " << clientMap[fds[i].fd].socket << std::endl;
+						std::cout << "fds[i].fd " << fds[i].fd << std::endl;
+
 
 					}
 
 				}
 				else if (fds[i].revents & POLLOUT)
 				{
-					client.response = Response(server.server_list[server.index_server], client.request);
-					std::cout << send(client.socket, client.response.response_string.c_str(), client.response.response_string.size(), 0) << std::endl;
-					std::cout << client.response.file.c_str() << std::endl;
-					// send(client.socket, client.response.response_string.c_str(), client.response.response_string.size(), 0);
+					clientMap[fds[i].fd].response = Response(server.server_list[server.index_server], clientMap[fds[i].fd].request);
+					// std::cout << send(clientMap[fds[i].fd].socket, clientMap[fds[i].fd].response.response_string.c_str(), clientMap[fds[i].fd].response.response_string.size(), 0) << std::endl;
+					std::cout << clientMap[fds[i].fd].response.file.c_str() << std::endl;
+					send(clientMap[fds[i].fd].socket, clientMap[fds[i].fd].response.response_string.c_str(), clientMap[fds[i].fd].response.response_string.size(), 0);
 					// send(client.socket, client.file.c_str(), client.body.size(), 0);
 					// SetEvents(client.socket, POLLIN);
+					close(clientMap[fds[i].fd].socket);
+					RemoveSocket(clientMap[fds[i].fd].socket);
+					clientMap.erase(fds[i].fd);
 					// exit(10);
 				}
-			}	
 			re--;
+			}	
 		}
 	}
 }

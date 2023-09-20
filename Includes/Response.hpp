@@ -24,14 +24,17 @@ class Response {
     Response();
     ~Response();
     std::string check_type();
-    void file_handler(std::string path);
+    void init(ServerBlock &cur_server, req &request);
     void response_generator();
-    void loc_match(std::string uri, ServerBlock &cur_server);
+    //GET methods
     void GET(ServerBlock &cur_server);
+    void loc_match(std::string uri, ServerBlock &cur_server);
     void uri_fix(std::string &uri, ServerBlock &cur_server);
+    void file_handler(std::string path);
     void dir_handler(std::string uri, ServerBlock &cur_server);
     void set_autoindex(std::string uri);
-    void init(ServerBlock &cur_server, req &request);
+    //POST methods
+    void POST(ServerBlock &cur_server);
 
 
     

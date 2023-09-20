@@ -3,6 +3,7 @@
 #include "../Includes/Parsing.hpp"
 #include "../Includes/Request.hpp"
 #include "../Includes/Response.hpp"
+#include <map>
 #include <poll.h>
 #include <signal.h>
 #include <sys/types.h>
@@ -27,12 +28,13 @@ class Multiplexing {
 		struct pollfd *fds;
 		nfds_t nfds;
 		std::vector<int> fdSockets;
+		std::map<int, ClientBlock> clientMap;
 		Multiplexing();
 		Multiplexing(const Multiplexing &obj); 
 		Multiplexing &operator=(const Multiplexing &obj); 
 		~Multiplexing(); 
 		int CreatSocket(const char* host, const char *port);
-		void Start(Servers &server, ClientBlock &client);
+		void Start(Servers &server);
 		void AddSocket(int fd);
 		void RemoveSocket(int fd); 
 		void SetEvents(int fd, int event);
