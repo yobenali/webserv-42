@@ -25,6 +25,8 @@ int main(int ac, char **av)
                 nb++;
             else if (line.find("}") != std::string::npos)
                 nb--;
+            else if (line.find("#") != std::string::npos) // PRONLEM HERE
+                line.clear();
             tmpV.push_back(line);
             if (nb == 0)
             {

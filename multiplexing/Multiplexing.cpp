@@ -108,7 +108,7 @@ std::string Multiplexing::buffer_append(ClientBlock &client)
 	std::string buffer;
 	char *buf = new char[10000];
 	int re;
-			std::cout << "buffer append " << client.socket << std::endl;
+			// std::cout << "buffer append " << client.socket << std::endl;
 
 		re = recv(client.socket, buf, 10000, 0);
 		if (re <= 0){

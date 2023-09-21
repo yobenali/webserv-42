@@ -202,7 +202,7 @@ int	CheckFile(char** av)
             nb++;
         else if (line.find("}") != std::string::npos)
             nb--;
-    }
+	}
     if (nb != 0){
         std::cerr << "Invalide config file" << std::endl;
 		return 1;
@@ -390,6 +390,11 @@ void	Servers::Server_parsing(std::vector<std::string> &tmpV, Servers &server, Se
     std::vector<std::string>::iterator l_it = tmpV.end();
 	std::string str;
     std::string word;
+	// for(size_t i = 0; i < tmpV.size(); i++)
+	// {
+	// 	std::cout << tmpV[i] << std::endl;
+		
+	// }
 	int nb = 0;
 	cur_server.sockfd = -1;
 	while (p_it != l_it)
@@ -503,6 +508,7 @@ void	Servers::Server_parsing(std::vector<std::string> &tmpV, Servers &server, Se
 		cur_server.loc_size = cur_server.locations.size();
 		// std::cout << "loc_size : " << server.loc_size << std::endl;
 	std::vector<ServerBlock> sl = server.server_list;
+	// std::cout << sl.size() << " <<< \n";
 	for (long unsigned int i = 0; i < sl.size(); i++)
 	{
 		for (long unsigned int j = 0; j < sl[i].locations.size(); j++)
@@ -512,9 +518,10 @@ void	Servers::Server_parsing(std::vector<std::string> &tmpV, Servers &server, Se
 				exit(1);
 			}
 		}
-		if (sl[i].listen_ports == cur_server.listen_ports && sl[i].host == cur_server.host){
+		if (i > 1 && sl[i].listen_ports == cur_server.listen_ports && sl[i].host == cur_server.host){
 			if (sl[i].server_name == cur_server.server_name){
-				std::cout << "Invalide conf file" << std::endl;
+				std::cout << sl[i].server_name << " " << cur_server.server_name << std::endl;
+				std::cout << "Invalide conf file <<" << std::endl;
 				exit(1);
 			}
 		}

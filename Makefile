@@ -4,7 +4,7 @@ SRC = main.cpp parsing/ParsingConfig.cpp multiplexing/Multiplexing.cpp request/R
 
 CC = g++
 
-CPPFLAGS = -Wall -Wextra -Werror -std=c++98
+CPPFLAGS = -Wall -Wextra -Werror -std=c++98 -fsanitize=address -g3
 
 $(NAME) : $(SRC)
 	$(CC) $(CPPFLAGS) $(SRC) -o $(NAME)

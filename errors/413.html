@@ -4,9 +4,42 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>413 - Request Entity Too Large</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            text-align: center;
+            padding: 100px;
+        }
+        .container {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        h1 {
+            color: #e74c3c;
+            font-size: 100px;
+            margin: 0;
+        }
+        p {
+            font-size: 24px;
+            color: #333;
+        }
+        a {
+            text-decoration: none;
+            color: #3498db;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
 </head>
 <body>
-    <h1>413 - Request Entity Too Large</h1>
-    <p>The request you made contains a request entity (e.g., request body) that is too large for the server to process. Please check your request and ensure it complies with the server's size limits.</p>
+    <div class="container">
+        <h1>413</h1>
+        <p>Oops! The request entity you sent is too large for this server to handle.</p>
+        <p>Go back to the <a href="/">home page</a> or reduce the size of your request.</p>
+    </div>
 </body>
 </html>

@@ -6,7 +6,7 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/10 04:45:48 by omi               #+#    #+#             */
-/*   Updated: 2023/09/20 05:49:44 by OMI              ###   ########.fr       */
+/*   Updated: 2023/09/21 02:30:28 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,12 +53,15 @@ void Response::uri_fix(std::string &uri, ServerBlock &cur_server){
     // if (uri[uri.length() - 1] == '/')
     //     uri.erase(uri.length() - 1, 1);
     (void)uri;
+    // (void)cur_server;
+    // std::cout << this->index << " << index\n"; 
     this->fixed_uri = "";
     std::cout << " uri pre : " << this->uri << std::endl;
     this->uri.erase(0, this->location.length());
     std::cout << "prefixed uri : " << this->uri << std::endl;
+    std::cout << cur_server.locations[this->index].root << " << HERE " << std::endl;
     this->fixed_uri += cur_server.locations[this->index].root + this->uri;
-    std::cout << "fixed_uri : " << this->fixed_uri << std::endl;
+    // std::cout << "fixed_uri : " << this->fixed_uri << std::endl;
 
 }
 
@@ -77,28 +80,31 @@ void Response::set_autoindex(std::string uri){
     }
 
     closedir(dir);
-    std::string location = uri + "autoindex.html";
+    // std::string location = uri + "autoindex.html";
     
-    std::ofstream outputFile(location.c_str());
-    if (!outputFile) {
-        std::cerr << "Error opening output file." << std::endl;
-        return;
-    }
+    // std::ofstream outputFile(location.c_str());
+    // if (!outputFile) {
+    //     std::cerr << "Error opening output file." << std::endl;
+    //     return;
+    // }
     // Generate HTML auto-index page
-    outputFile << "<html><head><title>Auto Index</title></head><body>" << std::endl;
-    outputFile << "<h1>Auto Index</h1>" << std::endl;
-    outputFile << "<ul>" << std::endl;
+    this->file = "<html><head><title>Auto Index</title></head><body>\n";
+    this->file += "<h1>Auto Index</h1>\n";
+    this->file += "<ul>";
     for (size_t i = 0; i < directoryContents.size(); ++i) { 
-        outputFile << "<li><a href=\"" << directoryContents[i] << "\">" << directoryContents[i] << "</a></li>" << std::endl;
+        this->file += "<li><a href=\"" + directoryContents[i] + "\">" + directoryContents[i] + "</a></li>\n";
     }
-    outputFile << "</ul>" << std::endl;
-    outputFile << "</body></html>" << std::endl;
+    this->file += "</ul>\n";
+    this->file += "</body></html>\n";
+    this->status_code = "200 OK\r\n";
+
+    // this->body = outputFile.c_str();
     // std::cout << outputFile << std::endl;
 }
 
 void Response::file_handler(std::string uri) {
         // First, we need to check if the location has CGI
-
+        std::cout << "requested uri : " << uri << std::endl;
         std::string path = uri;
         this->file_content = "";
 
@@ -131,9 +137,11 @@ void Response::file_handler(std::string uri) {
 
 void Response::dir_handler(std::string uri, ServerBlock &cur_server){
     (void) cur_server;
+    std::cout << "URI  : <<<<<<<<<<<" << uri << std::endl;
     if (uri[uri.length() - 1] != '/'){
         this->status_code = "301 Moved Permanently";  
         uri += '/';
+        dir_handler(uri, cur_server);
         // std::cout << "uri : " << uri << std::endl;
         std::cout << "301 Moved Permanently" << std::endl;      
         }
@@ -162,6 +170,7 @@ void Response::dir_handler(std::string uri, ServerBlock &cur_server){
 
 std::string Response::check_type(){
     struct stat state;
+    // std::cout << "fixed_uri : " << this->fixed_uri.c_str() << std::endl;
     // std::cout << stat(this->uri.c_str(), &state) << std::endl;
     if (stat(this->fixed_uri.c_str(), &state) != 0)
         return ("File Not Found");
@@ -178,6 +187,7 @@ void Response::loc_match(std::string uri, ServerBlock &cur_server) {
     std::string best_match;  // Store the best matching location path
     long unsigned int best_match_length = 0;  // Store the length of the best match
     std::string location;
+    std::cout << cur_server.locations.size() << " << SIZE()"<< std::endl;
     while (this->index < cur_server.locations.size()) {
         location = cur_server.locations[this->index].path;
         
@@ -201,7 +211,9 @@ void Response::loc_match(std::string uri, ServerBlock &cur_server) {
         // No match found, use a default location
         this->location = "/";
     }
-    this->index--;
+    if(this->index > 0)
+        this->index--;
+    std::cout << location << " << Location" << "\n";
 }
 
 void Response::content_type(){
@@ -225,14 +237,15 @@ void Response::response_generator(){
     myfile.open ("example.html");
     std::map<std::string, std::string>::iterator it;
     // this->response_string += "\n";
-    this->response_string += "Content-Type: text/html\r\n";
-    this->response_string += this->content_length + "\r\n\r\n";
+    // this->response_string += "Content-Type: text/html\r\n";
+    // this->response_string += this->content_length + "\r\n\r\n";
     // for (it = this->Header.begin(); it != this->Header.end(); ++it) {
     //     this->response_string += it->first + it->second;
     //     this->response_string += "\n";
     // }
     // std::cout << this->Header["Content-Type"] << std::endl;
     this->response_string += this->file + "\r\n\r\n";
+    std::cout << this->file << std::endl;
     // std::cout << this->file << std::endl;
     myfile << this->file;
     std::cout << "response : " << this->response_string << std::endl;
@@ -243,7 +256,8 @@ void Response::response_generator(){
 }
 void Response::GET(ServerBlock &cur_server){
     // std::cout << "1st : size : " << cur_server.locations.size() << std::endl;
-    // std::cout << cur_server.server_name << std::endl;
+    // std::cout << cur_server.server_name << std::endl;'
+    
     loc_match(this->uri, cur_server);
     // std::cout << "location : " << this->location << std::endl;
     uri_fix(this->location, cur_server);
