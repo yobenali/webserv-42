@@ -6,7 +6,7 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/10 04:45:48 by omi               #+#    #+#             */
-/*   Updated: 2023/09/21 02:30:28 by OMI              ###   ########.fr       */
+/*   Updated: 2023/09/21 03:09:31 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,8 +60,8 @@ void Response::uri_fix(std::string &uri, ServerBlock &cur_server){
     this->uri.erase(0, this->location.length());
     std::cout << "prefixed uri : " << this->uri << std::endl;
     std::cout << cur_server.locations[this->index].root << " << HERE " << std::endl;
-    this->fixed_uri += cur_server.locations[this->index].root + this->uri;
-    // std::cout << "fixed_uri : " << this->fixed_uri << std::endl;
+    this->fixed_uri += cur_server.locations[this->index].root + "/" + this->uri;
+    std::cout << "fixed_uri : " << this->fixed_uri << std::endl;
 
 }
 

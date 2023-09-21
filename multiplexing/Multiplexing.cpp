@@ -31,26 +31,29 @@ Multiplexing::~Multiplexing()
 
 void Multiplexing::AddSocket(int fd)
 {
-	int i = 0;
-	while (this->fds[i].fd != -1)
+	long unsigned int i = 0;
+	while (i < this->nfds && this->fds[i].fd != -1)
 		i++;
-	this->fds[i].fd = fd;
+	if (i < this->nfds)
+		this->fds[i].fd = fd;
 }
 
 void Multiplexing::RemoveSocket(int fd)
 {
-	int i = 0;
-	while (this->fds[i].fd != fd)
+	long unsigned int i = 0;
+	while (i < this->nfds && this->fds[i].fd != fd)
 		i++;
-	this->fds[i].fd = -1;
+	if (i < this->nfds)
+		this->fds[i].fd = -1;
 }
 
 void Multiplexing::SetEvents(int fd, int event)
 {
-	int i = 0;
-	while (this->fds[i].fd != fd)
+	long unsigned int i = 0;
+	while (i < this->nfds && this->fds[i].fd != fd)
 		i++;
-	this->fds[i].events = event; 
+	if (i < this->nfds)
+		this->fds[i].events = event; 
 }
 
 int Multiplexing::CreatSocket(const char* host, const char *port)
@@ -147,11 +150,11 @@ void Multiplexing::Start(Servers &server)
 					{
 						ClientBlock client;
 						client.socket = accept(fds[i].fd, (struct sockaddr *) &(client.addr), &(client.addr_len));
+						clientMap[client.socket] = client;
 						// std::cout << "something " << client.socket << " " << fds[i].fd << " " << errno << std::endl;
 						AddSocket(client.socket);
 						// std::cout << "new request " << std::endl;
 						SetEvents(client.socket, POLLIN);
-						clientMap[client.socket] = client;
 						// std::cout << "POLLIN SET " << clientMap[fds[i].fd].socket << std::endl;
 					}
 					else {
