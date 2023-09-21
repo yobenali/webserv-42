@@ -187,6 +187,10 @@ int	CheckFile(char** av)
 	std::ifstream configFile(av[1]);
     std::string line;
     while (std::getline(configFile, line)) {
+		if (line.find("#") != std::string::npos){
+            line.clear();
+     	    continue;
+        }
         if (line.find("{") != std::string::npos)
             nb++;
         else if (line.find("}") != std::string::npos)
@@ -303,11 +307,12 @@ void    ServerBlock::Location_parsing(std::vector<std::string> &tmpS, ServerBloc
 			std::istringstream rootStream(*p_it);
 			rootStream >> root >> str >> word;
 			if (CheckEndLine(str) && !rootStream && isPathValid(str.erase(str.size() - 1).c_str()))
-				cur_location.root = str.erase(str.size() - 1);
+				cur_location.root = str;
 			else {
 				std::cerr << "Invalide Root\n";
 				std::exit(1);
 			}
+			std::cout << "root : " << cur_location.root << std::endl;
 		}
 		else if (p_it->find("cgi_exec") != std::string::npos){
 			std::string index = "cgi_exec";
@@ -335,7 +340,7 @@ void    ServerBlock::Location_parsing(std::vector<std::string> &tmpS, ServerBloc
 			std::istringstream pathStream(*p_it);
 			pathStream >> index >> str >> word;
 			if (CheckEndLine(str) && !pathStream && isPathValid(str.erase(str.size() - 1).c_str()))
-				cur_location.cgi_path = str.erase(str.size() - 1);
+				cur_location.cgi_path = str;
 			else {
 				std::cerr << "Invalide cgi_path\n";
 				std::exit(1);
@@ -348,7 +353,7 @@ void    ServerBlock::Location_parsing(std::vector<std::string> &tmpS, ServerBloc
 			str.clear();
 			uploadStream >> upload >> word >> str;
 			if (!word.empty() && word[0] != ';' && !uploadStream && isPathValid(word.erase(word.size() - 1).c_str()))
-				cur_location.upload_path = word.erase(word.size() - 1);
+				cur_location.upload_path = word;
 			else {
 				std::cerr << "Invaide upload path" << std::endl;
 				std::exit(1);
@@ -375,7 +380,7 @@ void    ServerBlock::Location_parsing(std::vector<std::string> &tmpS, ServerBloc
 			word.clear();
 			returnStream >> ret >> index >> word >> str;
 			if (!word.empty() && word[0] != ';' && !returnStream && isPathValid(word.erase(word.size() - 1).c_str()))
-				cur_location.redirect_path = word.erase(word.size() - 1);
+				cur_location.redirect_path = word;
 			else {
 				std::cerr << "Invaide redirect" << std::endl;
 				std::exit(1);
@@ -504,7 +509,8 @@ void	Servers::Server_parsing(std::vector<std::string> &tmpV, Servers &server, Se
 		else {
 			if (p_it->find("}") != std::string::npos);
 			else {
-				std::cout << *p_it << std::endl;
+				std::cout << "shit" << *p_it << std::endl;
+
 				std::cout << "Invalide server block" << std::endl;
 				exit(1);
 			}
@@ -512,23 +518,25 @@ void	Servers::Server_parsing(std::vector<std::string> &tmpV, Servers &server, Se
 		p_it++;
 
     }
+	std::cout << "shit >>>>>>>>>>>>>>>>>>>>>>>>>." << std::endl; 
 		cur_server.loc_size = cur_server.locations.size();
 		// std::cout << "loc_size : " << server.loc_size << std::endl;
 	std::vector<ServerBlock> sl = server.server_list;
 	// std::cout << sl.size() << " <<< \n";
 	for (long unsigned int i = 0; i < sl.size(); i++)
 	{
-		for (long unsigned int j = 0; j < sl[i].locations.size(); j++)
-		{
-			if ((sl[i].locations[j].index.empty() && !sl[i].locations[j].autoindex) || (!sl[i].locations[j].index.empty() && sl[i].locations[j].autoindex)){
-				std::cout << "Invalide indexing" << std::endl;
-				exit(1);
-			}
-		}
-		if (i > 1 && sl[i].listen_ports == cur_server.listen_ports && sl[i].host == cur_server.host){
+	// 	for (long unsigned int j = 0; j < sl[i].locations.size(); j++)
+	// 	{
+	// 		if ((sl[i].locations[j].index.empty() && !sl[i].locations[j].autoindex) || (!sl[i].locations[j].index.empty() && sl[i].locations[j].autoindex)){
+	// 			std::cout << "Invalide indexing" << std::endl;
+	// 			exit(1);
+	// 		}
+	// 	}
+		std::cout << "inedx value : >>>>>>>>> " << sl.size() << std::endl;
+		if (sl.size() > 2 && sl[i].listen_ports == cur_server.listen_ports && sl[i].host == cur_server.host){
 			if (sl[i].server_name == cur_server.server_name){
-				std::cout << sl[i].server_name << " " << cur_server.server_name << std::endl;
-				std::cout << "Invalide conf file <<" << std::endl;
+				// std::cout << sl[i].server_name << " " << cur_server.server_name << std::endl;
+				std::cout << "Invalide conf file  <<" << std::endl;
 				exit(1);
 			}
 		}

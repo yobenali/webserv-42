@@ -6,7 +6,7 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/10 04:45:48 by omi               #+#    #+#             */
-/*   Updated: 2023/09/21 05:21:28 by OMI              ###   ########.fr       */
+/*   Updated: 2023/09/21 20:56:34 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,7 +59,7 @@ void Response::uri_fix(std::string &uri, ServerBlock &cur_server){
     std::cout << " uri pre : " << this->uri << std::endl;
     this->uri.erase(0, this->location.length());
     std::cout << "prefixed uri : " << this->uri << std::endl;
-    std::cout << cur_server.locations[this->index].root << " << HERE " << std::endl;
+    // std::cout << cur_server.locations[this->index].root + 'v' << " << HERE " << std::endl;
     this->fixed_uri += cur_server.locations[this->index].root + "/" + this->uri;
     std::cout << "fixed_uri : " << this->fixed_uri << std::endl;
 
@@ -93,7 +93,10 @@ void Response::set_autoindex(std::string uri){
 }
 
 void Response::file_handler(std::string uri) {
+        std::cout << ">>>>>>>>>>>>file_handler" << std::endl;
         // First, we need to check if the location has CGI
+        if (this->uri == "favicon.ico")
+            return;
         std::cout << "requested uri : " << uri << std::endl;
         std::string path = uri;
         this->file_content = "";
@@ -113,7 +116,7 @@ void Response::file_handler(std::string uri) {
         // Read the file into a string
         std::ostringstream oss;
         oss << myfile.rdbuf();
-        this->file = oss.str();
+        this->file += oss.str();
         this->status_code = "200 OK\r\n";
 
         // Set the content length in the response
@@ -204,7 +207,7 @@ void Response::loc_match(std::string uri, ServerBlock &cur_server) {
     }
     if(this->index > 0)
         this->index--;
-    std::cout << location << " << Location" << "\n";
+    // std::cout << cur_server.locations[this->index].root << " << ROOT Location" << "\n";
 }
 
 void Response::content_typeFetch(){
@@ -220,12 +223,12 @@ void Response::content_typeFetch(){
         this->content_type = "image/jpeg";
     else if (type == "mp4")
         this->content_type = "video/mp4";
-    else if (type == "html" || type == "htm" || type == "txt" || type == "ico")
+    else if (type == "html" || type == "htm" || type == "txt")
         this->content_type = "text/html";
     else if (type == "pdf")
         this->content_type = "application/pdf";
-    // else
-    //     this->content_type = "text/plain";
+    else
+        this->content_type = "text/html";
     
 }
 
@@ -254,6 +257,8 @@ void Response::response_generator(){
     // }
     // std::cout << this->Header["Content-Type"] <<t std::endl;
     this->response_string += this->file + "\r\n\r\n";
+    // std::cout << "response : >>>>>>>>>>>>>>> " << this->response_string << std::endl;
+    // exit (1);
     // std::cout << this->file << std::endl;
     // std::cout << this->file << std::endl;
     // myfile << this->file;
@@ -263,40 +268,7 @@ void Response::response_generator(){
     // this=>
     // return ("hi");
 }
-void Response::GET(ServerBlock &cur_server){
-    // std::cout << "1st : size : " << cur_server.locations.size() << std::endl;
-    // std::cout << cur_server.server_name << std::endl;'
-    
-    loc_match(this->uri, cur_server);
-    // std::cout << "location : " << this->location << std::endl;
-    uri_fix(this->location, cur_server);
-    // std::cout << "new_location : " << this->fixed_uri << std::endl;
-    
-    
-    // std::cout << "index : " << cur_server.server_name << std::endl;
-    // std::cout << this->uri << std::endl;
-    // std::cout << check_type() << std::endl;
-    if (check_type() == "File"){
-        std::cout << "File" << std::endl;
-       file_handler(this->fixed_uri);
-       }
-    else if (check_type() == "Directory")
-      dir_handler(this->fixed_uri, cur_server);
-    else
-        std::cout << "File Not Found" << std::endl;
-    response_generator();
-    
-    // parse_uri();
 
-    //if the uri is not found in root get_requesed_respuce return 404
-    //if uri is found get_resource_type return the type of the resource
-    //if res is dir check if has '/' at the end if not return 301
-    //if res is dir check if has index.html if not and autoindex is off then return 403 else return 200 with autoindex page
-    
-    //if res is file check if location has CGI 
-    
-    
-}
 
 Response::~Response(){
     // std::cout << "Responsse destructor called" << std::endl;

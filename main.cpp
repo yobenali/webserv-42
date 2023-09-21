@@ -21,20 +21,24 @@ int main(int ac, char **av)
     	}
         std::string line;
         while (std::getline(configFile >> std::ws, line)) {
+            if (line.find("#") != std::string::npos){
+                line.clear();
+                continue;
+            }
             if (line.find("{") != std::string::npos)
                 nb++;
             else if (line.find("}") != std::string::npos)
                 nb--;
-            else if (line.find("#") != std::string::npos) // PRONLEM HERE
-                line.clear();
-            tmpV.push_back(line);
-            if (nb == 0)
+            if (!line.empty())
+                tmpV.push_back(line);
+            if (nb == 0 && tmpV.size() != 0)
             {
                 server.Server_parsing(tmpV, server, cur_server);
                 cur_server.locations.clear();
                 tmpV.clear();
             }
         }
+        std::cout << server.server_list.size() << std::endl;
         multiplexing.Start(server);
         std::vector<ServerBlock> ll = server.server_list;
             // std::cout << cur_server.locations.size() << std::endl;

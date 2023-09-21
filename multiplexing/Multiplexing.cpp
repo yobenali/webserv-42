@@ -137,12 +137,12 @@ void Multiplexing::Start(Servers &server)
 	while (1)
 	{
 		re = poll(fds, nfds, 1000);
-		// std::cout << re << std::endl;
+		std::cout << re << std::endl;
 		if (re < 0)
 			continue ;
 		for (long unsigned int i = 0; i < nfds && re > 0; i++) {
 			if (fds[i].fd != -1 && fds[i].revents != 0){
-				// std::cout << "well we here, re : " << re << " " << fds[i].fd << std::endl;
+				std::cout << "well we here, re : " << re << " " << fds[i].fd << std::endl;
 				if (fds[i].revents & POLLIN)
 				{
 				
@@ -162,7 +162,7 @@ void Multiplexing::Start(Servers &server)
 						//mehdi aji
 						// char *buffer = new char[10000];
 						std::string buffer = buffer_append(clientMap[fds[i].fd]);
-						// std::cout << " buffer  :  "  << buffer << std::endl;
+						//std::cout << " buffer  :  "  << buffer << std::endl;
 						// recv(client.socket, buffer, 1000, 0);
 						// if (recv(client.socket, buffer, 1000, MSG_DONTWAIT) < 0){
 						// 	// I need to create a method that takes the buffer and appends it to a string and then returns the string for the request to take place.
