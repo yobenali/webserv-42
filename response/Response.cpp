@@ -6,7 +6,7 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/10 04:45:48 by omi               #+#    #+#             */
-/*   Updated: 2023/09/21 03:09:31 by OMI              ###   ########.fr       */
+/*   Updated: 2023/09/21 04:56:59 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,21 +73,11 @@ void Response::set_autoindex(std::string uri){
         std::cerr << "Error opening directory." << std::endl;
         return;
     }
-
     dirent* entry;
     while ((entry = readdir(dir)) != NULL) {
         directoryContents.push_back(entry->d_name);
     }
-
     closedir(dir);
-    // std::string location = uri + "autoindex.html";
-    
-    // std::ofstream outputFile(location.c_str());
-    // if (!outputFile) {
-    //     std::cerr << "Error opening output file." << std::endl;
-    //     return;
-    // }
-    // Generate HTML auto-index page
     this->file = "<html><head><title>Auto Index</title></head><body>\n";
     this->file += "<h1>Auto Index</h1>\n";
     this->file += "<ul>";
@@ -128,7 +118,8 @@ void Response::file_handler(std::string uri) {
 
         // Set the content length in the response
         std::ostringstream content_length_header;
-        content_length_header << "Content-Length: " << file_size << "\r\n";
+        // content_length_header << "Content-Length: " << file_size << "\r\n";
+        content_length_header << file_size;
         this->content_length = content_length_header.str();
 
         myfile.close();
@@ -137,7 +128,7 @@ void Response::file_handler(std::string uri) {
 
 void Response::dir_handler(std::string uri, ServerBlock &cur_server){
     (void) cur_server;
-    std::cout << "URI  : <<<<<<<<<<<" << uri << std::endl;
+    // std::cout << "URI  : <<<<<<<<<<<" << uri << std::endl;
     if (uri[uri.length() - 1] != '/'){
         this->status_code = "301 Moved Permanently";  
         uri += '/';
@@ -194,7 +185,7 @@ void Response::loc_match(std::string uri, ServerBlock &cur_server) {
         // Check if the uri and location completely match
         if (uri == location) {
             this->location = location;
-            std::cout << this->index << std::endl;
+            // std::cout << this->index << std::endl;
             return;  // Exact match found, no need to continue searching
         }
         // Check if the uri starts with the location and it's a longer match
@@ -216,39 +207,57 @@ void Response::loc_match(std::string uri, ServerBlock &cur_server) {
     std::cout << location << " << Location" << "\n";
 }
 
-void Response::content_type(){
+void Response::content_typeFetch(){
     //check the type of the file and return the content type
-    std::cout << this->uri << std::endl;
+    //remove everything after the dot
+    std::string type = this->fixed_uri;
+    std::string::size_type idx = type.rfind('.');
+    if (idx != std::string::npos)
+        type.erase(0, idx + 1);
+    std::cout << "type : " << type << std::endl;
+    
+    if (type == "jpeg" || type == "jpg" || type == "png" || type == "gif")
+        this->content_type = "image/jpeg";
+    else if (type == "mp4")
+        this->content_type = "video/mp4";
+    else if (type == "html" || type == "htm" || type == "txt" || type == "ico")
+        this->content_type = "text/html";
+    else if (type == "pdf")
+        this->content_type = "application/pdf";
+    // else
+        // this->content_type = "text/plain";
     
 }
 
 void Response::response_generator(){
     std::cout << "response called" << std::endl;
-    content_type();
-    std::cout << this->status_code << std::endl;
+    content_typeFetch();
+    // std::cout << this->status_code << std::endl;
     this->response_string = "";
     // this->http_version = "HTTP/1.1";
     this->response_string += "HTTP/1.1";
     this->response_string += " ";
-    this->response_string += this->status_code + "\r\n";
+    this->response_string += this->status_code;
+    // this->response_string += "Content-Type: video/mp4\r\n";
+    this->response_string += "Content-Type: " + this->content_type + "\r\n";
+    this->response_string += "Content-length : " + this->content_length + "\r\n\r\n";
+    std::cout << this->content_type <<std::endl;
     // std::cout  << "response first line : " << this->response_string << std::endl;
     // std::cout << "status code : " << this->status_code << std::endl;
-    std::ofstream myfile;
-    myfile.open ("example.html");
-    std::map<std::string, std::string>::iterator it;
+    // std::ofstream myfile;
+    // myfile.open ("example.html");
+    // std::map<std::string, std::string>::iterator it;
     // this->response_string += "\n";
-    // this->response_string += "Content-Type: text/html\r\n";
-    // this->response_string += this->content_length + "\r\n\r\n";
     // for (it = this->Header.begin(); it != this->Header.end(); ++it) {
     //     this->response_string += it->first + it->second;
     //     this->response_string += "\n";
     // }
-    // std::cout << this->Header["Content-Type"] << std::endl;
+    // std::cout << this->Header["Content-Type"] <<t std::endl;
     this->response_string += this->file + "\r\n\r\n";
-    std::cout << this->file << std::endl;
     // std::cout << this->file << std::endl;
-    myfile << this->file;
-    std::cout << "response : " << this->response_string << std::endl;
+    // std::cout << this->file << std::endl;
+    // myfile << this->file;
+    // std::cout << "response : >>>>>>>>>>>>>>> " << this->response_string << std::endl;
     // std::cout << this->response_string << std::endl;
     // std::cout << this->response_string << std::endl;
     // this=>

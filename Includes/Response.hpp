@@ -16,6 +16,7 @@ class Response {
     std::string method;
     std::string http_version;
     std::string content_length;
+    std::string content_type;
     std::string response_string;
     std::string body;
     std::string file;
@@ -26,7 +27,7 @@ class Response {
     std::string check_type();
     void init(ServerBlock &cur_server, req &request);
     void response_generator();
-    void content_type();
+    void content_typeFetch();
     //GET methods
     void GET(ServerBlock &cur_server);
     void loc_match(std::string uri, ServerBlock &cur_server);

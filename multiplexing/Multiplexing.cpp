@@ -137,7 +137,7 @@ void Multiplexing::Start(Servers &server)
 	while (1)
 	{
 		re = poll(fds, nfds, 1000);
-		std::cout << re << std::endl;
+		// std::cout << re << std::endl;
 		if (re < 0)
 			continue ;
 		for (long unsigned int i = 0; i < nfds && re > 0; i++) {
@@ -190,7 +190,7 @@ void Multiplexing::Start(Servers &server)
 				{
 					clientMap[fds[i].fd].response = Response(server.server_list[server.index_server], clientMap[fds[i].fd].request);
 					// std::cout << send(clientMap[fds[i].fd].socket, clientMap[fds[i].fd].response.response_string.c_str(), clientMap[fds[i].fd].response.response_string.size(), 0) << std::endl;
-					std::cout << clientMap[fds[i].fd].response.file.c_str() << std::endl;
+					// std::cout << clientMap[fds[i].fd].response.file.c_str() << std::endl;
 					send(clientMap[fds[i].fd].socket, clientMap[fds[i].fd].response.response_string.c_str(), clientMap[fds[i].fd].response.response_string.size(), 0);
 					// send(client.socket, client.file.c_str(), client.body.size(), 0);
 					// SetEvents(client.socket, POLLIN);

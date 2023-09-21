@@ -6,7 +6,7 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/30 01:42:40 by omi               #+#    #+#             */
-/*   Updated: 2023/09/20 03:06:43 by OMI              ###   ########.fr       */
+/*   Updated: 2023/09/21 04:39:04 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ req::req(){
 }
 req::req(std::string str, ServerBlock &cur_server){   
     request_line(str, cur_server);
-    std::cout << this->method << std::endl;
+    // std::cout << this->method << std::endl;
     // std::cout << "size :::: " << cur_server.locations.size() << std::endl;
     ALLOWED_CHARS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._~:/?#[]@!$&'()*+,;=%";
 }
