@@ -145,7 +145,7 @@ void Multiplexing::Start(Servers &server)
 				std::cout << "well we here, re : " << re << " " << fds[i].fd << std::endl;
 				if (fds[i].revents & POLLIN)
 				{
-				
+					// std::cout << "POLLIN" << std::endl;
 					if (CheckFds(fds[i].fd, server))
 					{
 						ClientBlock client;

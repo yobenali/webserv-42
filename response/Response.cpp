@@ -6,7 +6,7 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/10 04:45:48 by omi               #+#    #+#             */
-/*   Updated: 2023/09/21 20:56:34 by OMI              ###   ########.fr       */
+/*   Updated: 2023/09/21 22:24:58 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,9 +40,10 @@ Response::Response(ServerBlock &cur_server, req &request){
     this->http_version = request.http_version;
     this->method = request.method;
     this->body = request.body;
+    init(cur_server, request);
     // std::cout << this->uri << std::endl;
     // uri_fix(this->uri);
-    GET(cur_server);   
+    // GET(cur_server);   
     // (void) cur_server;
 }
 
@@ -181,7 +182,7 @@ void Response::loc_match(std::string uri, ServerBlock &cur_server) {
     std::string best_match;  // Store the best matching location path
     long unsigned int best_match_length = 0;  // Store the length of the best match
     std::string location;
-    std::cout << cur_server.locations.size() << " << SIZE()"<< std::endl;
+    // std::cout << cur_server.locations.size() << " << SIZE()"<< std::endl;
     while (this->index < cur_server.locations.size()) {
         location = cur_server.locations[this->index].path;
         
@@ -272,11 +273,4 @@ void Response::response_generator(){
 
 Response::~Response(){
     // std::cout << "Responsse destructor called" << std::endl;
-}
-
-void Response::POST(ServerBlock &cur_server){
-    //Check if location supports upload
-    
-    loc_match(this->uri, cur_server);
-    std::cout << "location : " << this->location << std::endl;
 }

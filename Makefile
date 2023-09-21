@@ -1,10 +1,10 @@
 NAME = Webserv
 
-SRC = main.cpp parsing/ParsingConfig.cpp multiplexing/Multiplexing.cpp request/Request.cpp response/Response.cpp response/GET.cpp
+SRC = main.cpp parsing/ParsingConfig.cpp multiplexing/Multiplexing.cpp request/Request.cpp response/Response.cpp response/GET.cpp response/POST.cpp
 
 CC = g++
 
-CPPFLAGS = -Wall -Wextra -Werror -std=c++98 -fsanitize=address -g3
+CPPFLAGS = -Wall -Wextra -Werror -std=c++98 
 
 $(NAME) : $(SRC)
 	$(CC) $(CPPFLAGS) $(SRC) -o $(NAME)

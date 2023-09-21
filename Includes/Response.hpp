@@ -20,6 +20,7 @@ class Response {
     std::string response_string;
     std::string body;
     std::string file;
+    std::string UP_path;
     std::map<std::string, std::string> Header;
     Response(ServerBlock &cur_server, req &request);
     Response();
@@ -37,6 +38,8 @@ class Response {
     void set_autoindex(std::string uri);
     //POST methods
     void POST(ServerBlock &cur_server);
+    void selectUP_location(ServerBlock &cur_server);
+
 
 };
 
