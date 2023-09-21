@@ -6,7 +6,7 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/10 04:45:48 by omi               #+#    #+#             */
-/*   Updated: 2023/09/21 04:56:59 by OMI              ###   ########.fr       */
+/*   Updated: 2023/09/21 05:21:28 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -216,7 +216,7 @@ void Response::content_typeFetch(){
         type.erase(0, idx + 1);
     std::cout << "type : " << type << std::endl;
     
-    if (type == "jpeg" || type == "jpg" || type == "png" || type == "gif")
+    if (type == "jpeg" || type == "jpg" || type == "png" || type == "gif" || type == "bmp" || type == "webp")
         this->content_type = "image/jpeg";
     else if (type == "mp4")
         this->content_type = "video/mp4";
@@ -225,7 +225,7 @@ void Response::content_typeFetch(){
     else if (type == "pdf")
         this->content_type = "application/pdf";
     // else
-        // this->content_type = "text/plain";
+    //     this->content_type = "text/plain";
     
 }
 

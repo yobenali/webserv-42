@@ -1,38 +1,27 @@
 #include "../Includes/Parsing.hpp"
 
+bool isPathValid(const char* path) {
+    std::ifstream file(path);
+    return file.good();
+}
+
 void CheckCgi(std::vector<std::string> &tmpV)
 {
 	long unsigned int i = 0;
-	bool js = false;
 	bool py = false;
-	bool rb = false;
 	bool php = false;
 	while (i < tmpV.size())
 	{
-		if (tmpV.size() > 4) {
+		if (tmpV.size() > 2) {
 			std::cerr << "Error in cgi_exec1" << std::endl;
 			std::exit(1);
 		}
-		else if (tmpV[i] == ".js") {
-			if (js) {
-				std::cerr << "Error in cgi_exec2" << std::endl;
-				std::exit(1);
-			}
-			js = true;
-		}
-		else if (tmpV[i] == ".py") {
+		if (tmpV[i] == ".py") {
 			if (py) {
 				std::cerr << "Error in cgi_exec3" << std::endl;
 				std::exit(1);
 			}
 			py = true;
-		}
-		else if (tmpV[i] == ".rb") {
-			if (rb) {
-				std::cerr << "Error in cgi_exec4" << std::endl;
-				std::exit(1);
-			}
-			rb = true;
 		}
 		else if (tmpV[i] == ".php") {
 			if (php) {
@@ -244,6 +233,7 @@ void    ServerBlock::Location_parsing(std::vector<std::string> &tmpS, ServerBloc
 	std::vector<std::string>::iterator p_it = tmpS.begin();
 	std::vector<std::string>::iterator l_it = tmpS.end();
 	std::string str;
+	std::string word;
 	while (p_it != l_it)
 	{
 		if (p_it->find("#") !=std::string::npos){
@@ -252,19 +242,23 @@ void    ServerBlock::Location_parsing(std::vector<std::string> &tmpS, ServerBloc
 		}
 		else if (p_it->find("location") != std::string::npos){
 			std::string location = "location";
-			std::string brackets;
+			char brackets = '{';
 			std::istringstream locStream(*p_it);
-			locStream >> location >> str >> brackets;
-			if (!str.empty()){
+			locStream >> location >> str >> brackets >> word;
+			if (!str.empty() && !locStream){
 				cur_location.path = str;
+			}
+			else {
+				std::cerr << "Invalide location\n";
+				std::exit(1);
 			}
 		}
 		else if (p_it->find("autoindex") != std::string::npos){
 			std::string index = "autoindex";
 			std::string on;
 			std::istringstream autoStream(*p_it);
-			autoStream >> index >> on;
-			if (on == "on;")
+			autoStream >> index >> on >> word;
+			if (on == "on;" && !autoStream)
 				cur_location.autoindex = true;
 			else if (on == "off;")
 				cur_location.autoindex = false;
@@ -276,8 +270,8 @@ void    ServerBlock::Location_parsing(std::vector<std::string> &tmpS, ServerBloc
 		else if (p_it->find("index") != std::string::npos){
 			std::string index = "index";
 			std::istringstream indexStream(*p_it);
-			indexStream >> index >> str;
-			if (CheckEndLine(str))
+			indexStream >> index >> str >> word;
+			if (CheckEndLine(str) && !indexStream)
 				cur_location.index = str.erase(str.size() - 1);
 			else {
 				std::cerr << "Invalide index\n";
@@ -307,8 +301,8 @@ void    ServerBlock::Location_parsing(std::vector<std::string> &tmpS, ServerBloc
 		else if (p_it->find("root") != std::string::npos){
 			std::string root = "root";
 			std::istringstream rootStream(*p_it);
-			rootStream >> root >> str;
-			if (CheckEndLine(str))
+			rootStream >> root >> str >> word;
+			if (CheckEndLine(str) && !rootStream && isPathValid(str.erase(str.size() - 1).c_str()))
 				cur_location.root = str.erase(str.size() - 1);
 			else {
 				std::cerr << "Invalide Root\n";
@@ -339,43 +333,56 @@ void    ServerBlock::Location_parsing(std::vector<std::string> &tmpS, ServerBloc
 		else if (p_it->find("cgi_path") != std::string::npos){
 			std::string index = "cgi_path";
 			std::istringstream pathStream(*p_it);
-			pathStream >> index >> str;
-			if (CheckEndLine(str))
+			pathStream >> index >> str >> word;
+			if (CheckEndLine(str) && !pathStream && isPathValid(str.erase(str.size() - 1).c_str()))
 				cur_location.cgi_path = str.erase(str.size() - 1);
 			else {
-				std::cerr << "Invalide cgi_exec\n";
+				std::cerr << "Invalide cgi_path\n";
 				std::exit(1);
 			}
 		}
 		else if (p_it->find("upload") != std::string::npos) {
-			std::string word;
-			str = "upload";
+			std::string upload = "upload";
 			std::stringstream uploadStream(*p_it);
 			word.clear();
-			uploadStream >> str >> word;
-			if (!word.empty() && word[0] != ';')
+			str.clear();
+			uploadStream >> upload >> word >> str;
+			if (!word.empty() && word[0] != ';' && !uploadStream && isPathValid(word.erase(word.size() - 1).c_str()))
 				cur_location.upload_path = word.erase(word.size() - 1);
 			else {
 				std::cerr << "Invaide upload path" << std::endl;
 				std::exit(1);
 			}
 		}
+		else if (p_it->find("client_max_body_size") != std::string::npos){
+			int nb = 0;
+			std::string max = "client_max_body_size";
+			std::stringstream clientStream(*p_it);
+			word.clear();
+			str.clear();
+			clientStream >> max >> word >> str;
+			if (word[word.size() - 1] != ';' || clientStream) {
+				std::cerr << "Error client_max_body_size\n";
+				exit(1);
+			}
+			if (CheckClientBodySize(word, nb))
+				cur_server.clientMsize = nb;
+		}
 		else if (p_it->find("return 301") != std::string::npos){
 			int index = 0;
-			std::string word;
-			str = "return";
+			std::string ret = "return";
 			std::stringstream returnStream(*p_it);
 			word.clear();
-			returnStream >> str >> index >> word;
-			if (!word.empty() && word[0] != ';')
+			returnStream >> ret >> index >> word >> str;
+			if (!word.empty() && word[0] != ';' && !returnStream && isPathValid(word.erase(word.size() - 1).c_str()))
 				cur_location.redirect_path = word.erase(word.size() - 1);
 			else {
-				std::cerr << "Invaide return 301" << std::endl;
+				std::cerr << "Invaide redirect" << std::endl;
 				std::exit(1);
 			}
 		}
 		else {
-			std::cout << "Invalide conf file" << std::endl;
+			std::cout << "Invalide location block" << std::endl;
 			exit(1);
 		}
 		p_it++;
@@ -395,7 +402,6 @@ void	Servers::Server_parsing(std::vector<std::string> &tmpV, Servers &server, Se
 	// 	std::cout << tmpV[i] << std::endl;
 		
 	// }
-	int nb = 0;
 	cur_server.sockfd = -1;
 	while (p_it != l_it)
 	{
@@ -409,7 +415,7 @@ void	Servers::Server_parsing(std::vector<std::string> &tmpV, Servers &server, Se
             std::string port = "listen";
             std::istringstream listenStrem(*p_it);
 			word.clear();
-			listenStrem >> port >> word;
+			listenStrem >> port >> word >> str;
 			if (CheckEndLine(word))
 				word = word.erase(word.size() - 1);
 			else {
@@ -417,25 +423,21 @@ void	Servers::Server_parsing(std::vector<std::string> &tmpV, Servers &server, Se
 				std::exit(1);	
 			}
 			p_num = atoi(word.c_str());
-			if (p_num < 1024 && p_num > 65535){
+			if ((p_num < 1024 && p_num > 65535) || listenStrem){
 				std::cerr << "Invalide listen port\n";
 				std::exit(1);	
 			}
 			cur_server.listen_ports = p_num;
 			cur_server.port = word;
         }
-        else if (p_it->find("client_max_body_size") != std::string::npos){
-			std::stringstream clientStream(*p_it);
-			str = "client_max_body_size";
-			word.clear();
-			clientStream >> str >> word;
-			if (CheckClientBodySize(word, nb))
-				cur_server.clientMsize = nb;
-		}
 		else if (p_it->find("server_name") != std::string::npos){
                 std::string s_name = "server_name";
                 std::istringstream ServerStream(*p_it);
-				ServerStream >> s_name >> str;
+				ServerStream >> s_name >> str >> word;
+				if (ServerStream){
+					std::cerr << "Invalide host\n";
+					exit(1);
+				}
 				if (CheckEndLine(str) && str[0] != ';')
 					cur_server.server_name = str.erase(str.size() - 1);
 				else {
@@ -446,7 +448,11 @@ void	Servers::Server_parsing(std::vector<std::string> &tmpV, Servers &server, Se
         else if (p_it->find("host") != std::string::npos){
                 std::string h_name = "host";
                 std::istringstream hostStream(*p_it);
-				hostStream >> h_name >> str;
+				hostStream >> h_name >> str >> word;
+				if (hostStream){
+					std::cerr << "Invalide host\n";
+					exit(1);
+				}
 				if (CheckEndLine(str) && str[0] != ';')
 					cur_server.host = str.erase(str.size() - 1);
 				else {
@@ -477,9 +483,9 @@ void	Servers::Server_parsing(std::vector<std::string> &tmpV, Servers &server, Se
 					cur_server.error_page.push_back(ntmp);
 				}
 				str = tmp[tmp.size() - 1];
-				if (CheckEndLine(str) && str[0] != ';')
+				if (CheckEndLine(str) && str[0] != ';' && isPathValid(tmp[tmp.size() -1].erase(tmp[tmp.size() - 1].size() - 1).c_str()))
 					cur_server.error_path = tmp[tmp.size() -1].erase(tmp[tmp.size() - 1].size() - 1);
-                else {
+				else {
 					std::cerr << "Invalide Error pages\n";
 					std::exit(1);
 				}
@@ -498,7 +504,8 @@ void	Servers::Server_parsing(std::vector<std::string> &tmpV, Servers &server, Se
 		else {
 			if (p_it->find("}") != std::string::npos);
 			else {
-				std::cout << "Invalide conf file" << std::endl;
+				std::cout << *p_it << std::endl;
+				std::cout << "Invalide server block" << std::endl;
 				exit(1);
 			}
 		}
@@ -514,7 +521,7 @@ void	Servers::Server_parsing(std::vector<std::string> &tmpV, Servers &server, Se
 		for (long unsigned int j = 0; j < sl[i].locations.size(); j++)
 		{
 			if ((sl[i].locations[j].index.empty() && !sl[i].locations[j].autoindex) || (!sl[i].locations[j].index.empty() && sl[i].locations[j].autoindex)){
-				std::cout << "Invalide conf file" << std::endl;
+				std::cout << "Invalide indexing" << std::endl;
 				exit(1);
 			}
 		}
@@ -528,4 +535,4 @@ void	Servers::Server_parsing(std::vector<std::string> &tmpV, Servers &server, Se
 	}
 	server.server_list.push_back(cur_server);
 	cur_server.error_page.clear();
-}   
+}
