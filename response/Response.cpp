@@ -6,7 +6,7 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/10 04:45:48 by omi               #+#    #+#             */
-/*   Updated: 2023/09/22 03:01:42 by OMI              ###   ########.fr       */
+/*   Updated: 2023/09/22 07:36:49 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ Response::Response(){
 }
 
 void Response::init(ServerBlock &cur_server, req&request){
-    std::cout << "you're using the init function" <<   std::endl;
+    // std::cout << "you're using the init function" <<   std::endl;
     if(method == "GET")
         // std::cout << "GETTING" << std::endl;
         GET(cur_server);
@@ -61,7 +61,7 @@ void Response::uri_fix(std::string &uri, ServerBlock &cur_server){
     this->uri.erase(0, this->location.length());
     std::cout << "prefixed uri : " << this->uri << std::endl;
     // std::cout << cur_server.locations[this->index].root + 'v' << " << HERE " << std::endl;
-    this->fixed_uri += cur_server.locations[this->index].root + "/" + this->uri;
+    this->fixed_uri += cur_server.locations[this->index].root + "/" + this->uri; 
     std::cout << "fixed_uri : " << this->fixed_uri << std::endl;
 
 }
@@ -88,6 +88,13 @@ void Response::set_autoindex(std::string uri){
     this->file += "</ul>\n";
     this->file += "</body></html>\n";
     this->status_code = "200 OK\r\n";
+    std::cout << "size  :  " << this->file.length() << std::endl;
+    std::ostringstream content_length_header;
+    content_length_header << this->file.length();
+    this->content_length = content_length_header.str();
+    // this->content_length = std::wstring(this->file.length());
+    // std::cout << "thiiiii"  << this->content_length << std::endl;
+
 
     // this->body = outputFile.c_str();
     // std::cout << outputFile << std::endl;

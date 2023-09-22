@@ -6,7 +6,7 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/30 01:42:40 by omi               #+#    #+#             */
-/*   Updated: 2023/09/22 02:15:35 by OMI              ###   ########.fr       */
+/*   Updated: 2023/09/22 19:26:11 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,14 +19,46 @@
 req::req(){
     // std::cout << "request constructor called" << std::endl;
 }
-req::req(std::string str, ServerBlock &cur_server){   
+req::req(ServerBlock &cur_server, ClientBlock &client){ 
+    std::cout << "----------" << std::endl;
+    std::string str; 
+    (void) client;
+    // str = buffer_append(client);
     request_line(str, cur_server);
     // std::cout << this->method << std::endl;
     // std::cout << "size :::: " << cur_server.locations.size() << std::endl;
     ALLOWED_CHARS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._~:/?#[]@!$&'()*+,;=%";
 }
 
+
+std::string req::buffer_append(ClientBlock &client)
+{
+	std::cout << "buffer append" << std::endl;
+	//YAha? btw i still havent fixed this issue, ram thing took my time 
+	std::string buffer;
+	char buf[102400];
+	int re;
+	
+	re = recv(client.socket, buf, 10000, 0);
+    std:: cout << re << std::endl;
+		if (re <= 0) //drop the client 
+			return "";
+		//So what should i do here?
+		if (strstr(buf, "\r\n\r\n"))
+			std::cout << "no carriage return" << std::endl;
+		buffer.append(buf,re);
+		//handle the buffer for the body as a char * 
+		//reading and appending should be seperate
+		if (buffer.find("\r\n\r\n") == std::string::npos){
+			return (buffer);
+		}
+		std::cout << "buffer : \n " << buffer << std::endl;
+	return (buffer);
+//IT DOES (approx 200MB/sec) kinda yeah, btw u dropping lot of vocal frames
+}
+
 void req::request_line(std::string str, ServerBlock &cur_server){
+    // std::cout << "---------------request_line----------------" << std::endl;
     std::string line;
     std::istringstream iss(str);
     std::getline(iss, line);
@@ -40,6 +72,7 @@ void req::request_line(std::string str, ServerBlock &cur_server){
 }
 
 void req::fillMap(std::string str,ServerBlock &cur_server){
+    // std::cout << "---------------fill_map----------------" << std::endl;
     std::string line;
     std::istringstream iss(str);
     std::getline(iss, line);
@@ -73,6 +106,7 @@ void req::status_error(std::string str){
 }
 
 void req::contentCheck(ServerBlock &cur_server){
+    // std::cout << "---------------content_check----------------" << std::endl;
     (void)cur_server;
     std::map<std::string, std::string>::iterator it;
     // std::cout << "uri length : " <<this->uri.length() << std::endl;
@@ -94,6 +128,7 @@ void req::contentCheck(ServerBlock &cur_server){
               break;
         }
     }
+    std::cout << "THIS : " << this->uri << std::endl;
 
     //check if the location match the uri ()
     // if(method == "GET")

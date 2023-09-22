@@ -9,8 +9,8 @@
 #include <sys/types.h>
 #include <sys/socket.h>
 
-// class Response;
-// class req;
+class Response;
+class req;
 
 class ClientBlock {
 	public:
@@ -39,8 +39,6 @@ class Multiplexing {
 		void RemoveSocket(int fd); 
 		void SetEvents(int fd, int event);
 		bool CheckFds(int fd, Servers &server);
-		std::string buffer_append(ClientBlock &client);
-
 };
 
 #endif

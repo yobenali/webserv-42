@@ -10,12 +10,13 @@
 #include "../Includes/Parsing.hpp"
 // #include "../Includes/Multiplexing.hpp"
 
+class ClientBlock;
 
 class req {
     public:
         // std::istringstream *iss_ptr;
         req();
-        req(std::string str, ServerBlock &cur_server);
+        req(ServerBlock &cur_server, ClientBlock &client);
         ~req();
         std::map<std::string, std::string> Header;
         void status_error(std::string str);
@@ -24,6 +25,8 @@ class req {
         void fillMap(std::string str, ServerBlock &cur_server);
         void parse_uri();
         void contentCheck(ServerBlock &cur_server);
+		std::string buffer_append(ClientBlock &client);
+
         // void GET(ServerBlock &cur_server);
         // std::string check_type();
         // std::string file_handler(std::string path);

@@ -106,26 +106,30 @@ bool Multiplexing::CheckFds(int fd, Servers &server)
 	}
 	return (false);
 }
-std::string Multiplexing::buffer_append(ClientBlock &client)
-{
-	//YAha? btw i still havent fixed this issue, ram thing took my time 
-	std::string buffer;
-	char buf[102400];
-	int re;
-	re = recv(client.socket, buf, 1024, 0);
-		if (re <= 0) //drop the client 
-			return "";
-		//So what should i do here?
-		buffer.append(buf,re);
-		//handle the buffer for the body as a char * 
-		//reading and appending should be seperate
-		if (buffer.find("\r\n\r\n") == std::string::npos){
-			// return (buffer);
-			std::cout << "buffer : \n " << buffer << std::endl;
-		}
-	return (buffer);
-//IT DOES (approx 200MB/sec) kinda yeah, btw u dropping lot of vocal frames
-}
+// std::string Multiplexing::buffer_append(ClientBlock &client)
+// {
+// 	std::cout << "buffer append" << std::endl;
+// 	//YAha? btw i still havent fixed this issue, ram thing took my time 
+// 	std::string buffer;
+// 	char buf[102400];
+// 	int re;
+	
+// 	re = recv(client.socket, buf, 1024, 0);
+// 		if (re <= 0) //drop the client 
+// 			return "";
+// 		//So what should i do here?
+// 		if (strstr(buf, "\r\n\r\n") == NULL)
+// 			std::cout << "no carriage return" << std::endl;
+// 		buffer.append(buf,re);
+// 		//handle the buffer for the body as a char * 
+// 		//reading and appending should be seperate
+// 		if (buffer.find("\r\n\r\n") == std::string::npos){
+// 			return (buffer);
+// 			std::cout << "buffer : \n " << buffer << std::endl;
+// 		}
+// 	return (buffer);
+// //IT DOES (approx 200MB/sec) kinda yeah, btw u dropping lot of vocal frames
+// }
 void Multiplexing::Start(Servers &server)
 {
 	int re;
@@ -157,13 +161,13 @@ void Multiplexing::Start(Servers &server)
 						AddSocket(client.socket);
 						// std::cout << "new request " << std::endl;
 						SetEvents(client.socket, POLLIN);
-						// std::cout << "POLLIN SET " << clientMap[fds[i].fd].socket << std::endl;
+						std::cout << "POLLIN SET " << clientMap[fds[i].fd].socket << std::endl;
 					}
 					else {
 						// std::cout << "new request " << clientMap[fds[i].fd].socket << std::endl;
 						//mehdi aji
 						// char *buffer = new char[10000];
-						std::string buffer = buffer_append(clientMap[fds[i].fd]);
+						// std::string buffer = buffer_append(clientMap[fds[i].fd]);
 						//std::cout << " buffer  :  "  << buffer << std::endl;
 						// recv(client.socket, buffer, 1000, 0);
 						// if (recv(client.socket, buffer, 1000, MSG_DONTWAIT) < 0){
@@ -171,7 +175,7 @@ void Multiplexing::Start(Servers &server)
 						// 	// things to take notice of : need to append the buffer to the string and then check for the carriage return to not lose any extra data.
 						// 	// store the body in a seperate file no need to store it in the request class.
 
-						clientMap[fds[i].fd].request = req(buffer, server.server_list[server.index_server]);
+						clientMap[fds[i].fd].request = req(server.server_list[server.index_server], clientMap[fds[i].fd]);
 						// 	std::cout << "errrr---------------------------" << std::endl;			
 						// 	exit(10);
 						// }
