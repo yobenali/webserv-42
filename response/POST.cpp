@@ -6,7 +6,7 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/21 22:20:15 by OMI               #+#    #+#             */
-/*   Updated: 2023/09/21 23:21:27 by OMI              ###   ########.fr       */
+/*   Updated: 2023/09/22 21:21:43 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,11 +23,16 @@ void Response::selectUP_location(ServerBlock &cur_server){
 void Response::POST(ServerBlock &cur_server){
     std::cout << "POST" << std::endl;
     loc_match(this->uri, cur_server);
+    // uri_fix(this->uri, cur_server);
+    
     selectUP_location(cur_server);
     std::cout << "you : " << this->uri << std::endl;
     this->UP_path.append(this->uri);
+    this->UP_path += "file";
     std::ofstream file(this->UP_path.c_str());
-    std::cout << "BODY : " << this->body << std::endl;
+    std::cout << "path : " << this->UP_path  << std::endl;
+    file << this->body;
+    
     // if (check_type(this->uri) == "File")
     //     std::cout << "yay" << std::endl;
     // else if (check_type(this->uri) == "Directory")

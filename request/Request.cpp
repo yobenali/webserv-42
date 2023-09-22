@@ -6,7 +6,7 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/30 01:42:40 by omi               #+#    #+#             */
-/*   Updated: 2023/09/22 19:26:11 by OMI              ###   ########.fr       */
+/*   Updated: 2023/09/22 20:57:26 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ req::req(ServerBlock &cur_server, ClientBlock &client){
     std::cout << "----------" << std::endl;
     std::string str; 
     (void) client;
-    // str = buffer_append(client);
+    str = buffer_append(client);
     request_line(str, cur_server);
     // std::cout << this->method << std::endl;
     // std::cout << "size :::: " << cur_server.locations.size() << std::endl;
@@ -44,16 +44,21 @@ std::string req::buffer_append(ClientBlock &client)
 		if (re <= 0) //drop the client 
 			return "";
 		//So what should i do here?
-		if (strstr(buf, "\r\n\r\n"))
-			std::cout << "no carriage return" << std::endl;
+		// if (strstr(buf, "\r\n\r\n"))
+		// 	std::cout << "no carriage return" << std::endl;
 		buffer.append(buf,re);
 		//handle the buffer for the body as a char * 
 		//reading and appending should be seperate
 		if (buffer.find("\r\n\r\n") == std::string::npos){
 			return (buffer);
 		}
-		std::cout << "buffer : \n " << buffer << std::endl;
-	return (buffer);
+        else if (buffer.find("\r\n\r\n") != std::string::npos){
+           this->body += buffer.substr(buffer.find("\r\n\r\n") + 4, buffer.length() - buffer.find("\r\n\r\n") - 4);
+        }
+        std::cout << "body : " << this->body << std::endl;
+        return (buffer);
+		// std::cout << "buffer : \n " << buffer << std::endl;
+	// return (buffer);
 //IT DOES (approx 200MB/sec) kinda yeah, btw u dropping lot of vocal frames
 }
 
@@ -128,7 +133,7 @@ void req::contentCheck(ServerBlock &cur_server){
               break;
         }
     }
-    std::cout << "THIS : " << this->uri << std::endl;
+    // std::cout << "THIS : " << this->uri << std::endl;
 
     //check if the location match the uri ()
     // if(method == "GET")
