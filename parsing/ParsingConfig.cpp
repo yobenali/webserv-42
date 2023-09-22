@@ -312,7 +312,7 @@ void    ServerBlock::Location_parsing(std::vector<std::string> &tmpS, ServerBloc
 				std::cerr << "Invalide Root\n";
 				std::exit(1);
 			}
-			std::cout << "root : " << cur_location.root << std::endl;
+			// std::cout << "root : " << cur_location.root << std::endl;
 		}
 		else if (p_it->find("cgi_exec") != std::string::npos){
 			std::string index = "cgi_exec";
@@ -509,7 +509,7 @@ void	Servers::Server_parsing(std::vector<std::string> &tmpV, Servers &server, Se
 		else {
 			if (p_it->find("}") != std::string::npos);
 			else {
-				std::cout << "shit" << *p_it << std::endl;
+				// std::cout << "shit" << *p_it << std::endl;
 
 				std::cout << "Invalide server block" << std::endl;
 				exit(1);

@@ -4,10 +4,13 @@
 #include <dirent.h>
 #include "../Includes/Request.hpp"
 #include "../Includes/Parsing.hpp"
+
+
 // #include "../Includes/Multiplexing.hpp"
 class Response {
     public:
     long unsigned int index;
+    char **env;
     std::string uri;
     std::string fixed_uri;
     std::string location;
@@ -33,12 +36,15 @@ class Response {
     void GET(ServerBlock &cur_server);
     void loc_match(std::string uri, ServerBlock &cur_server);
     void uri_fix(std::string &uri, ServerBlock &cur_server);
-    void file_handler(std::string path);
+    void file_handler(std::string path, ServerBlock &cur_server);
     void dir_handler(std::string uri, ServerBlock &cur_server);
     void set_autoindex(std::string uri);
     //POST methods
     void POST(ServerBlock &cur_server);
     void selectUP_location(ServerBlock &cur_server);
+    void initEnv(ServerBlock &cur_server, req &request);
+
+
 
 
 };

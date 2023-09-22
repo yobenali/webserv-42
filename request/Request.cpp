@@ -6,7 +6,7 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/30 01:42:40 by omi               #+#    #+#             */
-/*   Updated: 2023/09/22 20:57:26 by OMI              ###   ########.fr       */
+/*   Updated: 2023/09/23 00:09:10 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,7 +72,7 @@ void req::request_line(std::string str, ServerBlock &cur_server){
     this->method = line.substr(0, line.find(" "));
     this->uri = line.substr(line.find(" ") + 1, line.find(" ", line.find(" ") + 1) - line.find(" ") - 1);
     this->http_version = line.substr(line.find(" ", line.find(" ") + 1) + 1, line.find("\r\n") - line.find(" ", line.find(" ") + 1) - 1);
-    // std::cout<< "uri : " << this->uri << std::endl;
+    std::cout<< "request >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> " << this->uri << std::endl;
     fillMap(str, cur_server);
 }
 
@@ -105,10 +105,10 @@ void req::fillMap(std::string str,ServerBlock &cur_server){
 //400 if the content length null and the mothod is post
 //400 if request uri contains a bad character
 
-void req::status_error(std::string str){
-    this->status_code = str;
-    std::cout << "status code: " << this->status_code << std::endl;
-}
+// void req::status_error(std::string str){
+//     this->status_code = str;
+//     std::cout << "status code: " << this->status_code << std::endl;
+// }
 
 void req::contentCheck(ServerBlock &cur_server){
     // std::cout << "---------------content_check----------------" << std::endl;
@@ -117,22 +117,23 @@ void req::contentCheck(ServerBlock &cur_server){
     // std::cout << "uri length : " <<this->uri.length() << std::endl;
     for (unsigned long int i = 0; i < this->uri.length(); i++){
         if (this->ALLOWED_CHARS.find(this->uri[i]) != std::string::npos){
-            status_error("400 Bad Request : URI contains bad character");
+            this->status_code ="400 Bad Request : URI contains bad character";
             break;
         }
     }
     for (it = this->Header.begin(); it != this->Header.end(); ++it){
         if (it->first == "Transfer-Encoding" && it->second != "chunked\r")
-            status_error("400 Bad Request");
+            this->status_code = "400 Bad Request\r\n";
         else if (it->first == "Content-Length" && it->second == "0\r" && this->method == "POST")
-            status_error("400 Bad Request");
+            this->status_code = "400 Bad Request\r\n";
         else if (it->first == "Content-Length" && it->second.length() > 2048)
-            status_error("414 URI Too Long");
+            this->status_code = "414 URI Too Long\r\n";
         else if(it->second != "chunked\r" || (this->method != "GET" && this->method != "POST" && this->method != "DELETE")){
             // status_error("501 Not Implemented");
               break;
         }
     }
+    
     // std::cout << "THIS : " << this->uri << std::endl;
 
     //check if the location match the uri ()
