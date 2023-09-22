@@ -38,7 +38,7 @@ int main(int ac, char **av)
                 tmpV.clear();
             }
         }
-        std::cout << server.server_list.size() << std::endl;
+        // std::cout << server.server_list.size() << std::endl;
         multiplexing.Start(server);
         std::vector<ServerBlock> ll = server.server_list;
             // std::cout << cur_server.locations.size() << std::endl;

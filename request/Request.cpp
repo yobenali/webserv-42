@@ -6,7 +6,7 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/30 01:42:40 by omi               #+#    #+#             */
-/*   Updated: 2023/09/21 04:39:04 by OMI              ###   ########.fr       */
+/*   Updated: 2023/09/22 02:15:35 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,8 @@ void req::request_line(std::string str, ServerBlock &cur_server){
     std::string line;
     std::istringstream iss(str);
     std::getline(iss, line);
+    // std::cout << "line : " << line << std::endl;
+    this->req_line = line;
     this->method = line.substr(0, line.find(" "));
     this->uri = line.substr(line.find(" ") + 1, line.find(" ", line.find(" ") + 1) - line.find(" ") - 1);
     this->http_version = line.substr(line.find(" ", line.find(" ") + 1) + 1, line.find("\r\n") - line.find(" ", line.find(" ") + 1) - 1);
@@ -108,5 +110,6 @@ void req::contentCheck(ServerBlock &cur_server){
 
 
 req::~req(){
+    // delete this;
     // std::cout << "request destructor called" << std::endl;
 }

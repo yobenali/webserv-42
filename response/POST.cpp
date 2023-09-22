@@ -6,7 +6,7 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/21 22:20:15 by OMI               #+#    #+#             */
-/*   Updated: 2023/09/21 22:39:24 by OMI              ###   ########.fr       */
+/*   Updated: 2023/09/21 23:21:27 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,14 @@ void Response::POST(ServerBlock &cur_server){
     std::cout << "POST" << std::endl;
     loc_match(this->uri, cur_server);
     selectUP_location(cur_server);
-    
+    std::cout << "you : " << this->uri << std::endl;
+    this->UP_path.append(this->uri);
+    std::ofstream file(this->UP_path.c_str());
+    std::cout << "BODY : " << this->body << std::endl;
+    // if (check_type(this->uri) == "File")
+    //     std::cout << "yay" << std::endl;
+    // else if (check_type(this->uri) == "Directory")
+    //     this->status_code = "501 Not Implemented";
+
     // uri_fix(this->location, cur_server);
 }

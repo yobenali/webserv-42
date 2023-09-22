@@ -518,7 +518,7 @@ void	Servers::Server_parsing(std::vector<std::string> &tmpV, Servers &server, Se
 		p_it++;
 
     }
-	std::cout << "shit >>>>>>>>>>>>>>>>>>>>>>>>>." << std::endl; 
+	// std::cout << "shit >>>>>>>>>>>>>>>>>>>>>>>>>." << std::endl; 
 		cur_server.loc_size = cur_server.locations.size();
 		// std::cout << "loc_size : " << server.loc_size << std::endl;
 	std::vector<ServerBlock> sl = server.server_list;

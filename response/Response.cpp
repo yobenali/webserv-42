@@ -6,7 +6,7 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/10 04:45:48 by omi               #+#    #+#             */
-/*   Updated: 2023/09/21 22:24:58 by OMI              ###   ########.fr       */
+/*   Updated: 2023/09/22 03:01:42 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ Response::Response(){
     // std::cout << "Response constructor called" << std::endl;
 }
 
-void Response::init(ServerBlock &cur_server, req &request){
+void Response::init(ServerBlock &cur_server, req&request){
     std::cout << "you're using the init function" <<   std::endl;
     if(method == "GET")
         // std::cout << "GETTING" << std::endl;
@@ -50,7 +50,7 @@ Response::Response(ServerBlock &cur_server, req &request){
 void Response::uri_fix(std::string &uri, ServerBlock &cur_server){
     std::cout << "------uri_fix-------" << std::endl; 
     // if (uri[0] == '/')
-    //     uri.erase(0, 1);
+    //     uri->erase(0, 1);
     // if (uri[uri.length() - 1] == '/')
     //     uri.erase(uri.length() - 1, 1);
     (void)uri;
@@ -163,11 +163,11 @@ void Response::dir_handler(std::string uri, ServerBlock &cur_server){
         this->status_code = "404 Not Found";
 }
 
-std::string Response::check_type(){
+std::string Response::check_type(std::string path){
     struct stat state;
     // std::cout << "fixed_uri : " << this->fixed_uri.c_str() << std::endl;
     // std::cout << stat(this->uri.c_str(), &state) << std::endl;
-    if (stat(this->fixed_uri.c_str(), &state) != 0)
+    if (stat(path.c_str(), &state) != 0)
         return ("File Not Found");
     else if (S_ISDIR(state.st_mode))
         return ("Directory");
@@ -272,5 +272,6 @@ void Response::response_generator(){
 
 
 Response::~Response(){
+    // delete this;
     // std::cout << "Responsse destructor called" << std::endl;
 }

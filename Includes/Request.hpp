@@ -28,8 +28,8 @@ class req {
         // std::string check_type();
         // std::string file_handler(std::string path);
         // std::string dir_handler(std::string uri);
-        void POST();
-        void DELETE();
+        // void POST();
+        // void DELETE();
         std::string method;
         std::string body;
         std::string http_version;
@@ -41,6 +41,7 @@ class req {
         std::string query;
         std::string fragment;
         std::string file_content;
+        std::string req_line;
 };
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/21 20:56:03 by OMI               #+#    #+#             */
-/*   Updated: 2023/09/21 20:57:57 by OMI              ###   ########.fr       */
+/*   Updated: 2023/09/21 23:05:25 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,11 +30,11 @@ void Response::GET(ServerBlock &cur_server){
     // std::cout << "index : " << cur_server.server_name << std::endl;
     // std::cout << this->uri << std::endl;
     // std::cout << check_type() << std::endl;
-    if (check_type() == "File"){
+    if (check_type(this->fixed_uri) == "File"){
         std::cout << "File" << std::endl;
        file_handler(this->fixed_uri);
        }
-    else if (check_type() == "Directory")
+    else if (check_type(this->fixed_uri) == "Directory")
       dir_handler(this->fixed_uri, cur_server);
     else
         std::cout << "File Not Found" << std::endl;

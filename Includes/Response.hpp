@@ -25,7 +25,7 @@ class Response {
     Response(ServerBlock &cur_server, req &request);
     Response();
     ~Response();
-    std::string check_type();
+    std::string check_type(std::string path);
     void init(ServerBlock &cur_server, req &request);
     void response_generator();
     void content_typeFetch();

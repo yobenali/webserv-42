@@ -108,22 +108,24 @@ bool Multiplexing::CheckFds(int fd, Servers &server)
 }
 std::string Multiplexing::buffer_append(ClientBlock &client)
 {
+	//YAha? btw i still havent fixed this issue, ram thing took my time 
 	std::string buffer;
-	char *buf = new char[10000];
+	char buf[102400];
 	int re;
-			// std::cout << "buffer append " << client.socket << std::endl;
-
-		re = recv(client.socket, buf, 10000, 0);
-		if (re <= 0){
-			close(client.socket);
-			RemoveSocket(client.socket);
-			clientMap.erase(client.socket);
+	re = recv(client.socket, buf, 1024, 0);
+		if (re <= 0) //drop the client 
 			return "";
+		//So what should i do here?
+		buffer.append(buf,re);
+		//handle the buffer for the body as a char * 
+		//reading and appending should be seperate
+		if (buffer.find("\r\n\r\n") == std::string::npos){
+			// return (buffer);
+			std::cout << "buffer : \n " << buffer << std::endl;
 		}
-		buffer.append(buf);
 	return (buffer);
+//IT DOES (approx 200MB/sec) kinda yeah, btw u dropping lot of vocal frames
 }
-
 void Multiplexing::Start(Servers &server)
 {
 	int re;
@@ -137,12 +139,12 @@ void Multiplexing::Start(Servers &server)
 	while (1)
 	{
 		re = poll(fds, nfds, 1000);
-		std::cout << re << std::endl;
+		// std::cout << re << std::endl;
 		if (re < 0)
 			continue ;
 		for (long unsigned int i = 0; i < nfds && re > 0; i++) {
 			if (fds[i].fd != -1 && fds[i].revents != 0){
-				std::cout << "well we here, re : " << re << " " << fds[i].fd << std::endl;
+				// std::cout << "well we here, re : " << re << " " << fds[i].fd << std::endl;
 				if (fds[i].revents & POLLIN)
 				{
 					// std::cout << "POLLIN" << std::endl;
@@ -168,6 +170,7 @@ void Multiplexing::Start(Servers &server)
 						// 	// I need to create a method that takes the buffer and appends it to a string and then returns the string for the request to take place.
 						// 	// things to take notice of : need to append the buffer to the string and then check for the carriage return to not lose any extra data.
 						// 	// store the body in a seperate file no need to store it in the request class.
+
 						clientMap[fds[i].fd].request = req(buffer, server.server_list[server.index_server]);
 						// 	std::cout << "errrr---------------------------" << std::endl;			
 						// 	exit(10);
@@ -187,11 +190,15 @@ void Multiplexing::Start(Servers &server)
 
 				}
 				else if (fds[i].revents & POLLOUT)
-				{
+				{	//NOPE , cant hear
+
+					// char *res = "HTTP/1.1 200 OK \r\n\r\n"; 
 					clientMap[fds[i].fd].response = Response(server.server_list[server.index_server], clientMap[fds[i].fd].request);
 					// std::cout << send(clientMap[fds[i].fd].socket, clientMap[fds[i].fd].response.response_string.c_str(), clientMap[fds[i].fd].response.response_string.size(), 0) << std::endl;
 					// std::cout << clientMap[fds[i].fd].response.file.c_str() << std::endl;
+					// std::cout << ""
 					send(clientMap[fds[i].fd].socket, clientMap[fds[i].fd].response.response_string.c_str(), clientMap[fds[i].fd].response.response_string.size(), 0);
+
 					// send(client.socket, client.file.c_str(), client.body.size(), 0);
 					// SetEvents(client.socket, POLLIN);
 					close(clientMap[fds[i].fd].socket);
@@ -204,3 +211,4 @@ void Multiplexing::Start(Servers &server)
 		}
 	}
 }
+  
