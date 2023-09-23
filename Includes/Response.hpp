@@ -2,6 +2,7 @@
 #define RESPONSE_HPP
 
 #include <dirent.h>
+#include <sys/wait.h>
 #include "../Includes/Request.hpp"
 #include "../Includes/Parsing.hpp"
 
@@ -45,8 +46,10 @@ class Response {
     //CGI MEMBERS
     char **env;
     void initEnv(ServerBlock &cur_server, req &request);
-    void Response::execCgi(ServerBlock &cur_server, req &request, std::vector<std::string> &_env);
+    void Response::execCgi(ServerBlock &cur_server, req &request, std::vector<std::string> &vecEnv);
 
 };
+
+char **vectorToDptr(std::vector<std::string> &vecEnv);
 
 #endif

@@ -11,6 +11,7 @@
 #include <stdlib.h> 
 #include <netdb.h>
 #include <fcntl.h>
+#include <unistd.h>
 
 class LocationBlock {
 public:

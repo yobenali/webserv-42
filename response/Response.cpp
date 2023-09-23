@@ -6,7 +6,7 @@
 /*   By: youssef <youssef@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/10 04:45:48 by omi               #+#    #+#             */
-/*   Updated: 2023/09/23 04:27:42 by youssef          ###   ########.fr       */
+/*   Updated: 2023/09/23 07:38:14 by youssef          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,20 +19,21 @@ Response::Response(){
     // std::cout << "Response constructor called" << std::endl;
 }
 
-char **vectorToDptr(std::vector<std::string> &_env)
+char **vectorToDptr(std::vector<std::string> &vecEnv)
 {
-    char **ptr = new char *[_env.size() + 1];
-    for (long unsigned int i = 0; i < _env.size(); i++)
-        ptr[i] = strdup(_env[i].c_str());
-    ptr[_env.size()] = NULL;
+    char **ptr = new char *[vecEnv.size() + 1];
+    for (long unsigned int i = 0; i < vecEnv.size(); i++)
+        ptr[i] = strdup(vecEnv[i].c_str());
+    ptr[vecEnv.size()] = NULL;
     return (ptr);
 }
 
-void Response::execCgi(ServerBlock &cur_server, req &request, std::vector<std::string> &_env)
+void Response::execCgi(ServerBlock &cur_server, req &request, std::vector<std::string> &vecEnv)
 {
     char **env;
-    pid_t cgiPid;
+    pid_t pid;
     std::string res_line;
+    std::string cgi_path;
     int fd_in, fd_out;
     FILE* inFile = tmpfile();
     FILE* outFile = tmpfile();
@@ -46,7 +47,7 @@ void Response::execCgi(ServerBlock &cur_server, req &request, std::vector<std::s
         this->status_code = "500 Internal Server Error\r\n";
         return ;
     }
-    env = vectorToDptr(_env);
+    env = vectorToDptr(vecEnv);
     fd_in = fileno(inFile);
     fd_out = fileno(outFile);
     if (write(fd_in, request.body.c_str(), request.body.size()) == -1)
@@ -54,15 +55,15 @@ void Response::execCgi(ServerBlock &cur_server, req &request, std::vector<std::s
         this->status_code = "500 Internal Server Error\r\n";
         return ;
     }
-    cgiPid = fork();
+    pid = fork();
     lseek(fd_in, 0, SEEK_SET);
-    if (cgiPid == -1)
+    if (pid == -1)
     {
         std::cerr << "Fork() Failed Error : " << errno << std::endl;
         this->status_code = "500 Internal Server Error\r\n";
         return ;
     }
-    else if (cgiPid == 0)
+    else if (pid == 0)
     {
         if (dup2(fd_out, STDOUT_FILENO) == -1)
         {
@@ -74,33 +75,68 @@ void Response::execCgi(ServerBlock &cur_server, req &request, std::vector<std::s
             std::cerr << "dup2() Failed Error : " << errno << std::endl;
             write(fd_out, "500\r\n", 6);
         }
-        res_line;
+        if (strrchr(request.uri.c_str(), '.') == NULL)
+            cgi_path = "";
+        if ((!strcmp(strrchr(cur_server.locations[this->index].cgi_path.c_str(), '/') + 1, "php-cgi") && !strcmp(strrchr(request.uri.c_str(), '.') + 1, ".php")) || !strcmp(strrchr(cur_server.locations[this->index].cgi_path.c_str(), '/') + 1, "python3") && !strcmp(strrchr(request.uri.c_str(), '.') + 1, "py"))
+            cgi_path = cur_server.locations[this->index].cgi_path;
+        char * const argv[3] = {
+            (char *) request.uri.c_str(),
+            (char *) request.req_line.c_str(),
+            NULL
+        };
+        if (execve(cgi_path.c_str(), argv, env) == -1)
+        {
+            std::cerr << "execve() Failed Error : " << errno << std::endl;
+            write(fd_out, "500\r\n", 6);
+        }
     }
+    else {
+        char buff[1000];
+        waitpid(-1, NULL, 0);
+        lseek(fd_out, 0, SEEK_SET);
+        while (1)
+        {
+            memset(&buff, 0, sizeof(buff));
+            if (read(fd_out, buff, sizeof(buff) - 1) <= 0)
+                break;
+            //here i need to append the buffer 
+        }
+    }
+    close(fd_in);
+    close(fd_out);
+    fclose(inFile);
+    fclose(outFile);
+    for (long unsigned int i = 0; i < vecEnv.size(); i++)
+        delete [] env[i];
+    delete [] env;
+    //if (pid == 0)
+    //    exit(10);
+    //here i need to generate a response
 }
 
 
 void Response::initEnv(ServerBlock &cur_server, req &request)
 {   
     std::cout << "initEnv called" << std::endl;
-    std::vector<std::string> _env;
+    std::vector<std::string> vecEnv;
     if (request.Header.find("Accept") != request.Header.end()){
         std::cout << "shit\n";
-        _env.push_back(std::string("HTTP_ACCEPT=") + request.Header["Accept"]);
+        vecEnv.push_back(std::string("HTTP_ACCEPT=") + request.Header["Accept"]);
     }
     if (request.Header.find("Content-Type") != request.Header.end())
-        _env.push_back(std::string("CONTENT-TYPE=") + request.Header["Content-Type"]);
+        vecEnv.push_back(std::string("CONTENT-TYPE=") + request.Header["Content-Type"]);
     if (request.Header.find("Content-lenght") != request.Header.end())
-        _env.push_back(std::string("CONTENT_LENGTH=") + request.Header["Content-Length"]);   
-    _env.push_back(std::string("PATH_INFO=") + request.uri);
-    _env.push_back(std::string("REQUEST_METHOD=") + request.method);
-    _env.push_back(std::string("QUERY_STRING=") + request.query);
-    _env.push_back(std::string("SERVER_PORT=") + cur_server.port);
+        vecEnv.push_back(std::string("CONTENT_LENGTH=") + request.Header["Content-Length"]);   
+    vecEnv.push_back(std::string("PATH_INFO=") + request.uri);
+    vecEnv.push_back(std::string("REQUEST_METHOD=") + request.method);
+    vecEnv.push_back(std::string("QUERY_STRING=") + request.query);
+    vecEnv.push_back(std::string("SERVER_PORT=") + cur_server.port);
     if (request.Header.find("Host") != request.Header.end())
-        _env.push_back(std::string("SERVER_NAME=") + request.Header["Host"]);
-    execCgi(cur_server, request, _env);
+        vecEnv.push_back(std::string("SERVER_NAME=") + request.Header["Host"]);
+    execCgi(cur_server, request, vecEnv);
    
-    // for (long unsigned int i = 0; i < _env.size(); i++)
-    //     std::cout << "env >>>>> :" << _env[i] << std::endl;
+    // for (long unsigned int i = 0; i < vecEnv.size(); i++)
+    //     std::cout << "env >>>>> :" << vecEnv[i] << std::endl;
 }
 void Response::init(ServerBlock &cur_server, req&request){
     // std::cout << "you're using the init function" <<   std::endl;
