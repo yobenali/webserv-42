@@ -6,7 +6,7 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/10 04:45:48 by omi               #+#    #+#             */
-/*   Updated: 2023/09/23 00:15:48 by OMI              ###   ########.fr       */
+/*   Updated: 2023/09/23 02:26:04 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,10 +22,10 @@ Response::Response(){
 
 void Response::initEnv(ServerBlock &cur_server, req &request)
 {   
-    std::cout << "initEnv called" << std::endl;
+    // std::cout << "initEnv called" << std::endl;
     std::vector<std::string> _env;
     if (request.Header.find("Accept") != request.Header.end()){
-        std::cout << "shit\n";
+        // std::cout << "shit\n";
         _env.push_back(std::string("HTTP_ACCEPT=") + request.Header["Accept"]);
     }
     if (request.Header.find("Content-Type") != request.Header.end())
@@ -79,16 +79,17 @@ void Response::uri_fix(std::string &uri, ServerBlock &cur_server){
     // if (uri[uri.length() - 1] == '/')
     //     uri.erase(uri.length() - 1, 1);
     (void)uri;
+    std::cout << this->index << " << index\n";
     // (void)cur_server;
     // std::cout << this->index << " << index\n"; 
     this->fixed_uri = "";
     // std::cout << " uri pre : " << this->uri << std::endl;
     this->uri.erase(0, this->location.length());
     // std::cout << "prefixed uri : " << this->uri << std::endl;
-    std::cout << "location : " << cur_server.locations[this->index].root << std::endl;
+    // std::cout << "location : " << cur_server.locations[this->index].root << std::endl;
     // std::cout << cur_server.locations[this->index].root + 'v' << " << HERE " << std::endl;
-    this->fixed_uri += cur_server.locations[this->index].root + this->uri; 
-    std::cout << "fixed_uri : " << this->fixed_uri << std::endl;
+    this->fixed_uri += cur_server.locations[this->index].root + '/' + this->uri; 
+    // std::cout << "fixed_uri --------: " << cur_server.locations[this-].path << std::endl;
 
 }
 
@@ -109,11 +110,10 @@ void Response::set_autoindex(std::string uri){
     this->file += "<h1>Auto Index</h1>\n";
     this->file += "<ul>";
     for (size_t i = 0; i < directoryContents.size(); ++i) { 
-        if (i == 0)
-            this->file += "<li><a href=\"" + directoryContents[i] + directoryContents[i] + "\">" + directoryContents[i] + "</a></li>\n";
-        else
-            this->file += "<li><a href=\"" + directoryContents[i-1] + directoryContents[i] + "\">" + directoryContents[i] + "</a></li>\n";
-        std::cout << directoryContents[i] << std::endl;
+        
+        this->file += "<li><a href=\"" + directoryContents[i] + "\">" + directoryContents[i] + "</a></li>\n";
+       
+        // std::cout << directoryContents[i] << std::endl;
     }
 
     this->file += "</ul>\n";
@@ -132,14 +132,14 @@ void Response::set_autoindex(std::string uri){
 }
 
 void Response::file_handler(std::string uri, ServerBlock &cur_server) {
-        std::cout << ">>>>>>>>>>>>file_handler" << std::endl;
+        // std::cout << ">>>>>>>>>>>>file_handler" << std::endl;
         (void)cur_server;
         // if (!cur_server.locations[this->index].cgi_path.empty())// First, we need to check if the location has CGI
         if (this->uri == "favicon.ico")
             return;
         std::cout << "requested uri : " << uri << std::endl;
         std::string path = uri;
-        std::cout << "uri : >>>>>" << uri << std::endl;
+        // std::cout << "uri : >>>>>" << uri << std::endl;
         this->file_content = "";
 
         std::ifstream myfile(path.c_str());
@@ -172,15 +172,17 @@ void Response::file_handler(std::string uri, ServerBlock &cur_server) {
 
 void Response::dir_handler(std::string uri, ServerBlock &cur_server){
     (void) cur_server;
-    // std::cout << "URI  : <<<<<<<<<<<" << uri << std::endl;
+    std::cout << "-----dir----" << std::endl;
     if (uri[uri.length() - 1] != '/'){
-        this->status_code = "301 Moved Permanently\r\n";  
-        uri += '/';
-        dir_handler(uri, cur_server);
-        // std::cout << "uri : " << uri << std::endl;
-        std::cout << "301 Moved Permanently" << std::endl;      
+        // std::cout << "----------301 Moved Permanently----------" << std::endl;
+        this->status_code = "301 Moved Permanently\r\n";
+        // this->uri += "/";
+        // GET(cur_server);
+        // loc_match(uri, cur_server);
+        // dir_handler(cur_server.locations[this->index].root, cur_server);
+        // std::cout << "uri : " << uri << std::endl;     
         }
-    if (uri[uri.length() - 1] == '/'){
+    else if (uri[uri.length() - 1] == '/'){
         DIR* dir = opendir(uri.c_str());
         dirent* entry;
         bool foundIndexHtml = false;
@@ -219,24 +221,28 @@ std::string Response::check_type(std::string path){
 
 void Response::loc_match(std::string uri, ServerBlock &cur_server) {
     std::cout << "----------loc_match called------------" << std::endl;
+    
     this->index = 0;
     std::string best_match;  // Store the best matching location path
     long unsigned int best_match_length = 0;  // Store the length of the best match
     std::string location;
     int length = uri.rfind("/");
     uri.erase(length, uri.length() - length);
-    std::cout << uri << " <<<<<<<<<< NEWuri " << std::endl;
-    std::cout << this->uri << " <<<<<<<<<<<<<< uri\n";
+    std::cout << "REQUESTED URI : " << uri << std::endl;
+    // std::cout << uri << " <<<<<<<<<< NEWuri " << std::endl;
+    // std::cout << this->uri << " <<<<<<<<<<<<<< uri\n";
     // std::cout << cur_server.locations.size() << " << SIZE()"<< std::endl;
     while (this->index < cur_server.locations.size()) {
         location = cur_server.locations[this->index].path;
+        std::cout << "location : " << location << std::endl;
         
-            std::cout << uri << " <<<<<<<<<< uri " << std::endl;
+            // std::cout << uri << " <<<<<<<<<< uri " << std::endl;
         // Check if the uri and location completely match
         if (uri == location) {
             this->location = location;
-            // std::cout << this->index << std::endl;
             std::cout << this->location << " <<<<<<<<<< location" << std::endl;
+            // std::cout << this->index << std::endl;
+            // std::cout << this->location << " <<<<<<<<<< location" << std::endl;
             return;  // Exact match found, no need to continue searching
         }
         // Check if the uri starts with the location and it's a longer match
@@ -249,12 +255,18 @@ void Response::loc_match(std::string uri, ServerBlock &cur_server) {
     // If we reached here, no exact match was found, use the best prefix match
     if (!best_match.empty()) {
         this->location = best_match;
-    } else {
+        std::cout << this->location << " <<<<<<<<<< location" << std::endl;
+        this->index = 0;
+    } 
+    else {
         // No match found, use a default location
+        // this->index = 0;
         this->index = 0;
     }
     if(this->index > 0)
         this->index--;
+    
+    // std::cout << "this ------------>" << this->index << std::endl;
     // std::cout << cur_server.locations[this->index].root << " << ROOT Location" << "\n";
 }
 
@@ -265,7 +277,7 @@ void Response::content_typeFetch(){
     std::string::size_type idx = type.rfind('.');
     if (idx != std::string::npos)
         type.erase(0, idx + 1);
-    std::cout << "type : " << type << std::endl;
+    // std::cout << "type : " << type << std::endl;
     
     if (type == "jpeg" || type == "jpg" || type == "png" || type == "gif" || type == "bmp" || type == "webp")
         this->content_type = "image/jpeg";
@@ -285,42 +297,30 @@ void Response::content_typeFetch(){
 void Response::response_generator(){
     std::cout << "response called" << std::endl;
     content_typeFetch();
-    this->status_code = "200 OK\r\n";
+    // this->status_code = "200 OK\r\n";
+    if (this->status_code == "301 Moved Permanently\r\n")
+    {
+        this->response_string = "";
+        // std::cout << "----------" << this->uri << std::endl;
+        this->response_string = "HTTP/1.1 301 Moved Permanently\r\n";
+        this->redirect = "location: " + this->uri + "/\r\n";
+        std::cout << this->redirect << "<<<<<<<<<" << std::endl;
+        this->response_string += this->redirect + "\r\n\r\n";
+    }
     // std::cout << this->status_code << std::endl;
-    this->response_string = "";
-    // this->http_version = "HTTP/1.1";
-    this->response_string += "HTTP/1.1";
-    this->response_string += " ";
-    this->response_string += this->status_code;
-    std::cout << "status code : " << this->status_code << std::endl;
-    // this->response_string += "Content-Type: video/mp4\r\n";
-    this->response_string += "Content-Type: " + this->content_type + "\r\n";
-    this->response_string += "Content-length : " + this->content_length + "\r\n\r\n";
-    std::cout << this->content_type <<std::endl;
-    // std::cout  << "response first line : " << this->response_string << std::endl;
-    // std::cout << "status code : " << this->status_code << std::endl;
-    // std::ofstream myfile;
-    // myfile.open ("example.html");
-    // std::map<std::string, std::string>::iterator it;
-    // this->response_string += "\n";
-    // for (it = this->Header.begin(); it != this->Header.end(); ++it) {
-    //     this->response_string += it->first + it->second;
-    //     this->response_string += "\n";
-    // }
-    // std::cout << this->Header["Content-Type"] <<t std::endl;
-    this->response_string += this->file + "\r\n\r\n";
-    // std::cout << "response : >>>>>>>>>>>>>>> " << this->response_string << std::endl;
-    // exit (1);
-    // std::cout << this->file << std::endl;
-    // std::cout << this->file << std::endl;
-    // myfile << this->file;
-    // std::cout << "response : >>>>>>>>>>>>>>> " << this->response_string << std::endl;
-    // std::cout << this->response_string << std::endl;
-    // std::cout << this->response_string << std::endl;
-    // this=>
-    // return ("hi");
+    else  {
+        this->response_string = "";
+        // this->http_version = "HTTP/1.1";
+        this->response_string += "HTTP/1.1";
+        this->response_string += " ";
+        this->response_string += this->status_code;
+        // this->response_string += "Content-Type: video/mp4\r\n";
+        this->response_string += "Content-Type: " + this->content_type + "\r\n";
+        this->response_string += "Content-length : " + this->content_length + "\r\n\r\n";
+        // std::cout << this->content_type <<std::endl;
+        this->response_string += this->file + "\r\n\r\n";
+    }
 }
-
 
 Response::~Response(){
     // delete this;

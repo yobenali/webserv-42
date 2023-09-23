@@ -161,7 +161,7 @@ void Multiplexing::Start(Servers &server)
 						AddSocket(client.socket);
 						// std::cout << "new request " << std::endl;
 						SetEvents(client.socket, POLLIN);
-						std::cout << "POLLIN SET " << clientMap[fds[i].fd].socket << std::endl;
+						// std::cout << "POLLIN SET " << clientMap[fds[i].fd].socket << std::endl;
 					}
 					else {
 						// std::cout << "new request " << clientMap[fds[i].fd].socket << std::endl;

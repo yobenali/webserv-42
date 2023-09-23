@@ -24,6 +24,7 @@ class Response {
     std::string body;
     std::string file;
     std::string UP_path;
+    std::string redirect;
     std::map<std::string, std::string> Header;
     Response(ServerBlock &cur_server, req &request);
     Response();

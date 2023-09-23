@@ -6,7 +6,7 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/21 20:56:03 by OMI               #+#    #+#             */
-/*   Updated: 2023/09/22 22:26:24 by OMI              ###   ########.fr       */
+/*   Updated: 2023/09/23 01:49:22 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,8 @@ void Response::GET(ServerBlock &cur_server){
     // std::cout << "1st : size : " << cur_server.locations.size() << std::endl;
     // std::cout << cur_server.server_name << std::endl;'
     // std::cout << "first :" << this->uri << std::endl;
+    // std::cout << "-----------" << this->uri << std::endl;
+    std::cout << "PRE REQUESTED  : " << this->uri << std::endl;
     loc_match(this->uri, cur_server);
     // std::cout << "location : " << this->location << std::endl;
     uri_fix(this->location, cur_server);
