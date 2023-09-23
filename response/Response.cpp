@@ -6,7 +6,7 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/10 04:45:48 by omi               #+#    #+#             */
-/*   Updated: 2023/09/23 02:26:04 by OMI              ###   ########.fr       */
+/*   Updated: 2023/09/23 07:07:49 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,6 +55,22 @@ void Response::init(ServerBlock &cur_server, req&request){
     
     (void) request;
     
+}
+
+void Response::Error_BODY_GEN(){
+    if (this->status_code = "400 Bad Request\r\n")
+        this->file = "<html><head><title>400 Bad Request</title></head><body/>\n";
+        // this->body = std::ofstream("errors/400.html");
+    else if (this->status_code = "404 Not Found\r\n")
+        this->file = "<html><head><title>404 Not Found</title></head><body>\n";
+    else if (this->status_code = "405 Method Not Allowed\r\n")
+        this->file = "<html><head><title>405 Method Not Allowed</title></head><body>\n";
+    else if (this->status_code = "413 Request Entity Too Large\r\n")
+        this->file = "<html><head><title>413 Request Entity Too Large</title></head><body>\n";
+    else if (this->status_code = "500 Internal Server Error\r\n")
+        this->file = "<html><head><title>500 Internal Server Error</title></head><body>\n";
+    else if (this->status_code = "505 HTTP Version Not Supported\r\n")
+        this->file = "<html><head><title>505 HTTP Version Not Supported</title></head><body>\n";
 }
 
 Response::Response(ServerBlock &cur_server, req &request){
