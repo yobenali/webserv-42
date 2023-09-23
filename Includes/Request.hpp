@@ -20,9 +20,9 @@ class req {
         ~req();
         std::map<std::string, std::string> Header;
         void status_error(std::string str);
-        void request_line(std::string line, ServerBlock &cur_server);
+        void request_line(std::string line, ServerBlock &cur_server, ClientBlock &client);
         void contentFill(std::string req_line, ServerBlock &cur_server);
-        void fillMap(std::string str, ServerBlock &cur_server);
+        void fillMap(std::string str, ServerBlock &cur_server, ClientBlock &client);
         void parse_uri();
         void contentCheck(ServerBlock &cur_server);
 		std::string buffer_append(ClientBlock &client);

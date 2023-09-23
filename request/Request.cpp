@@ -6,7 +6,7 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/30 01:42:40 by omi               #+#    #+#             */
-/*   Updated: 2023/09/23 00:09:10 by OMI              ###   ########.fr       */
+/*   Updated: 2023/09/23 04:48:56 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ req::req(ServerBlock &cur_server, ClientBlock &client){
     std::string str; 
     (void) client;
     str = buffer_append(client);
-    request_line(str, cur_server);
+    request_line(str, cur_server, client);
     // std::cout << this->method << std::endl;
     // std::cout << "size :::: " << cur_server.locations.size() << std::endl;
     ALLOWED_CHARS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._~:/?#[]@!$&'()*+,;=%";
@@ -41,20 +41,18 @@ std::string req::buffer_append(ClientBlock &client)
 	
 	re = recv(client.socket, buf, 10000, 0);
     std:: cout << re << std::endl;
-		if (re <= 0) //drop the client 
+		if (re <= 0)
 			return "";
-		//So what should i do here?
-		// if (strstr(buf, "\r\n\r\n"))
-		// 	std::cout << "no carriage return" << std::endl;
+        buf[re] = '\0';
+        
 		buffer.append(buf,re);
 		//handle the buffer for the body as a char * 
 		//reading and appending should be seperate
-		if (buffer.find("\r\n\r\n") == std::string::npos){
+		if (buffer.find("\r\n\r\n") != std::string::npos){
 			return (buffer);
 		}
-        else if (buffer.find("\r\n\r\n") != std::string::npos){
+        else 
            this->body += buffer.substr(buffer.find("\r\n\r\n") + 4, buffer.length() - buffer.find("\r\n\r\n") - 4);
-        }
         std::cout << "body : " << this->body << std::endl;
         return (buffer);
 		// std::cout << "buffer : \n " << buffer << std::endl;
@@ -62,7 +60,7 @@ std::string req::buffer_append(ClientBlock &client)
 //IT DOES (approx 200MB/sec) kinda yeah, btw u dropping lot of vocal frames
 }
 
-void req::request_line(std::string str, ServerBlock &cur_server){
+void req::request_line(std::string str, ServerBlock &cur_server, ClientBlock &client){
     // std::cout << "---------------request_line----------------" << std::endl;
     std::string line;
     std::istringstream iss(str);
@@ -73,10 +71,10 @@ void req::request_line(std::string str, ServerBlock &cur_server){
     this->uri = line.substr(line.find(" ") + 1, line.find(" ", line.find(" ") + 1) - line.find(" ") - 1);
     this->http_version = line.substr(line.find(" ", line.find(" ") + 1) + 1, line.find("\r\n") - line.find(" ", line.find(" ") + 1) - 1);
     std::cout<< "request >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> " << this->uri << std::endl;
-    fillMap(str, cur_server);
+    fillMap(str, cur_server, client);
 }
 
-void req::fillMap(std::string str,ServerBlock &cur_server){
+void req::fillMap(std::string str,ServerBlock &cur_server, ClientBlock &client){
     // std::cout << "---------------fill_map----------------" << std::endl;
     std::string line;
     std::istringstream iss(str);
@@ -97,6 +95,18 @@ void req::fillMap(std::string str,ServerBlock &cur_server){
     //     std::cout << "Key: " << it->first << " | Value: " << it->second << std::endl;
     // }
     // exit(10);
+    std::cout << "SIZE BEFORE : " << this->body.size() << std::endl;
+    while (this->body.size() < (long unsigned int)atoi(this->Header["Content-Length"].c_str())){
+        std::string buffer;
+        char buf[102400];
+        int re;
+        std::cout << "AT SOME POINT, YOU WERE HERE" << std::endl;
+        re = recv(client.socket, buf, 10000, 0);
+        buf[re] = '\0';
+        buffer.append(buf,re);
+        this->body += buffer;
+    }
+    std::cout << "SIZE AFTER : " << this->body.size() << std::endl;
     contentCheck(cur_server);
 
 }

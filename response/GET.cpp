@@ -6,15 +6,11 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/21 20:56:03 by OMI               #+#    #+#             */
-/*   Updated: 2023/09/23 01:49:22 by OMI              ###   ########.fr       */
+/*   Updated: 2023/09/23 04:01:55 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../Includes/Response.hpp"
-
-
-
-
 
 
 void Response::GET(ServerBlock &cur_server){
