@@ -4,29 +4,47 @@
 #include <iostream>
 #include <string>
 #include <sstream>
+#include <sys/types.h>
+#include <sys/stat.h>
 #include <map>
 #include "../Includes/Parsing.hpp"
+// #include "../Includes/Multiplexing.hpp"
 
+class ClientBlock;
 
 class req {
     public:
-        std::istringstream *iss_ptr;
-        req(std::string str);
+        // std::istringstream *iss_ptr;
+        req();
+        req(ServerBlock &cur_server, ClientBlock &client);
         ~req();
         std::map<std::string, std::string> Header;
         void status_error(std::string str);
-        void request_line(std::string line);
-        void contentFill(std::string req_line);
-        void fillMap(std::string str);
-        void contentCheck();
-        void GET();
-        void POST();
-        void DELETE();
+        void request_line(std::string line, ServerBlock &cur_server);
+        void contentFill(std::string req_line, ServerBlock &cur_server);
+        void fillMap(std::string str, ServerBlock &cur_server);
+        void parse_uri();
+        void contentCheck(ServerBlock &cur_server);
+		std::string buffer_append(ClientBlock &client);
+
+        // void GET(ServerBlock &cur_server);
+        // std::string check_type();
+        // std::string file_handler(std::string path);
+        // std::string dir_handler(std::string uri);
+        // void POST();
+        // void DELETE();
         std::string method;
-        std::string uri;
+        std::string body;
         std::string http_version;
+        std::string uri;
         std::string status_code;
         std::string ALLOWED_CHARS;
+        std::string location;
+        std::string resource;
+        std::string query;
+        std::string fragment;
+        std::string file_content;
+        std::string req_line;
 };
 
 #endif

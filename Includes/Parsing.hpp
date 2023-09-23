@@ -19,6 +19,8 @@ public:
     std::string index;
     std::string root;
     std::string cgi_path;
+    std::string upload_path;
+    std::string redirect_path;
     std::vector<std::string> methods;
     std::vector<std::string> cgi_exec;
     LocationBlock() {};
@@ -32,10 +34,10 @@ public:
     int sockfd;
     int clientMsize;
     int listen_ports;
+    unsigned long int loc_size;
     std::string port;
     std::string server_name;
     std::string host;
-    std::string upload_path;
     std::string error_path;
     std::vector<int> error_page;
     std::vector<LocationBlock> locations;
@@ -49,6 +51,7 @@ public:
 
 class Servers {
 public:
+    int index_server;
     std::vector<ServerBlock> server_list;
 
     Servers() {};
