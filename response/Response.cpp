@@ -30,7 +30,7 @@ char **vectorToDptr(std::vector<std::string> &vecEnv)
 
 void Response::execCgi(ServerBlock &cur_server, req &request, std::vector<std::string> &vecEnv)
 {
-    char **env;
+    // char **env;
     pid_t pid;
     std::string cgi_path;
     int fd_in, fd_out;
@@ -46,7 +46,7 @@ void Response::execCgi(ServerBlock &cur_server, req &request, std::vector<std::s
         this->status_code = "500 Internal Server Error\r\n";
         return ;
     }
-    env = vectorToDptr(vecEnv);
+    this->env = vectorToDptr(vecEnv);
     fd_in = fileno(inFile);
     fd_out = fileno(outFile);
     if (write(fd_in, request.body.c_str(), request.body.size()) == -1)
@@ -86,10 +86,10 @@ void Response::execCgi(ServerBlock &cur_server, req &request, std::vector<std::s
             (char *) cgi_path.c_str(),
             NULL
         };
-        std::cerr << "cgi_path: " << cgi_path << '\n';
-        std::cerr << "argv : " <<  argv[0] << std::endl;
-        std::cerr << "argv : " <<  argv[1] << std::endl;
-        std::cerr << "argv : " <<  argv[2] << std::endl;
+        // std::cerr << "cgi_path: " << cgi_path << '\n';
+        // std::cerr << "argv : " <<  argv[0] << std::endl;
+        // std::cerr << "argv : " <<  argv[1] << std::endl;
+        // std::cerr << "argv : " <<  argv[2] << std::endl;
         
         if (execve(cur_server.locations[this->index].cgi_path.c_str(), argv, env) == -1)
         {
@@ -120,7 +120,7 @@ void Response::execCgi(ServerBlock &cur_server, req &request, std::vector<std::s
     // for (long unsigned int i = 0; i < vecEnv.size(); i++)
     //     delete [] env[i];
     // delete [] env;
-    //if (pid == 0)
+    // if (pid == 0)
     //    exit(10);
     //here i need to generate a response
 }
@@ -250,7 +250,7 @@ void Response::file_handler(std::string uri, ServerBlock &cur_server) {
         // if (!cur_server.locations[this->index].cgi_path.empty())// First, we need to check if the location has CGI
         if (this->uri == "favicon.ico")
             return;
-        std::cout << "requested uri : " << uri << std::endl;
+        // std::cout << "requested uri : " << uri << std::endl;
         std::string path = uri;
         // std::cout << "uri : >>>>>" << uri << std::endl;
         this->file_content = "";
@@ -417,7 +417,7 @@ void Response::response_generator(){
         // std::cout << "----------" << this->uri << std::endl;
         this->response_string = "HTTP/1.1 301 Moved Permanently\r\n";
         this->redirect = "location: " + this->uri + "/\r\n";
-        std::cout << this->redirect << "<<<<<<<<<" << std::endl;
+        // std::cout << this->redirect << "<<<<<<<<<" << std::endl;
         this->response_string += this->redirect + "\r\n\r\n";
     }
     // std::cout << this->status_code << std::endl;

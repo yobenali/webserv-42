@@ -35,7 +35,7 @@ void Response::GET(ServerBlock &cur_server, req &request){
     // i need to check if the request uri is a cgi and check the availblity of its path
     // std::cout << "location : " << this->location << std::endl;
     // std::cout << "new_location : " << this->fixed_uri << std::endl;
-    std::cout << this->uri << ":: that the location " << std::endl;
+    // std::cout << this->uri << ":: that the location " << std::endl;
     
     
     // std::cout << "index : " << cur_server.server_name << std::endl;

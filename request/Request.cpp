@@ -40,7 +40,7 @@ std::string req::buffer_append(ClientBlock &client)
 	int re;
 	
 	re = recv(client.socket, buf, 10000, 0);
-    std:: cout << re << std::endl;
+    // std:: cout << re << std::endl;
 		if (re <= 0) //drop the client 
 			return "";
 		//So what should i do here?
@@ -72,7 +72,7 @@ void req::request_line(std::string str, ServerBlock &cur_server){
     this->method = line.substr(0, line.find(" "));
     this->uri = line.substr(line.find(" ") + 1, line.find(" ", line.find(" ") + 1) - line.find(" ") - 1);
     this->http_version = line.substr(line.find(" ", line.find(" ") + 1) + 1, line.find("\r\n") - line.find(" ", line.find(" ") + 1) - 1);
-    std::cout<< "request >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> " << this->uri << std::endl;
+    // std::cout<< "request >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> " << this->uri << std::endl;
     fillMap(str, cur_server);
 }
 
