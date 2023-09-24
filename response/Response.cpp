@@ -6,7 +6,7 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/10 04:45:48 by omi               #+#    #+#             */
-/*   Updated: 2023/09/24 08:15:32 by OMI              ###   ########.fr       */
+/*   Updated: 2023/09/24 22:34:52 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -109,6 +109,7 @@ Response::Response(ServerBlock &cur_server, req &request){
     this->http_version = request.http_version;
     this->method = request.method;
     this->body = request.body;
+    this->_Header = request.Header;
     init(cur_server, request);
     // std::cout << this->uri << std::endl;
     // uri_fix(this->uri);

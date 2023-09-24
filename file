@@ -12,8 +12,13 @@ location : /
 location : /images
 location : /vids
 location : /errors
+----------------------------iterator---------------------------------
+content typeee : image/jpeg
+path : /home/omi/Desktop/webserv/upload/file.jpeg
+--------------------------NEW----------------------------
+content length : 985493
+content type : .jpeg
 you : /
-path : /home/omi/Desktop/webserv/upload/file
 response called
 status code : 201 Created
 Error_BODY_GEN called

@@ -11,6 +11,7 @@ class Response {
     public:
     long unsigned int index;
     char **env;
+    std::map<std::string, std::string> Header;
     std::string uri;
     std::string fixed_uri;
     std::string location;
@@ -25,7 +26,8 @@ class Response {
     std::string file;
     std::string UP_path;
     std::string redirect;
-    std::map<std::string, std::string> Header;
+    std::string MIME_type;
+    std::map<std::string, std::string> _Header;
     Response(ServerBlock &cur_server, req &request);
     Response();
     ~Response();
@@ -45,6 +47,8 @@ class Response {
     void POST(ServerBlock &cur_server);
     void selectUP_location(ServerBlock &cur_server);
     void initEnv(ServerBlock &cur_server, req &request);
+    void File_append();
+    void reverse_MIME_lookup();
 
 
 
