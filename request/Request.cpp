@@ -6,7 +6,7 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/30 01:42:40 by omi               #+#    #+#             */
-/*   Updated: 2023/09/24 05:37:47 by OMI              ###   ########.fr       */
+/*   Updated: 2023/09/24 07:34:28 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ req::req(){
 // }
 
 void req::init(ServerBlock &cur_server, ClientBlock &client){
-     std::cout << "----------" << std::endl;
+    //  std::cout << "----------" << std::endl;
     // std::string str; 
     (void) client;
     buffer_append(client, cur_server);
@@ -48,13 +48,13 @@ void req::init(ServerBlock &cur_server, ClientBlock &client){
 
 void req::buffer_append(ClientBlock &client, ServerBlock &cur_server)
 {
-	std::cout << "buffer append" << std::endl;
+	// std::cout << "buffer append" << std::endl;
 	//YAha? btw i still havent fixed this issue, ram thing took my time 
 	char buf[102400];
 	int re;
 	
 	re = recv(client.socket, buf, 1024, 0);
-    std:: cout << re << std::endl;
+    // std:: cout << re << std::endl;
 		if (re <= 0)
 			return;
         // buf[re] = '\0';
@@ -66,13 +66,13 @@ void req::buffer_append(ClientBlock &client, ServerBlock &cur_server)
 		//handle the buffer for the body as a char * 
 		//reading and appending should be seperate
 		if (this->buffers.find("\r\n\r\n") != std::string::npos){
-            std::cout << "You're have finished reading the header" << std::endl;
+            // std::cout << "You're have finished reading the header" << std::endl;
             this->body = this->buffers.substr(this->buffers.find("\r\n\r\n") + 4, this->buffers.length() - this->buffers.find("\r\n\r\n") - 4);
-            std::cout << "the number of bytes you've read from the body : " << this->body.length()  << "------" << std::endl;
+            // std::cout << "the number of bytes you've read from the body : " << this->body.length()  << "------" << std::endl;
             this->temp_lenght += this->body.length();
             file << this->body;
             this->buffers = this->buffers.substr(0, this->buffers.find("\r\n\r\n") + 4);
-            std::cout << "this->buffers :" << this->buffers << std::endl;
+            // std::cout << "this->buffers :" << this->buffers << std::endl;
             file.close();
             // exit(10);
 			request_line(this->buffers, cur_server, client);
@@ -98,14 +98,14 @@ void req::request_line(std::string str, ServerBlock &cur_server, ClientBlock &cl
     this->method = line.substr(0, line.find(" "));
     this->uri = line.substr(line.find(" ") + 1, line.find(" ", line.find(" ") + 1) - line.find(" ") - 1);
     this->http_version = line.substr(line.find(" ", line.find(" ") + 1) + 1, line.find("\r\n") - line.find(" ", line.find(" ") + 1) - 1);
-    std::cout<< "request >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> " << this->uri << std::endl;
+    // std::cout<< "request >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> " << this->uri << std::endl;
     // fillMap(str, cur_server, client);
 }
 
 void req::fillMap(std::string str,ServerBlock &cur_server, ClientBlock &client){
     (void) cur_server;
     g_timeout++;
-    std::cout << "g_timeout : " << g_timeout << std::endl;
+    // std::cout << "g_timeout : " << g_timeout << std::endl;
     
     // std::cout << "---------------fill_map----------------" << std::endl;
     std::string line;
@@ -136,8 +136,8 @@ void req::fillMap(std::string str,ServerBlock &cur_server, ClientBlock &client){
     // std::streampos size = tempfile.tellg();
     
     std::string _leftovers;
-    std::cout << "SIZE BEFORE : " << this->body.size() << std::endl;
-    std::cout << "Content-Length : " << this->Header["Content-Length"] << std::endl;
+    // std::cout << "SIZE BEFORE : " << this->body.size() << std::endl;
+    // std::cout << "Content-Length : " << this->Header["Content-Length"] << std::endl;
     std::ofstream file("1st part", std::ios::app);
     
     if (this->temp_lenght < (long unsigned int)atoi(this->Header["Content-Length"].c_str())){
@@ -145,9 +145,9 @@ void req::fillMap(std::string str,ServerBlock &cur_server, ClientBlock &client){
         char buf[2000];
         //open the file
         // std::ofstream file("buffer", std::ios::app);
-        std::cout << "AT SOME POINT, YOU WERE HERE" << std::endl;
+        // std::cout << "AT SOME POINT, YOU WERE HERE" << std::endl;
         re = recv(client.socket, buf, 1024, 0);
-        std::cout << re << std::endl;
+        // std::cout << re << std::endl;
         if (re <= 0)
             return ;
         this->temp_lenght += re;
@@ -166,7 +166,7 @@ void req::fillMap(std::string str,ServerBlock &cur_server, ClientBlock &client){
     
         // if (this->body.size() > (long unsigned int)atoi(this->Header["Content-Length"].c_str()))
         //     this->body = this->body.substr(0, atoi(this->Header["Content-Length"].c_str()));
-    std::cout << "SIZE AFTER : " << this->body.size() << std::endl;
+    // std::cout << "SIZE AFTER : " << this->body.size() << std::endl;
 
 }
 }

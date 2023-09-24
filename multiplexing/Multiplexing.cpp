@@ -164,7 +164,7 @@ void Multiplexing::Start(Servers &server)
 						// std::cout << "POLLIN SET " << clientMap[fds[i].fd].socket << std::endl;
 					}
 					else {
-						std::cout << "POLLIN" << std::endl;
+						// std::cout << "POLLIN" << std::endl;
 						// std::cout << "new request " << clientMap[fds[i].fd].socket << std::endl;
 						//mehdi aji
 						// char *buffer = new char[10000];

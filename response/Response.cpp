@@ -6,7 +6,7 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/10 04:45:48 by omi               #+#    #+#             */
-/*   Updated: 2023/09/23 20:30:22 by OMI              ###   ########.fr       */
+/*   Updated: 2023/09/24 08:15:32 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,6 +58,7 @@ void Response::init(ServerBlock &cur_server, req&request){
 }
 
 void Response::Error_BODY_GEN() {
+    std::cout << "Error_BODY_GEN called" << std::endl;
     std::map<std::string, std::string> errorFiles;
 
     // Populate the map with status codes and their corresponding error file paths
@@ -91,6 +92,7 @@ void Response::Error_BODY_GEN() {
             content_length_header << file_size;
             // Set the content length in the response
             this->content_length = content_length_header.str();
+            std::cout << "ERROR content_length : " << this->content_length << std::endl;
 
             // Close the file
             myfile.close();
@@ -352,6 +354,15 @@ void Response::response_generator(){
         std::cout << this->redirect << "<<<<<<<<<" << std::endl;
         this->response_string += this->redirect + "\r\n\r\n";
     }
+    else if (this->status_code == "201 Created"){
+        std::cout << "201 Created" << std::endl;
+        this->response_string = "";
+        this->response_string += "HTTP/1.1 201 Created\r\n";
+        this->response_string += "Content-Type : video/mp4\r\n";
+        this->response_string += "Content-length : " + this->content_length + "\r\n\r\n";
+        
+        
+    }
     // std::cout << this->status_code << std::endl;
     else  {
         this->response_string = "";
@@ -359,12 +370,14 @@ void Response::response_generator(){
         this->response_string += "HTTP/1.1";
         this->response_string += " ";
         this->response_string += this->status_code;
+        std::cout << "status code : " << this->status_code << std::endl;
         // this->response_string += "Content-Type: video/mp4\r\n";
         this->response_string += "Content-Type: " + this->content_type + "\r\n";
         this->response_string += "Content-length : " + this->content_length + "\r\n\r\n";
         // std::cout << this->content_type <<std::endl;
         this->response_string += this->file + "\r\n\r\n";
     }
+    std::cout << "response_string : " << this->response_string << std::endl;
 }
 
 Response::~Response(){
