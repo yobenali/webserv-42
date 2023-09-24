@@ -55,7 +55,7 @@ std::string req::buffer_append(ClientBlock &client)
         else if (buffer.find("\r\n\r\n") != std::string::npos){
            this->body += buffer.substr(buffer.find("\r\n\r\n") + 4, buffer.length() - buffer.find("\r\n\r\n") - 4);
         }
-        std::cout << "body : " << this->body << std::endl;
+        // std::cout << "body : " << this->body << std::endl;
         return (buffer);
 		// std::cout << "buffer : \n " << buffer << std::endl;
 	// return (buffer);

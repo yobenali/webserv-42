@@ -17,16 +17,25 @@
 
 
 
-void Response::GET(ServerBlock &cur_server){
+void Response::GET(ServerBlock &cur_server, req &request){
     // std::cout << "1st : size : " << cur_server.locations.size() << std::endl;
     // std::cout << cur_server.server_name << std::endl;'
     // std::cout << "first :" << this->uri << std::endl;
     // std::cout << "-----------" << this->uri << std::endl;
-    std::cout << "PRE REQUESTED  : " << this->uri << std::endl;
+    std::cout << "PRE REQUESTED  : " << std::endl;
+    (void) request;
+    std::string tmp;
     loc_match(this->uri, cur_server);
-    // std::cout << "location : " << this->location << std::endl;
     uri_fix(this->location, cur_server);
+    tmp = this->uri;
+    // if (!strcmp(strrchr(cur_server.locations[this->index].cgi_path.c_str(), '/') + 1, "php-cgi"))
+    if (tmp.find("/php-cgi") != std::string::npos || tmp.find(".php") != std::string::npos)
+        initEnv(cur_server, request);
+        // std::cout << cur_server.locations[this->index].cgi_path << "tahts the path >>>>>> " << this->uri << "and thats the uri" << std::endl; 
+    // i need to check if the request uri is a cgi and check the availblity of its path
+    // std::cout << "location : " << this->location << std::endl;
     // std::cout << "new_location : " << this->fixed_uri << std::endl;
+    std::cout << this->uri << ":: that the location " << std::endl;
     
     
     // std::cout << "index : " << cur_server.server_name << std::endl;

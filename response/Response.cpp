@@ -32,7 +32,6 @@ void Response::execCgi(ServerBlock &cur_server, req &request, std::vector<std::s
 {
     char **env;
     pid_t pid;
-    std::string res_line;
     std::string cgi_path;
     int fd_in, fd_out;
     FILE* inFile = tmpfile();
@@ -77,17 +76,27 @@ void Response::execCgi(ServerBlock &cur_server, req &request, std::vector<std::s
         }
         if (strrchr(request.uri.c_str(), '.') == NULL)
             cgi_path = "";
-        if ((!strcmp(strrchr(cur_server.locations[this->index].cgi_path.c_str(), '/') + 1, "php-cgi") && !strcmp(strrchr(request.uri.c_str(), '.') + 1, ".php")) || !strcmp(strrchr(cur_server.locations[this->index].cgi_path.c_str(), '/') + 1, "python3") && !strcmp(strrchr(request.uri.c_str(), '.') + 1, "py"))
-            cgi_path = cur_server.locations[this->index].cgi_path;
+        if (!strcmp(strrchr(cur_server.locations[this->index].cgi_path.c_str(), '/') + 1, "php-cgi"))
+            cgi_path = this->cgi_uri + request.uri;
+        
+        // else if (!strcmp(strrchr(cur_server.locations[this->index].cgi_path.c_str(), '/') + 1, "python3") && !strcmp(strrchr(request.uri.c_str(), '.') + 1, "py"))
+            // cgi_path = cur_server.locations[this->index].cgi_path;
         char * const argv[3] = {
-            (char *) request.uri.c_str(),
-            (char *) request.req_line.c_str(),
+            (char *) cur_server.locations[this->index].cgi_path.c_str(),
+            (char *) cgi_path.c_str(),
             NULL
         };
-        if (execve(cgi_path.c_str(), argv, env) == -1)
+        std::cerr << "cgi_path: " << cgi_path << '\n';
+        std::cerr << "argv : " <<  argv[0] << std::endl;
+        std::cerr << "argv : " <<  argv[1] << std::endl;
+        std::cerr << "argv : " <<  argv[2] << std::endl;
+        
+        if (execve(cur_server.locations[this->index].cgi_path.c_str(), argv, env) == -1)
         {
             std::cerr << "execve() Failed Error : " << errno << std::endl;
+            perror("Error :");
             write(fd_out, "500\r\n", 6);
+            return ;
         }
     }
     else {
@@ -99,16 +108,18 @@ void Response::execCgi(ServerBlock &cur_server, req &request, std::vector<std::s
             memset(&buff, 0, sizeof(buff));
             if (read(fd_out, buff, sizeof(buff) - 1) <= 0)
                 break;
+            std::cout << buff << std::endl;
             //here i need to append the buffer 
         }
+        std::cout << buff << std::endl;
     }
     close(fd_in);
     close(fd_out);
     fclose(inFile);
     fclose(outFile);
-    for (long unsigned int i = 0; i < vecEnv.size(); i++)
-        delete [] env[i];
-    delete [] env;
+    // for (long unsigned int i = 0; i < vecEnv.size(); i++)
+    //     delete [] env[i];
+    // delete [] env;
     //if (pid == 0)
     //    exit(10);
     //here i need to generate a response
@@ -117,17 +128,21 @@ void Response::execCgi(ServerBlock &cur_server, req &request, std::vector<std::s
 
 void Response::initEnv(ServerBlock &cur_server, req &request)
 {   
-    std::cout << "initEnv called" << std::endl;
     std::vector<std::string> vecEnv;
-    if (request.Header.find("Accept") != request.Header.end()){
-        std::cout << "shit\n";
+    if (request.Header.find("Accept") != request.Header.end())
         vecEnv.push_back(std::string("HTTP_ACCEPT=") + request.Header["Accept"]);
-    }
+    // if (request.method == "POST"){
+        
+    // }
+
+    vecEnv.push_back(std::string("SCRIPT_NAME=") + cur_server.locations[this->index].cgi_path);
+    vecEnv.push_back(std::string("PATH_TRANSLATED=") + this->cgi_uri + request.uri);
     if (request.Header.find("Content-Type") != request.Header.end())
         vecEnv.push_back(std::string("CONTENT-TYPE=") + request.Header["Content-Type"]);
     if (request.Header.find("Content-lenght") != request.Header.end())
         vecEnv.push_back(std::string("CONTENT_LENGTH=") + request.Header["Content-Length"]);   
-    vecEnv.push_back(std::string("PATH_INFO=") + request.uri);
+    vecEnv.push_back(std::string("PATH_INFO=") + this->cgi_uri + request.uri);
+    vecEnv.push_back(std::string("REDIRECT_STATUS=200"));
     vecEnv.push_back(std::string("REQUEST_METHOD=") + request.method);
     vecEnv.push_back(std::string("QUERY_STRING=") + request.query);
     vecEnv.push_back(std::string("SERVER_PORT=") + cur_server.port);
@@ -141,8 +156,7 @@ void Response::initEnv(ServerBlock &cur_server, req &request)
 void Response::init(ServerBlock &cur_server, req&request){
     // std::cout << "you're using the init function" <<   std::endl;
     if(method == "GET"){
-        GET(cur_server);
-        initEnv(cur_server, request);}
+        GET(cur_server, request);}
         // std::cout << "GETTING" << std::endl;
     else if(method == "POST")
         POST(cur_server);
@@ -155,6 +169,7 @@ void Response::init(ServerBlock &cur_server, req&request){
 }
 
 Response::Response(ServerBlock &cur_server, req &request){
+    this->req_line = request.req_line;
     this->uri = request.uri;
     this->Header = request.Header;
     this->status_code = request.status_code;
@@ -176,7 +191,7 @@ void Response::uri_fix(std::string &uri, ServerBlock &cur_server){
     // if (uri[uri.length() - 1] == '/')
     //     uri.erase(uri.length() - 1, 1);
     (void)uri;
-    std::cout << this->index << " << index\n";
+    // std::cout << this->index << " << index\n";
     // (void)cur_server;
     // std::cout << this->index << " << index\n"; 
     this->fixed_uri = "";
@@ -184,7 +199,8 @@ void Response::uri_fix(std::string &uri, ServerBlock &cur_server){
     this->uri.erase(0, this->location.length());
     // std::cout << "prefixed uri : " << this->uri << std::endl;
     // std::cout << "location : " << cur_server.locations[this->index].root << std::endl;
-    // std::cout << cur_server.locations[this->index].root + 'v' << " << HERE " << std::endl;
+    // std::cout << cur_server.locations[this->index].root << " << HERE " << std::endl;
+    this->cgi_uri = cur_server.locations[this->index].root;
     this->fixed_uri += cur_server.locations[this->index].root + '/' + this->uri; 
     // std::cout << "fixed_uri --------: " << cur_server.locations[this-].path << std::endl;
 
@@ -331,13 +347,13 @@ void Response::loc_match(std::string uri, ServerBlock &cur_server) {
     // std::cout << cur_server.locations.size() << " << SIZE()"<< std::endl;
     while (this->index < cur_server.locations.size()) {
         location = cur_server.locations[this->index].path;
-        std::cout << "location : " << location << std::endl;
+        // std::cout << "location : " << location << std::endl;
         
             // std::cout << uri << " <<<<<<<<<< uri " << std::endl;
         // Check if the uri and location completely match
         if (uri == location) {
             this->location = location;
-            std::cout << this->location << " <<<<<<<<<< location" << std::endl;
+            // std::cout << this->location << " <<<<<<<<<< location" << std::endl;
             // std::cout << this->index << std::endl;
             // std::cout << this->location << " <<<<<<<<<< location" << std::endl;
             return;  // Exact match found, no need to continue searching
@@ -352,7 +368,7 @@ void Response::loc_match(std::string uri, ServerBlock &cur_server) {
     // If we reached here, no exact match was found, use the best prefix match
     if (!best_match.empty()) {
         this->location = best_match;
-        std::cout << this->location << " <<<<<<<<<< location" << std::endl;
+        // std::cout << this->location << " <<<<<<<<<< location" << std::endl;
         this->index = 0;
     } 
     else {
@@ -384,8 +400,8 @@ void Response::content_typeFetch(){
         this->content_type = "text/html";
     else if (type == "pdf")
         this->content_type = "application/pdf";
-    else if (type == "php")
-        this->content_type = "application/x-httpd-php";
+    // else if (type == "php")
+        // this->content_type = "application/x-httpd-php";
     else
         this->content_type = "text/html";
     

@@ -11,7 +11,9 @@
 class Response {
     public:
     long unsigned int index;
+    std::string req_line;
     std::string uri;
+    std::string cgi_uri;
     std::string fixed_uri;
     std::string location;
     std::string file_content;
@@ -34,7 +36,7 @@ class Response {
     void response_generator();
     void content_typeFetch();
     //GET methods
-    void GET(ServerBlock &cur_server);
+    void GET(ServerBlock &cur_server,req &request);
     void loc_match(std::string uri, ServerBlock &cur_server);
     void uri_fix(std::string &uri, ServerBlock &cur_server);
     void file_handler(std::string path, ServerBlock &cur_server);
@@ -46,7 +48,7 @@ class Response {
     //CGI MEMBERS
     char **env;
     void initEnv(ServerBlock &cur_server, req &request);
-    void Response::execCgi(ServerBlock &cur_server, req &request, std::vector<std::string> &vecEnv);
+    void execCgi(ServerBlock &cur_server, req &request, std::vector<std::string> &vecEnv);
 
 };
 
