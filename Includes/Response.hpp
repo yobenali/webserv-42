@@ -30,6 +30,7 @@ class Response {
     Response();
     ~Response();
     std::string check_type(std::string path);
+    void Error_BODY_GEN();
     void init(ServerBlock &cur_server, req &request);
     void response_generator();
     void content_typeFetch();

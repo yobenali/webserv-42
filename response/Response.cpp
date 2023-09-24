@@ -6,7 +6,7 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/10 04:45:48 by omi               #+#    #+#             */
-/*   Updated: 2023/09/23 07:07:49 by OMI              ###   ########.fr       */
+/*   Updated: 2023/09/23 20:30:22 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,27 +57,53 @@ void Response::init(ServerBlock &cur_server, req&request){
     
 }
 
-void Response::Error_BODY_GEN(){
-    if (this->status_code = "400 Bad Request\r\n")
-        this->file = "<html><head><title>400 Bad Request</title></head><body/>\n";
-        // this->body = std::ofstream("errors/400.html");
-    else if (this->status_code = "404 Not Found\r\n")
-        this->file = "<html><head><title>404 Not Found</title></head><body>\n";
-    else if (this->status_code = "405 Method Not Allowed\r\n")
-        this->file = "<html><head><title>405 Method Not Allowed</title></head><body>\n";
-    else if (this->status_code = "413 Request Entity Too Large\r\n")
-        this->file = "<html><head><title>413 Request Entity Too Large</title></head><body>\n";
-    else if (this->status_code = "500 Internal Server Error\r\n")
-        this->file = "<html><head><title>500 Internal Server Error</title></head><body>\n";
-    else if (this->status_code = "505 HTTP Version Not Supported\r\n")
-        this->file = "<html><head><title>505 HTTP Version Not Supported</title></head><body>\n";
+void Response::Error_BODY_GEN() {
+    std::map<std::string, std::string> errorFiles;
+
+    // Populate the map with status codes and their corresponding error file paths
+    errorFiles["400 Bad Request\r\n"] = "errors/400.html";
+    errorFiles["404 Not Found\r\n"] = "errors/404.html";
+    errorFiles["405 Method Not Allowed\r\n"] = "errors/405.html";
+    errorFiles["413 Request Entity Too Large\r\n"] = "errors/413.html";
+    errorFiles["500 Internal Server Error\r\n"] = "errors/500.html";
+    errorFiles["505 HTTP Version Not Supported\r\n"] = "errors/505.html";
+
+    // Check if the status code exists in the map
+    std::map<std::string, std::string>::iterator it = errorFiles.find(this->status_code);
+
+    if (it != errorFiles.end()) {
+        const std::string& errorFilePath = it->second;
+
+        // Open the error file
+        std::ifstream myfile(errorFilePath.c_str());
+        if (myfile.is_open()) {
+            // Read the file content into a string
+            std::ostringstream oss;
+            oss << myfile.rdbuf();
+            this->file += oss.str();
+
+            // Calculate the file size
+            myfile.seekg(0, std::ios::end);
+            std::streampos file_size = myfile.tellg();
+            myfile.seekg(0, std::ios::beg);
+
+            std::ostringstream content_length_header;
+            content_length_header << file_size;
+            // Set the content length in the response
+            this->content_length = content_length_header.str();
+
+            // Close the file
+            myfile.close();
+        }
+    }
 }
+
 
 Response::Response(ServerBlock &cur_server, req &request){
     this->uri = request.uri;
     this->Header = request.Header;
     this->status_code = request.status_code;
-    // std::cout << "this : " << this->status_code << std::endl;
+    std::cout << "status code : --------------------" << request.status_code << std::endl;
     this->http_version = request.http_version;
     this->method = request.method;
     this->body = request.body;
@@ -312,6 +338,9 @@ void Response::content_typeFetch(){
 
 void Response::response_generator(){
     std::cout << "response called" << std::endl;
+    // this->status_code = "505 HTTP Version Not Supported\r\n";
+    std::cout << "status code : " << this->status_code << std::endl;
+    Error_BODY_GEN();
     content_typeFetch();
     // this->status_code = "200 OK\r\n";
     if (this->status_code == "301 Moved Permanently\r\n")

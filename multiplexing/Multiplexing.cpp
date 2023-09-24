@@ -164,6 +164,7 @@ void Multiplexing::Start(Servers &server)
 						// std::cout << "POLLIN SET " << clientMap[fds[i].fd].socket << std::endl;
 					}
 					else {
+						std::cout << "POLLIN" << std::endl;
 						// std::cout << "new request " << clientMap[fds[i].fd].socket << std::endl;
 						//mehdi aji
 						// char *buffer = new char[10000];
@@ -175,7 +176,7 @@ void Multiplexing::Start(Servers &server)
 						// 	// things to take notice of : need to append the buffer to the string and then check for the carriage return to not lose any extra data.
 						// 	// store the body in a seperate file no need to store it in the request class.
 
-						clientMap[fds[i].fd].request = req(server.server_list[server.index_server], clientMap[fds[i].fd]);
+						clientMap[fds[i].fd].request.init(server.server_list[server.index_server], clientMap[fds[i].fd]);
 						// 	std::cout << "errrr---------------------------" << std::endl;			
 						// 	exit(10);
 						// }
@@ -184,8 +185,14 @@ void Multiplexing::Start(Servers &server)
 						// req req(buffer, server.server_list[server.index_server]);
 						// std::cout << re << std::endl;
 						// re--;
-						// 
-						SetEvents(clientMap[fds[i].fd].socket, POLLOUT);
+
+						// std::cout << "your flag == " << cur_server.flag << std::endl;
+						// exit(10);
+						if (clientMap[fds[i].fd].request.flag == 1){
+							std::cout << "your flag == 1" << std::endl;
+							SetEvents(clientMap[fds[i].fd].socket, POLLOUT);
+							clientMap[fds[i].fd].response = Response(server.server_list[server.index_server], clientMap[fds[i].fd].request);
+							}
 						// std::cout << "POLLOUT SET " << clientMap[fds[i].fd].socket << std::endl;
 						// std::cout << "fds[i].fd " << fds[i].fd << std::endl;
 
@@ -197,7 +204,6 @@ void Multiplexing::Start(Servers &server)
 				{	//NOPE , cant hear
 
 					// char *res = "HTTP/1.1 200 OK \r\n\r\n"; 
-					clientMap[fds[i].fd].response = Response(server.server_list[server.index_server], clientMap[fds[i].fd].request);
 					// std::cout << send(clientMap[fds[i].fd].socket, clientMap[fds[i].fd].response.response_string.c_str(), clientMap[fds[i].fd].response.response_string.size(), 0) << std::endl;
 					// std::cout << clientMap[fds[i].fd].response.file.c_str() << std::endl;
 					// std::cout << ""

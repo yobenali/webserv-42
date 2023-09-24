@@ -6,7 +6,7 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/21 22:20:15 by OMI               #+#    #+#             */
-/*   Updated: 2023/09/23 04:49:38 by OMI              ###   ########.fr       */
+/*   Updated: 2023/09/23 22:24:15 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ void Response::POST(ServerBlock &cur_server){
     this->UP_path += "file";
     std::ofstream file(this->UP_path.c_str());
     std::cout << "path : " << this->UP_path  << std::endl;
-    std::cout << "bodyPOST SIZE : " << this->body.size() << std::endl;
+    // std::cout << "bodyPOST SIZE : " << this->body.size() << std::endl;
     file << this->body;
     file.close();
     

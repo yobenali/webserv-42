@@ -34,6 +34,7 @@ public:
     int sockfd;
     int clientMsize;
     int listen_ports;
+    int flag;
     unsigned long int loc_size;
     std::string port;
     std::string server_name;
