@@ -6,7 +6,7 @@
 /*   By: youssef <youssef@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/10 04:45:48 by omi               #+#    #+#             */
-/*   Updated: 2023/09/23 07:38:14 by youssef          ###   ########.fr       */
+/*   Updated: 2023/09/24 06:29:59 by youssef          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -109,7 +109,7 @@ void Response::execCgi(ServerBlock &cur_server, req &request, std::vector<std::s
             if (read(fd_out, buff, sizeof(buff) - 1) <= 0)
                 break;
             std::cout << buff << std::endl;
-            //here i need to append the buffer 
+            this->file.append(buff);           //here i need to append the buffer 
         }
         std::cout << buff << std::endl;
     }
@@ -122,6 +122,7 @@ void Response::execCgi(ServerBlock &cur_server, req &request, std::vector<std::s
     // delete [] env;
     // if (pid == 0)
     //    exit(10);
+    response_generator();
     //here i need to generate a response
 }
 
