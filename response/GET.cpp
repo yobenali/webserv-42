@@ -29,8 +29,10 @@ void Response::GET(ServerBlock &cur_server, req &request){
     uri_fix(this->location, cur_server);
     tmp = this->uri;
     // if (!strcmp(strrchr(cur_server.locations[this->index].cgi_path.c_str(), '/') + 1, "php-cgi"))
-    if (tmp.find("/php-cgi") != std::string::npos || tmp.find(".php") != std::string::npos)
+    if (tmp.find("/php-cgi") != std::string::npos || tmp.find(".php") != std::string::npos){
         initEnv(cur_server, request);
+        return ;
+    }
         // std::cout << cur_server.locations[this->index].cgi_path << "tahts the path >>>>>> " << this->uri << "and thats the uri" << std::endl; 
     // i need to check if the request uri is a cgi and check the availblity of its path
     // std::cout << "location : " << this->location << std::endl;

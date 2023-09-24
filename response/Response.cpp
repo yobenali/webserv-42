@@ -14,16 +14,17 @@
 #include "../Includes/Parsing.hpp"
 #include "../Includes/Multiplexing.hpp"
 #include "../Includes/Request.hpp"
+#include <string>
 
 Response::Response(){
     // std::cout << "Response constructor called" << std::endl;
 }
 
-char **vectorToDptr(std::vector<std::string> &vecEnv)
+const char **vectorToDptr(std::vector<std::string> &vecEnv)
 {
-    char **ptr = new char *[vecEnv.size() + 1];
+    const char **ptr = new const char *[vecEnv.size() + 1];
     for (long unsigned int i = 0; i < vecEnv.size(); i++)
-        ptr[i] = strdup(vecEnv[i].c_str());
+        ptr[i] = vecEnv[i].c_str();
     ptr[vecEnv.size()] = NULL;
     return (ptr);
 }
@@ -91,7 +92,7 @@ void Response::execCgi(ServerBlock &cur_server, req &request, std::vector<std::s
         // std::cerr << "argv : " <<  argv[1] << std::endl;
         // std::cerr << "argv : " <<  argv[2] << std::endl;
         
-        if (execve(cur_server.locations[this->index].cgi_path.c_str(), argv, env) == -1)
+        if (execve(cur_server.locations[this->index].cgi_path.c_str(), argv, (char * const *)env) == -1)
         {
             std::cerr << "execve() Failed Error : " << errno << std::endl;
             perror("Error :");
@@ -108,20 +109,36 @@ void Response::execCgi(ServerBlock &cur_server, req &request, std::vector<std::s
             memset(&buff, 0, sizeof(buff));
             if (read(fd_out, buff, sizeof(buff) - 1) <= 0)
                 break;
-            std::cout << buff << std::endl;
+            // std::cout << buff << std::endl;
             this->file.append(buff);           //here i need to append the buffer 
         }
-        std::cout << buff << std::endl;
+        std::cout << "start THE FILE \n"  << this->file <<  "\n <<<<<<<<<THATS THE BODY>>>>>>>>>>>" <<  std::endl;
     }
     close(fd_in);
     close(fd_out);
     fclose(inFile);
     fclose(outFile);
     // for (long unsigned int i = 0; i < vecEnv.size(); i++)
-    //     delete [] env[i];
-    // delete [] env;
+    //     free ( env[i]);
+    delete [] env;
     // if (pid == 0)
     //    exit(10);
+    std::stringstream tmp(this->file);
+    std::string line;
+    if (std::getline(tmp, line))
+    {
+        if (line.find("Content-type:") != std::string::npos)
+        {
+            std::string str = "Content-type:";
+            std::string word;
+            std::stringstream contentStram(line);
+            contentStram >> str >> word;
+            std::cout << word << "THATS THE WORD\n";
+            this->content_type = word + " charset=UTF-8";
+        }
+    }
+    this->content_length = this->file;
+    std::cout << "content_length-------------" << this->content_length << std::endl;
     response_generator();
     //here i need to generate a response
 }
@@ -138,6 +155,7 @@ void Response::initEnv(ServerBlock &cur_server, req &request)
 
     vecEnv.push_back(std::string("SCRIPT_NAME=") + cur_server.locations[this->index].cgi_path);
     vecEnv.push_back(std::string("PATH_TRANSLATED=") + this->cgi_uri + request.uri);
+    if (request.method == "POST")
     if (request.Header.find("Content-Type") != request.Header.end())
         vecEnv.push_back(std::string("CONTENT-TYPE=") + request.Header["Content-Type"]);
     if (request.Header.find("Content-lenght") != request.Header.end())
@@ -433,6 +451,7 @@ void Response::response_generator(){
         this->response_string += "Content-length : " + this->content_length + "\r\n\r\n";
         // std::cout << this->content_type <<std::endl;
         this->response_string += this->file + "\r\n\r\n";
+        std::cout << this->response_string << "\n<<<<<<<<<<<<THATS THE STRING>>>>>>>>>>>\n"; 
     }
 }
 

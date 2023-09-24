@@ -1,0 +1,1478 @@
+Binding socket to local address...
+Listening...
+Setting socket...
+Socket created successfully
+Waiting for connection...
+----------
+buffer append
+PRE REQUESTED  : 
+----------loc_match called------------
+REQUESTED URI : 
+------uri_fix-------
+start THE FILE 
+Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+ <<<<<<<<<THATS THE BODY>>>>>>>>>>>
+text/html;THATS THE WORD
+content_length-------------Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+response called
+HTTP/1.1 Content-Type: text/html
+Content-length : Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+
+Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+
+
+<<<<<<<<<<<<THATS THE STRING>>>>>>>>>>>
+----------
+buffer append
+PRE REQUESTED  : 
+----------loc_match called------------
+REQUESTED URI : 
+------uri_fix-------
+File Not Found
+response called
+HTTP/1.1 Content-Type: text/html
+Content-length : 
+
+
+
+
+<<<<<<<<<<<<THATS THE STRING>>>>>>>>>>>
+----------
+buffer append
+PRE REQUESTED  : 
+----------loc_match called------------
+REQUESTED URI : 
+------uri_fix-------
+start THE FILE 
+Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+ <<<<<<<<<THATS THE BODY>>>>>>>>>>>
+text/html;THATS THE WORD
+content_length-------------Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+response called
+HTTP/1.1 Content-Type: text/html
+Content-length : Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+
+Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+
+
+<<<<<<<<<<<<THATS THE STRING>>>>>>>>>>>
+----------
+buffer append
+PRE REQUESTED  : 
+----------loc_match called------------
+REQUESTED URI : 
+------uri_fix-------
+File Not Found
+response called
+HTTP/1.1 Content-Type: text/html
+Content-length : 
+
+
+
+
+<<<<<<<<<<<<THATS THE STRING>>>>>>>>>>>
+----------
+buffer append
+PRE REQUESTED  : 
+----------loc_match called------------
+REQUESTED URI : 
+------uri_fix-------
+start THE FILE 
+Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+ <<<<<<<<<THATS THE BODY>>>>>>>>>>>
+text/html;THATS THE WORD
+content_length-------------Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+response called
+HTTP/1.1 Content-Type: text/html
+Content-length : Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+
+Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+
+
+<<<<<<<<<<<<THATS THE STRING>>>>>>>>>>>
+----------
+buffer append
+PRE REQUESTED  : 
+----------loc_match called------------
+REQUESTED URI : 
+------uri_fix-------
+File Not Found
+response called
+HTTP/1.1 Content-Type: text/html
+Content-length : 
+
+
+
+
+<<<<<<<<<<<<THATS THE STRING>>>>>>>>>>>
+----------
+buffer append
+PRE REQUESTED  : 
+----------loc_match called------------
+REQUESTED URI : 
+------uri_fix-------
+start THE FILE 
+Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+ <<<<<<<<<THATS THE BODY>>>>>>>>>>>
+text/html;THATS THE WORD
+content_length-------------Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+response called
+HTTP/1.1 Content-Type: text/html
+Content-length : Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+
+Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+
+
+<<<<<<<<<<<<THATS THE STRING>>>>>>>>>>>
+----------
+buffer append
+PRE REQUESTED  : 
+----------loc_match called------------
+REQUESTED URI : 
+------uri_fix-------
+File Not Found
+response called
+HTTP/1.1 Content-Type: text/html
+Content-length : 
+
+
+
+
+<<<<<<<<<<<<THATS THE STRING>>>>>>>>>>>
+----------
+buffer append
+PRE REQUESTED  : 
+----------loc_match called------------
+REQUESTED URI : 
+------uri_fix-------
+start THE FILE 
+Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+ <<<<<<<<<THATS THE BODY>>>>>>>>>>>
+text/html;THATS THE WORD
+content_length-------------Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+response called
+HTTP/1.1 Content-Type: text/html
+Content-length : Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+
+Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+
+
+<<<<<<<<<<<<THATS THE STRING>>>>>>>>>>>
+----------
+buffer append
+PRE REQUESTED  : 
+----------loc_match called------------
+REQUESTED URI : 
+------uri_fix-------
+File Not Found
+response called
+HTTP/1.1 Content-Type: text/html
+Content-length : 
+
+
+
+
+<<<<<<<<<<<<THATS THE STRING>>>>>>>>>>>
+----------
+buffer append
+PRE REQUESTED  : 
+----------loc_match called------------
+REQUESTED URI : 
+------uri_fix-------
+start THE FILE 
+Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+ <<<<<<<<<THATS THE BODY>>>>>>>>>>>
+text/html;THATS THE WORD
+content_length-------------Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+response called
+HTTP/1.1 Content-Type: text/html
+Content-length : Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+
+Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+
+
+<<<<<<<<<<<<THATS THE STRING>>>>>>>>>>>
+----------
+buffer append
+PRE REQUESTED  : 
+----------loc_match called------------
+REQUESTED URI : 
+------uri_fix-------
+File Not Found
+response called
+HTTP/1.1 Content-Type: text/html
+Content-length : 
+
+
+
+
+<<<<<<<<<<<<THATS THE STRING>>>>>>>>>>>
+----------
+buffer append
+PRE REQUESTED  : 
+----------loc_match called------------
+REQUESTED URI : 
+------uri_fix-------
+start THE FILE 
+Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+ <<<<<<<<<THATS THE BODY>>>>>>>>>>>
+text/html;THATS THE WORD
+content_length-------------Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+response called
+HTTP/1.1 Content-Type: text/html
+Content-length : Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+
+Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+
+
+<<<<<<<<<<<<THATS THE STRING>>>>>>>>>>>
+----------
+buffer append
+PRE REQUESTED  : 
+----------loc_match called------------
+REQUESTED URI : 
+------uri_fix-------
+File Not Found
+response called
+HTTP/1.1 Content-Type: text/html
+Content-length : 
+
+
+
+
+<<<<<<<<<<<<THATS THE STRING>>>>>>>>>>>
+----------
+buffer append
+PRE REQUESTED  : 
+----------loc_match called------------
+REQUESTED URI : 
+------uri_fix-------
+start THE FILE 
+Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+ <<<<<<<<<THATS THE BODY>>>>>>>>>>>
+text/html;THATS THE WORD
+content_length-------------Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+response called
+HTTP/1.1 Content-Type: text/html
+Content-length : Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+
+Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+
+
+<<<<<<<<<<<<THATS THE STRING>>>>>>>>>>>
+----------
+buffer append
+PRE REQUESTED  : 
+----------loc_match called------------
+REQUESTED URI : 
+------uri_fix-------
+File Not Found
+response called
+HTTP/1.1 Content-Type: text/html
+Content-length : 
+
+
+
+
+<<<<<<<<<<<<THATS THE STRING>>>>>>>>>>>
+----------
+buffer append
+PRE REQUESTED  : 
+----------loc_match called------------
+REQUESTED URI : 
+------uri_fix-------
+start THE FILE 
+Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+ <<<<<<<<<THATS THE BODY>>>>>>>>>>>
+text/html;THATS THE WORD
+content_length-------------Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+response called
+HTTP/1.1 Content-Type: text/html
+Content-length : Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+
+Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+
+
+<<<<<<<<<<<<THATS THE STRING>>>>>>>>>>>
+----------
+buffer append
+PRE REQUESTED  : 
+----------loc_match called------------
+REQUESTED URI : 
+------uri_fix-------
+File Not Found
+response called
+HTTP/1.1 Content-Type: text/html
+Content-length : 
+
+
+
+
+<<<<<<<<<<<<THATS THE STRING>>>>>>>>>>>
+----------
+buffer append
+PRE REQUESTED  : 
+----------loc_match called------------
+REQUESTED URI : 
+------uri_fix-------
+start THE FILE 
+Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+ <<<<<<<<<THATS THE BODY>>>>>>>>>>>
+text/html;THATS THE WORD
+content_length-------------Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+response called
+HTTP/1.1 Content-Type: text/html
+Content-length : Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+
+Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+
+
+<<<<<<<<<<<<THATS THE STRING>>>>>>>>>>>
+----------
+buffer append
+PRE REQUESTED  : 
+----------loc_match called------------
+REQUESTED URI : 
+------uri_fix-------
+File Not Found
+response called
+HTTP/1.1 Content-Type: text/html
+Content-length : 
+
+
+
+
+<<<<<<<<<<<<THATS THE STRING>>>>>>>>>>>
+----------
+buffer append
+PRE REQUESTED  : 
+----------loc_match called------------
+REQUESTED URI : 
+------uri_fix-------
+start THE FILE 
+Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+ <<<<<<<<<THATS THE BODY>>>>>>>>>>>
+text/html;THATS THE WORD
+content_length-------------Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+response called
+HTTP/1.1 Content-Type: text/html
+Content-length : Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+
+Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+
+
+<<<<<<<<<<<<THATS THE STRING>>>>>>>>>>>
+----------
+buffer append
+PRE REQUESTED  : 
+----------loc_match called------------
+REQUESTED URI : 
+------uri_fix-------
+File Not Found
+response called
+HTTP/1.1 Content-Type: text/html
+Content-length : 
+
+
+
+
+<<<<<<<<<<<<THATS THE STRING>>>>>>>>>>>
+----------
+buffer append
+PRE REQUESTED  : 
+----------loc_match called------------
+REQUESTED URI : 
+------uri_fix-------
+start THE FILE 
+Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+ <<<<<<<<<THATS THE BODY>>>>>>>>>>>
+text/html;THATS THE WORD
+content_length-------------Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+response called
+HTTP/1.1 Content-Type: text/html
+Content-length : Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+
+Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+
+
+<<<<<<<<<<<<THATS THE STRING>>>>>>>>>>>
+----------
+buffer append
+PRE REQUESTED  : 
+----------loc_match called------------
+REQUESTED URI : 
+------uri_fix-------
+File Not Found
+response called
+HTTP/1.1 Content-Type: text/html
+Content-length : 
+
+
+
+
+<<<<<<<<<<<<THATS THE STRING>>>>>>>>>>>
+----------
+buffer append
+PRE REQUESTED  : 
+----------loc_match called------------
+REQUESTED URI : 
+------uri_fix-------
+start THE FILE 
+Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+ <<<<<<<<<THATS THE BODY>>>>>>>>>>>
+text/html;THATS THE WORD
+content_length-------------Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+response called
+HTTP/1.1 Content-Type: text/html
+Content-length : Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+
+Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+
+
+<<<<<<<<<<<<THATS THE STRING>>>>>>>>>>>
+----------
+buffer append
+PRE REQUESTED  : 
+----------loc_match called------------
+REQUESTED URI : 
+------uri_fix-------
+File Not Found
+response called
+HTTP/1.1 Content-Type: text/html
+Content-length : 
+
+
+
+
+<<<<<<<<<<<<THATS THE STRING>>>>>>>>>>>
+----------
+buffer append
+PRE REQUESTED  : 
+----------loc_match called------------
+REQUESTED URI : 
+------uri_fix-------
+start THE FILE 
+Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+ <<<<<<<<<THATS THE BODY>>>>>>>>>>>
+text/html;THATS THE WORD
+content_length-------------Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+response called
+HTTP/1.1 Content-Type: text/html
+Content-length : Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+
+Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+
+
+<<<<<<<<<<<<THATS THE STRING>>>>>>>>>>>
+----------
+buffer append
+PRE REQUESTED  : 
+----------loc_match called------------
+REQUESTED URI : 
+------uri_fix-------
+File Not Found
+response called
+HTTP/1.1 Content-Type: text/html
+Content-length : 
+
+
+
+
+<<<<<<<<<<<<THATS THE STRING>>>>>>>>>>>
+----------
+buffer append
+PRE REQUESTED  : 
+----------loc_match called------------
+REQUESTED URI : 
+------uri_fix-------
+start THE FILE 
+Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+ <<<<<<<<<THATS THE BODY>>>>>>>>>>>
+text/html;THATS THE WORD
+content_length-------------Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+response called
+HTTP/1.1 Content-Type: text/html
+Content-length : Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+
+Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+
+
+<<<<<<<<<<<<THATS THE STRING>>>>>>>>>>>
+----------
+buffer append
+PRE REQUESTED  : 
+----------loc_match called------------
+REQUESTED URI : 
+------uri_fix-------
+File Not Found
+response called
+HTTP/1.1 Content-Type: text/html
+Content-length : 
+
+
+
+
+<<<<<<<<<<<<THATS THE STRING>>>>>>>>>>>
+----------
+buffer append
+PRE REQUESTED  : 
+----------loc_match called------------
+REQUESTED URI : 
+------uri_fix-------
+start THE FILE 
+Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+ <<<<<<<<<THATS THE BODY>>>>>>>>>>>
+text/html;THATS THE WORD
+content_length-------------Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+response called
+HTTP/1.1 Content-Type: text/html
+Content-length : Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+
+Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+
+
+<<<<<<<<<<<<THATS THE STRING>>>>>>>>>>>
+----------
+buffer append
+PRE REQUESTED  : 
+----------loc_match called------------
+REQUESTED URI : 
+------uri_fix-------
+File Not Found
+response called
+HTTP/1.1 Content-Type: text/html
+Content-length : 
+
+
+
+
+<<<<<<<<<<<<THATS THE STRING>>>>>>>>>>>
+----------
+buffer append
+PRE REQUESTED  : 
+----------loc_match called------------
+REQUESTED URI : 
+------uri_fix-------
+start THE FILE 
+Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+ <<<<<<<<<THATS THE BODY>>>>>>>>>>>
+text/html;THATS THE WORD
+content_length-------------Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+response called
+HTTP/1.1 Content-Type: text/html
+Content-length : Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+
+Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+
+
+<<<<<<<<<<<<THATS THE STRING>>>>>>>>>>>
+----------
+buffer append
+PRE REQUESTED  : 
+----------loc_match called------------
+REQUESTED URI : 
+------uri_fix-------
+File Not Found
+response called
+HTTP/1.1 Content-Type: text/html
+Content-length : 
+
+
+
+
+<<<<<<<<<<<<THATS THE STRING>>>>>>>>>>>
+----------
+buffer append
+PRE REQUESTED  : 
+----------loc_match called------------
+REQUESTED URI : 
+------uri_fix-------
+start THE FILE 
+Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+ <<<<<<<<<THATS THE BODY>>>>>>>>>>>
+text/html;THATS THE WORD
+content_length-------------Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+response called
+HTTP/1.1 Content-Type: text/html
+Content-length : Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+
+Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+
+
+<<<<<<<<<<<<THATS THE STRING>>>>>>>>>>>
+----------
+buffer append
+PRE REQUESTED  : 
+----------loc_match called------------
+REQUESTED URI : 
+------uri_fix-------
+File Not Found
+response called
+HTTP/1.1 Content-Type: text/html
+Content-length : 
+
+
+
+
+<<<<<<<<<<<<THATS THE STRING>>>>>>>>>>>
+----------
+buffer append
+PRE REQUESTED  : 
+----------loc_match called------------
+REQUESTED URI : 
+------uri_fix-------
+start THE FILE 
+Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+ <<<<<<<<<THATS THE BODY>>>>>>>>>>>
+text/html;THATS THE WORD
+content_length-------------Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+response called
+HTTP/1.1 Content-Type: text/html
+Content-length : Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+
+Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+
+
+<<<<<<<<<<<<THATS THE STRING>>>>>>>>>>>
+----------
+buffer append
+PRE REQUESTED  : 
+----------loc_match called------------
+REQUESTED URI : 
+------uri_fix-------
+File Not Found
+response called
+HTTP/1.1 Content-Type: text/html
+Content-length : 
+
+
+
+
+<<<<<<<<<<<<THATS THE STRING>>>>>>>>>>>
+----------
+buffer append
+PRE REQUESTED  : 
+----------loc_match called------------
+REQUESTED URI : 
+------uri_fix-------
+start THE FILE 
+Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+ <<<<<<<<<THATS THE BODY>>>>>>>>>>>
+text/html;THATS THE WORD
+content_length-------------Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+response called
+HTTP/1.1 Content-Type: text/html
+Content-length : Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+
+Content-type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<div>
+            <form method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Name" />
+            <input type="text" name="email" placeholder="Email" />
+            <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+            <input type="submit" value="Submit" />
+        </form>
+    </div>
+
+
+<<<<<<<<<<<<THATS THE STRING>>>>>>>>>>>
+----------
+buffer append
+PRE REQUESTED  : 
+----------loc_match called------------
+REQUESTED URI : 
+------uri_fix-------
+File Not Found
+response called

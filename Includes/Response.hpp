@@ -46,12 +46,12 @@ class Response {
     void POST(ServerBlock &cur_server);
     void selectUP_location(ServerBlock &cur_server);
     //CGI MEMBERS
-    char **env;
+    const char **env;
     void initEnv(ServerBlock &cur_server, req &request);
     void execCgi(ServerBlock &cur_server, req &request, std::vector<std::string> &vecEnv);
 
 };
 
-char **vectorToDptr(std::vector<std::string> &vecEnv);
+const char **vectorToDptr(std::vector<std::string> &vecEnv);
 
 #endif
