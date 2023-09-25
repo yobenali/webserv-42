@@ -11,9 +11,9 @@
 class Response {
     public:
     long unsigned int index;
-    std::string req_line;
+    const char **env;
+    std::map<std::string, std::string> Header;
     std::string uri;
-    std::string cgi_uri;
     std::string fixed_uri;
     std::string location;
     std::string file_content;
@@ -27,28 +27,38 @@ class Response {
     std::string file;
     std::string UP_path;
     std::string redirect;
-    std::map<std::string, std::string> Header;
+    std::string MIME_type;
+    std::string MIME_type_init;
+    std::string cgi_uri;
+    std::map<std::string, std::string> _Header;
     Response(ServerBlock &cur_server, req &request);
     Response();
     ~Response();
     std::string check_type(std::string path);
+    void Error_BODY_GEN();
     void init(ServerBlock &cur_server, req &request);
     void response_generator();
     void content_typeFetch();
     //GET methods
-    void GET(ServerBlock &cur_server,req &request);
+    void GET(ServerBlock &cur_server, req &request);
     void loc_match(std::string uri, ServerBlock &cur_server);
     void uri_fix(std::string &uri, ServerBlock &cur_server);
     void file_handler(std::string path, ServerBlock &cur_server);
     void dir_handler(std::string uri, ServerBlock &cur_server);
     void set_autoindex(std::string uri);
     //POST methods
-    void POST(ServerBlock &cur_server);
+    void POST(ServerBlock &cur_server, req &request);
     void selectUP_location(ServerBlock &cur_server);
-    //CGI MEMBERS
-    const char **env;
+    void File_append();
+    void reverse_MIME_lookup();
+    std::string NameGEN();
+    //CGI methods
     void initEnv(ServerBlock &cur_server, req &request);
     void execCgi(ServerBlock &cur_server, req &request, std::vector<std::string> &vecEnv);
+
+
+
+
 
 };
 

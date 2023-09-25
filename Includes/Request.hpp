@@ -16,16 +16,16 @@ class req {
     public:
         // std::istringstream *iss_ptr;
         req();
-        req(ServerBlock &cur_server, ClientBlock &client);
+        void init(ServerBlock &cur_server, ClientBlock &client);
         ~req();
         std::map<std::string, std::string> Header;
         void status_error(std::string str);
-        void request_line(std::string line, ServerBlock &cur_server);
+        void request_line(std::string line, ServerBlock &cur_server, ClientBlock &client);
         void contentFill(std::string req_line, ServerBlock &cur_server);
-        void fillMap(std::string str, ServerBlock &cur_server);
+        void fillMap(std::string str, ServerBlock &cur_server, ClientBlock &client);
         void parse_uri();
         void contentCheck(ServerBlock &cur_server);
-		std::string buffer_append(ClientBlock &client);
+		void buffer_append(ClientBlock &client, ServerBlock &cur_server);
 
         // void GET(ServerBlock &cur_server);
         // std::string check_type();
@@ -33,6 +33,9 @@ class req {
         // std::string dir_handler(std::string uri);
         // void POST();
         // void DELETE();
+        int flag;
+        unsigned long temp_lenght;
+        std::string buffers;
         std::string method;
         std::string body;
         std::string http_version;

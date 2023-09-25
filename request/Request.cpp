@@ -6,7 +6,7 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/30 01:42:40 by omi               #+#    #+#             */
-/*   Updated: 2023/09/23 00:09:10 by OMI              ###   ########.fr       */
+/*   Updated: 2023/09/25 04:44:40 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,67 +16,98 @@
 #include "../Includes/Multiplexing.hpp"
 // #include "../Includes/Response.hpp"
 
+int g_timeout = 0;
 req::req(){
+    this->flag = 0;
+    this->temp_lenght = 0;
     // std::cout << "request constructor called" << std::endl;
 }
-req::req(ServerBlock &cur_server, ClientBlock &client){ 
-    std::cout << "----------" << std::endl;
-    std::string str; 
+// req::req(ServerBlock &cur_server, ClientBlock &client){ 
+//     std::cout << "----------" << std::endl;
+//     std::string str; 
+//     (void) client;
+//     str = buffer_append(client);
+//     request_line(str, cur_server, client);
+//     // std::cout << this->method << std::endl;
+//     // std::cout << "size :::: " << cur_server.locations.size() << std::endl;
+//     ALLOWED_CHARS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._~:/?#[]@!$&'()*+,;=%";
+// }
+
+void req::init(ServerBlock &cur_server, ClientBlock &client){
+    //  std::cout << "----------" << std::endl;
+    // std::string str; 
     (void) client;
-    str = buffer_append(client);
-    request_line(str, cur_server);
+    buffer_append(client, cur_server);
+    // this->status_code = "200 OK\r\n";
+
+    // request_line(str, cur_server, client);
     // std::cout << this->method << std::endl;
     // std::cout << "size :::: " << cur_server.locations.size() << std::endl;
     ALLOWED_CHARS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._~:/?#[]@!$&'()*+,;=%";
+    
 }
 
-
-std::string req::buffer_append(ClientBlock &client)
+void req::buffer_append(ClientBlock &client, ServerBlock &cur_server)
 {
-	std::cout << "buffer append" << std::endl;
+	// std::cout << "buffer append" << std::endl;
 	//YAha? btw i still havent fixed this issue, ram thing took my time 
-	std::string buffer;
 	char buf[102400];
 	int re;
 	
-	re = recv(client.socket, buf, 10000, 0);
+	re = recv(client.socket, buf, 1024, 0);
     // std:: cout << re << std::endl;
-		if (re <= 0) //drop the client 
-			return "";
-		//So what should i do here?
-		// if (strstr(buf, "\r\n\r\n"))
-		// 	std::cout << "no carriage return" << std::endl;
-		buffer.append(buf,re);
+		if (re <= 0)
+			return;
+        // buf[re] = '\0';
+        
+		this->buffers.append(buf,re);
+        std::ofstream file("1st part", std::ios::app);
+        // file.open("buffer");
+        // file.write(buf, re);
 		//handle the buffer for the body as a char * 
 		//reading and appending should be seperate
-		if (buffer.find("\r\n\r\n") == std::string::npos){
-			return (buffer);
-		}
-        else if (buffer.find("\r\n\r\n") != std::string::npos){
-           this->body += buffer.substr(buffer.find("\r\n\r\n") + 4, buffer.length() - buffer.find("\r\n\r\n") - 4);
-        }
-        // std::cout << "body : " << this->body << std::endl;
-        return (buffer);
-		// std::cout << "buffer : \n " << buffer << std::endl;
-	// return (buffer);
-//IT DOES (approx 200MB/sec) kinda yeah, btw u dropping lot of vocal frames
-}
+		if (this->buffers.find("\r\n\r\n") != std::string::npos){
+            // std::cout << "You're have finished reading the header" << std::endl;
+            this->body = this->buffers.substr(this->buffers.find("\r\n\r\n") + 4, this->buffers.length() - this->buffers.find("\r\n\r\n") - 4);
+            // std::cout << "the number of bytes you've read from the body : " << this->body.length()  << "------" << std::endl;
+            this->temp_lenght += this->body.length();
+            file << this->body;
+            this->buffers = this->buffers.substr(0, this->buffers.find("\r\n\r\n") + 4);
+            // std::cout << "this->buffers :" << this->buffers << std::endl;
+            file.close();
+            // exit(10);
+			request_line(this->buffers, cur_server, client);
+            fillMap(this->buffers, cur_server, client);
+            contentCheck(cur_server);
 
-void req::request_line(std::string str, ServerBlock &cur_server){
+
+            // return "";
+		}
+        // fillMap(buffer, cur_server, client);
+        // return "";
+
+}
+void req::request_line(std::string str, ServerBlock &cur_server, ClientBlock &client){
     // std::cout << "---------------request_line----------------" << std::endl;
     std::string line;
     std::istringstream iss(str);
     std::getline(iss, line);
+    (void) cur_server;
+    (void) client;
     // std::cout << "line : " << line << std::endl;
     this->req_line = line;
     this->method = line.substr(0, line.find(" "));
     this->uri = line.substr(line.find(" ") + 1, line.find(" ", line.find(" ") + 1) - line.find(" ") - 1);
     this->http_version = line.substr(line.find(" ", line.find(" ") + 1) + 1, line.find("\r\n") - line.find(" ", line.find(" ") + 1) - 1);
     // std::cout<< "request >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> " << this->uri << std::endl;
-    fillMap(str, cur_server);
+    // fillMap(str, cur_server, client);
 }
 
-void req::fillMap(std::string str,ServerBlock &cur_server){
+void req::fillMap(std::string str,ServerBlock &cur_server, ClientBlock &client){
+    (void) cur_server;
+    g_timeout++;
+    // std::cout << "g_timeout : " << g_timeout << std::endl;
+    
     // std::cout << "---------------fill_map----------------" << std::endl;
     std::string line;
     std::istringstream iss(str);
@@ -97,8 +128,48 @@ void req::fillMap(std::string str,ServerBlock &cur_server){
     //     std::cout << "Key: " << it->first << " | Value: " << it->second << std::endl;
     // }
     // exit(10);
-    contentCheck(cur_server);
 
+    //1st : create the file to store the body 
+    //2nd : recv to the file exactly the content length
+    //3rd : 
+  
+    std::ifstream tempfile("1st part");
+    // std::streampos size = tempfile.tellg();
+    
+    std::string _leftovers;
+    // std::cout << "SIZE BEFORE : " << this->body.size() << std::endl;
+    // std::cout << "Content-Length : " << this->Header["Content-Length"] << std::endl;
+    std::ofstream file("1st part", std::ios::app);
+    
+    if (this->temp_lenght < (long unsigned int)atoi(this->Header["Content-Length"].c_str())){
+        int re;
+        char buf[2000];
+        //open the file
+        // std::ofstream file("buffer", std::ios::app);
+        // std::cout << "AT SOME POINT, YOU WERE HERE" << std::endl;
+        re = recv(client.socket, buf, 1024, 0);
+        // std::cout << re << std::endl;
+        if (re <= 0)
+            return ;
+        this->temp_lenght += re;
+        // file.write(buf, re);
+        // buf[re] = '\0';
+        
+        _leftovers.append(buf,re);      
+        file << _leftovers;
+        
+        this->body += _leftovers;
+    }
+        file.close();
+    if (this->temp_lenght == (long unsigned int)atoi(this->Header["Content-Length"].c_str())){
+        this->flag = 1;
+    // std::ifstream file;
+    
+        // if (this->body.size() > (long unsigned int)atoi(this->Header["Content-Length"].c_str()))
+        //     this->body = this->body.substr(0, atoi(this->Header["Content-Length"].c_str()));
+    // std::cout << "SIZE AFTER : " << this->body.size() << std::endl;
+
+}
 }
 
 //400 if the transfer-encoding doesn't exit || content length doesn't exist 
@@ -128,10 +199,8 @@ void req::contentCheck(ServerBlock &cur_server){
             this->status_code = "400 Bad Request\r\n";
         else if (it->first == "Content-Length" && it->second.length() > 2048)
             this->status_code = "414 URI Too Long\r\n";
-        else if(it->second != "chunked\r" || (this->method != "GET" && this->method != "POST" && this->method != "DELETE")){
-            // status_error("501 Not Implemented");
-              break;
-        }
+        else if(this->method != "GET" && this->method != "POST" && this->method != "DELETE")
+            this->status_code = "501 Not Implemented\r\n";
     }
     
     // std::cout << "THIS : " << this->uri << std::endl;

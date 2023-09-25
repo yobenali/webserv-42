@@ -11,7 +11,6 @@
 #include <stdlib.h> 
 #include <netdb.h>
 #include <fcntl.h>
-#include <unistd.h>
 
 class LocationBlock {
 public:
@@ -35,6 +34,7 @@ public:
     int sockfd;
     int clientMsize;
     int listen_ports;
+    int flag;
     unsigned long int loc_size;
     std::string port;
     std::string server_name;

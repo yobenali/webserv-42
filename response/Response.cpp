@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Response.cpp                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: youssef <youssef@student.42.fr>            +#+  +:+       +#+        */
+/*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/10 04:45:48 by omi               #+#    #+#             */
-/*   Updated: 2023/09/24 06:29:59 by youssef          ###   ########.fr       */
+/*   Updated: 2023/09/25 05:32:51 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,11 +14,11 @@
 #include "../Includes/Parsing.hpp"
 #include "../Includes/Multiplexing.hpp"
 #include "../Includes/Request.hpp"
-#include <string>
 
 Response::Response(){
     // std::cout << "Response constructor called" << std::endl;
 }
+
 
 const char **vectorToDptr(std::vector<std::string> &vecEnv)
 {
@@ -168,29 +168,80 @@ void Response::initEnv(ServerBlock &cur_server, req &request)
 }
 void Response::init(ServerBlock &cur_server, req&request){
     // std::cout << "you're using the init function" <<   std::endl;
-    if(method == "GET"){
+    if(method == "GET")
         GET(cur_server, request);
         // std::cout << "GETTING" << std::endl;
-    }
     else if(method == "POST")
-        POST(cur_server);
+        POST(cur_server, request);
         // std::cout << "POSTING" << std::endl;
     else if(method == "DELETE")
         std::cout << "DELETING" << std::endl;
-    
+    else{
+        this->status_code = "405 Method Not Allowed\r\n";
+        response_generator();
+        }
+        
     (void) request;
     
 }
 
+void Response::Error_BODY_GEN() {
+    std::cout << "Error_BODY_GEN called" << std::endl;
+    std::map<std::string, std::string> errorFiles;
+
+    // Populate the map with status codes and their corresponding error file paths
+    errorFiles["400 Bad Request\r\n"] = "errors/400.html";
+    errorFiles["201 Created"] = "errors/201.html";
+    errorFiles["404 Not Found\r\n"] = "errors/404.html";
+    errorFiles["405 Method Not Allowed\r\n"] = "errors/405.html";
+    errorFiles["413 Request Entity Too Large\r\n"] = "errors/413.html";
+    errorFiles["500 Internal Server Error\r\n"] = "errors/500.html";
+    errorFiles["505 HTTP Version Not Supported\r\n"] = "errors/505.html";
+
+    // Check if the status code exists in the map
+    std::map<std::string, std::string>::iterator it = errorFiles.find(this->status_code);
+
+    if (it != errorFiles.end()) {
+        const std::string& errorFilePath = it->second;
+
+        // Open the error file
+        std::ifstream myfile(errorFilePath.c_str());
+        if (myfile.is_open()) {
+            // Read the file content into a string
+            std::ostringstream oss;
+            oss << myfile.rdbuf();
+            this->file += oss.str();
+
+            // Calculate the file size
+            myfile.seekg(0, std::ios::end);
+            std::streampos file_size = myfile.tellg();
+            myfile.seekg(0, std::ios::beg);
+
+            std::ostringstream content_length_header;
+            content_length_header << file_size;
+            // Set the content length in the response
+            this->content_length = content_length_header.str();
+            this->content_type = "text/html";
+            // std::cout << "ERROR content_length : " << this->content_length << std::endl;
+
+            // Close the file
+            myfile.close();
+        }
+        std::cout << "Your current status code : " << this->status_code << std::endl;
+        
+    }
+}
+
+
 Response::Response(ServerBlock &cur_server, req &request){
-    this->req_line = request.req_line;
     this->uri = request.uri;
     this->Header = request.Header;
     this->status_code = request.status_code;
-    // std::cout << "this : " << this->status_code << std::endl;
+    // std::cout << "status code : --------------------" << request.status_code << std::endl;
     this->http_version = request.http_version;
     this->method = request.method;
     this->body = request.body;
+    this->_Header = request.Header;
     init(cur_server, request);
     // std::cout << this->uri << std::endl;
     // uri_fix(this->uri);
@@ -205,7 +256,7 @@ void Response::uri_fix(std::string &uri, ServerBlock &cur_server){
     // if (uri[uri.length() - 1] == '/')
     //     uri.erase(uri.length() - 1, 1);
     (void)uri;
-    // std::cout << this->index << " << index\n";
+    std::cout << this->index << " << index\n";
     // (void)cur_server;
     // std::cout << this->index << " << index\n"; 
     this->fixed_uri = "";
@@ -213,7 +264,7 @@ void Response::uri_fix(std::string &uri, ServerBlock &cur_server){
     this->uri.erase(0, this->location.length());
     // std::cout << "prefixed uri : " << this->uri << std::endl;
     // std::cout << "location : " << cur_server.locations[this->index].root << std::endl;
-    // std::cout << cur_server.locations[this->index].root << " << HERE " << std::endl;
+    // std::cout << cur_server.locations[this->index].root + 'v' << " << HERE " << std::endl;
     this->cgi_uri = cur_server.locations[this->index].root;
     this->fixed_uri += cur_server.locations[this->index].root + '/' + this->uri; 
     // std::cout << "fixed_uri --------: " << cur_server.locations[this-].path << std::endl;
@@ -264,7 +315,7 @@ void Response::file_handler(std::string uri, ServerBlock &cur_server) {
         // if (!cur_server.locations[this->index].cgi_path.empty())// First, we need to check if the location has CGI
         if (this->uri == "favicon.ico")
             return;
-        // std::cout << "requested uri : " << uri << std::endl;
+        std::cout << "requested uri : " << uri << std::endl;
         std::string path = uri;
         // std::cout << "uri : >>>>>" << uri << std::endl;
         this->file_content = "";
@@ -361,13 +412,13 @@ void Response::loc_match(std::string uri, ServerBlock &cur_server) {
     // std::cout << cur_server.locations.size() << " << SIZE()"<< std::endl;
     while (this->index < cur_server.locations.size()) {
         location = cur_server.locations[this->index].path;
-        // std::cout << "location : " << location << std::endl;
+        std::cout << "location : " << location << std::endl;
         
             // std::cout << uri << " <<<<<<<<<< uri " << std::endl;
         // Check if the uri and location completely match
         if (uri == location) {
             this->location = location;
-            // std::cout << this->location << " <<<<<<<<<< location" << std::endl;
+            std::cout << this->location << " <<<<<<<<<< location" << std::endl;
             // std::cout << this->index << std::endl;
             // std::cout << this->location << " <<<<<<<<<< location" << std::endl;
             return;  // Exact match found, no need to continue searching
@@ -382,7 +433,7 @@ void Response::loc_match(std::string uri, ServerBlock &cur_server) {
     // If we reached here, no exact match was found, use the best prefix match
     if (!best_match.empty()) {
         this->location = best_match;
-        // std::cout << this->location << " <<<<<<<<<< location" << std::endl;
+        std::cout << this->location << " <<<<<<<<<< location" << std::endl;
         this->index = 0;
     } 
     else {
@@ -414,8 +465,8 @@ void Response::content_typeFetch(){
         this->content_type = "text/html";
     else if (type == "pdf")
         this->content_type = "application/pdf";
-    // else if (type == "php")
-        // this->content_type = "application/x-httpd-php";
+    else if (type == "php")
+        this->content_type = "application/x-httpd-php";
     else
         this->content_type = "text/html";
     
@@ -423,6 +474,9 @@ void Response::content_typeFetch(){
 
 void Response::response_generator(){
     std::cout << "response called" << std::endl;
+    // this->status_code = "505 HTTP Version Not Supported\r\n";
+    std::cout << "status code : " << this->status_code << std::endl;
+    Error_BODY_GEN();
     content_typeFetch();
     // this->status_code = "200 OK\r\n";
     if (this->status_code == "301 Moved Permanently\r\n")
@@ -434,6 +488,15 @@ void Response::response_generator(){
         // std::cout << this->redirect << "<<<<<<<<<" << std::endl;
         this->response_string += this->redirect + "\r\n\r\n";
     }
+    else if (this->status_code == "201 Created"){
+        this->response_string = "";
+        this->response_string += "HTTP/1.1 201 Created\r\n";
+        this->response_string += "Content-Type: " + this->content_type + "\r\n";
+        this->response_string += "Content-length : " + this->content_length + "\r\n\r\n";
+        this->response_string += this->file + "\r\n\r\n";
+        std::cout << "--------response_string : ---------\n" << this->response_string << std::endl;
+        
+    }
     // std::cout << this->status_code << std::endl;
     else  {
         this->response_string = "";
@@ -441,13 +504,15 @@ void Response::response_generator(){
         this->response_string += "HTTP/1.1";
         this->response_string += " ";
         this->response_string += this->status_code;
+        std::cout << "status code : " << this->status_code << std::endl;
         // this->response_string += "Content-Type: video/mp4\r\n";
         this->response_string += "Content-Type: " + this->content_type + "\r\n";
         this->response_string += "Content-length : " + this->content_length + "\r\n\r\n";
         // std::cout << this->content_type <<std::endl;
         this->response_string += this->file + "\r\n\r\n";
-        std::cout << this->response_string << "\n<<<<<<<<<<<<THATS THE STRING>>>>>>>>>>>\n"; 
+        std::cout << "--------response_string : ---------\n" << this->response_string << std::endl;
     }
+    // std::cout << "response_string : " << this->response_string << std::endl;
 }
 
 Response::~Response(){
