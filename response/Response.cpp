@@ -34,6 +34,7 @@ void Response::execCgi(ServerBlock &cur_server, req &request, std::vector<std::s
     // char **env;
     pid_t pid;
     std::string cgi_path;
+    std::string res_line;
     int fd_in, fd_out;
     FILE* inFile = tmpfile();
     FILE* outFile = tmpfile();
@@ -79,19 +80,11 @@ void Response::execCgi(ServerBlock &cur_server, req &request, std::vector<std::s
             cgi_path = "";
         if (!strcmp(strrchr(cur_server.locations[this->index].cgi_path.c_str(), '/') + 1, "php-cgi"))
             cgi_path = this->cgi_uri + request.uri;
-        
-        // else if (!strcmp(strrchr(cur_server.locations[this->index].cgi_path.c_str(), '/') + 1, "python3") && !strcmp(strrchr(request.uri.c_str(), '.') + 1, "py"))
-            // cgi_path = cur_server.locations[this->index].cgi_path;
         char * const argv[3] = {
             (char *) cur_server.locations[this->index].cgi_path.c_str(),
             (char *) cgi_path.c_str(),
             NULL
         };
-        // std::cerr << "cgi_path: " << cgi_path << '\n';
-        // std::cerr << "argv : " <<  argv[0] << std::endl;
-        // std::cerr << "argv : " <<  argv[1] << std::endl;
-        // std::cerr << "argv : " <<  argv[2] << std::endl;
-        
         if (execve(cur_server.locations[this->index].cgi_path.c_str(), argv, (char * const *)env) == -1)
         {
             std::cerr << "execve() Failed Error : " << errno << std::endl;
@@ -109,35 +102,36 @@ void Response::execCgi(ServerBlock &cur_server, req &request, std::vector<std::s
             memset(&buff, 0, sizeof(buff));
             if (read(fd_out, buff, sizeof(buff) - 1) <= 0)
                 break;
-            // std::cout << buff << std::endl;
-            this->file.append(buff);           //here i need to append the buffer 
+            res_line.append(buff);
         }
-        std::cout << "start THE FILE \n"  << this->file <<  "\n <<<<<<<<<THATS THE BODY>>>>>>>>>>>" <<  std::endl;
+        // std::cout << "start THE FILE \n"  << this->file <<  "\n <<<<<<<<<THATS THE BODY>>>>>>>>>>>" <<  std::endl;
     }
     close(fd_in);
     close(fd_out);
     fclose(inFile);
     fclose(outFile);
-    // for (long unsigned int i = 0; i < vecEnv.size(); i++)
-    //     free ( env[i]);
     delete [] env;
     // if (pid == 0)
     //    exit(10);
-    std::stringstream tmp(this->file);
+    std::stringstream tmp(res_line);
     std::string line;
+    size_t len;
     if (std::getline(tmp, line))
     {
         if (line.find("Content-type:") != std::string::npos)
         {
-            std::string str = "Content-type:";
-            std::string word;
-            std::stringstream contentStram(line);
-            contentStram >> str >> word;
-            std::cout << word << "THATS THE WORD\n";
-            this->content_type = word + " charset=UTF-8";
+            len = line.size();
+            line.erase(0, 14);
+            this->content_type = line;
+            std::cout << this->content_type << "THATS THE WORD\n";
         }
     }
-    this->content_length = this->file;
+    res_line.erase(0, len);
+    // std::cout << "||||||||||||||||" << res_line << "||||||||||||||||||||\n";
+    this->file = res_line;
+    std::ostringstream cgi_file_len;
+    cgi_file_len << this->file.length();
+    this->content_length = cgi_file_len.str();
     std::cout << "content_length-------------" << this->content_length << std::endl;
     response_generator();
     //here i need to generate a response
@@ -175,8 +169,9 @@ void Response::initEnv(ServerBlock &cur_server, req &request)
 void Response::init(ServerBlock &cur_server, req&request){
     // std::cout << "you're using the init function" <<   std::endl;
     if(method == "GET"){
-        GET(cur_server, request);}
+        GET(cur_server, request);
         // std::cout << "GETTING" << std::endl;
+    }
     else if(method == "POST")
         POST(cur_server);
         // std::cout << "POSTING" << std::endl;

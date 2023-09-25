@@ -29,9 +29,9 @@ void Response::GET(ServerBlock &cur_server, req &request){
     uri_fix(this->location, cur_server);
     tmp = this->uri;
     // if (!strcmp(strrchr(cur_server.locations[this->index].cgi_path.c_str(), '/') + 1, "php-cgi"))
-    if (tmp.find("/php-cgi") != std::string::npos || tmp.find(".php") != std::string::npos){
+    if (tmp.find(".php") != std::string::npos){
         initEnv(cur_server, request);
-        return ;
+        // return ;
     }
         // std::cout << cur_server.locations[this->index].cgi_path << "tahts the path >>>>>> " << this->uri << "and thats the uri" << std::endl; 
     // i need to check if the request uri is a cgi and check the availblity of its path
@@ -43,15 +43,18 @@ void Response::GET(ServerBlock &cur_server, req &request){
     // std::cout << "index : " << cur_server.server_name << std::endl;
     // std::cout << this->uri << std::endl;
     // std::cout << check_type() << std::endl;
-    if (check_type(this->fixed_uri) == "File"){
-        std::cout << "File" << std::endl;
-       file_handler(this->fixed_uri, cur_server);
-       }
-    else if (check_type(this->fixed_uri) == "Directory")
-      dir_handler(this->fixed_uri, cur_server);
     else
-        std::cout << "File Not Found" << std::endl;
-    response_generator();
+    {
+        if (check_type(this->fixed_uri) == "File"){
+            std::cout << "File" << std::endl;
+           file_handler(this->fixed_uri, cur_server);
+           }
+        else if (check_type(this->fixed_uri) == "Directory")
+          dir_handler(this->fixed_uri, cur_server);
+        else
+            std::cout << "File Not Found" << std::endl;
+        response_generator(); 
+    }
     
     // parse_uri();
 
