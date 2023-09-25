@@ -52,9 +52,12 @@ class Response {
     void File_append();
     void reverse_MIME_lookup();
     std::string NameGEN();
+    //DELETE methods
+    void DELETE(ServerBlock &cur_server, req &request);
     //CGI methods
     void initEnv(ServerBlock &cur_server, req &request);
     void execCgi(ServerBlock &cur_server, req &request, std::vector<std::string> &vecEnv);
+
 
 
 

@@ -189,7 +189,7 @@ void Multiplexing::Start(Servers &server)
 						// std::cout << "your flag == " << cur_server.flag << std::endl;
 						// exit(10);
 						if (clientMap[fds[i].fd].request.flag == 1){
-							std::cout << "your flag == 1" << std::endl;
+							// std::cout << "your flag == 1" << std::endl;
 							SetEvents(clientMap[fds[i].fd].socket, POLLOUT);
 							clientMap[fds[i].fd].response = Response(server.server_list[server.index_server], clientMap[fds[i].fd].request);
 							}
