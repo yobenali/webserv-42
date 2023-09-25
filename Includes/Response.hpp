@@ -2,6 +2,7 @@
 #define RESPONSE_HPP
 
 #include <dirent.h>
+#include <sys/wait.h>
 #include "../Includes/Request.hpp"
 #include "../Includes/Parsing.hpp"
 
@@ -10,7 +11,7 @@
 class Response {
     public:
     long unsigned int index;
-    char **env;
+    const char **env;
     std::map<std::string, std::string> Header;
     std::string uri;
     std::string fixed_uri;
@@ -28,6 +29,7 @@ class Response {
     std::string redirect;
     std::string MIME_type;
     std::string MIME_type_init;
+    std::string cgi_uri;
     std::map<std::string, std::string> _Header;
     Response(ServerBlock &cur_server, req &request);
     Response();
@@ -38,23 +40,28 @@ class Response {
     void response_generator();
     void content_typeFetch();
     //GET methods
-    void GET(ServerBlock &cur_server);
+    void GET(ServerBlock &cur_server, req &request);
     void loc_match(std::string uri, ServerBlock &cur_server);
     void uri_fix(std::string &uri, ServerBlock &cur_server);
     void file_handler(std::string path, ServerBlock &cur_server);
     void dir_handler(std::string uri, ServerBlock &cur_server);
     void set_autoindex(std::string uri);
     //POST methods
-    void POST(ServerBlock &cur_server);
+    void POST(ServerBlock &cur_server, req &request);
     void selectUP_location(ServerBlock &cur_server);
-    void initEnv(ServerBlock &cur_server, req &request);
     void File_append();
     void reverse_MIME_lookup();
     std::string NameGEN();
+    //CGI methods
+    void initEnv(ServerBlock &cur_server, req &request);
+    void execCgi(ServerBlock &cur_server, req &request, std::vector<std::string> &vecEnv);
+
 
 
 
 
 };
+
+const char **vectorToDptr(std::vector<std::string> &vecEnv);
 
 #endif

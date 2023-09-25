@@ -6,7 +6,7 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/21 22:20:15 by OMI               #+#    #+#             */
-/*   Updated: 2023/09/25 04:09:52 by OMI              ###   ########.fr       */
+/*   Updated: 2023/09/25 05:37:04 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -103,17 +103,16 @@ void Response::reverse_MIME_lookup(){
     // else if ()
 }
 
-void Response::POST(ServerBlock &cur_server){
-    std::cout << "POST" << std::endl;
-    loc_match(this->uri, cur_server);
-    std::cout << "----------------------------iterator---------------------------------" << std::endl;
-    
-    
-    // uri_fix(this->uri, cur_server);
-    
+void Response::POST(ServerBlock &cur_server, req &request){
+    loc_match(this->uri, cur_server);    
+    (void) request;
+    // // uri_fix(this->uri, cur_server);
+    // if (this->uri.find(".php") != std::string::npos){
+    //     initEnv(cur_server, request);
+    //     // return ;
+    // }
     reverse_MIME_lookup();
     selectUP_location(cur_server);
-    std::cout << "the type : ---->" << this->content_type << std::endl;
     File_append();
 
     

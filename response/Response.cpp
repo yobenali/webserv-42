@@ -6,7 +6,7 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/10 04:45:48 by omi               #+#    #+#             */
-/*   Updated: 2023/09/25 05:03:26 by OMI              ###   ########.fr       */
+/*   Updated: 2023/09/25 05:32:51 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,35 +20,159 @@ Response::Response(){
 }
 
 
+const char **vectorToDptr(std::vector<std::string> &vecEnv)
+{
+    const char **ptr = new const char *[vecEnv.size() + 1];
+    for (long unsigned int i = 0; i < vecEnv.size(); i++)
+        ptr[i] = vecEnv[i].c_str();
+    ptr[vecEnv.size()] = NULL;
+    return (ptr);
+}
+
+void Response::execCgi(ServerBlock &cur_server, req &request, std::vector<std::string> &vecEnv)
+{
+    // char **env;
+    pid_t pid;
+    std::string cgi_path;
+    std::string res_line;
+    int fd_in, fd_out;
+    FILE* inFile = tmpfile();
+    FILE* outFile = tmpfile();
+
+    if (inFile == NULL || outFile == NULL)
+    {
+        if (inFile == NULL)
+            fclose(inFile);
+        if (outFile == NULL)
+            fclose(outFile);
+        this->status_code = "500 Internal Server Error\r\n";
+        return ;
+    }
+    this->env = vectorToDptr(vecEnv);
+    fd_in = fileno(inFile);
+    fd_out = fileno(outFile);
+    if (write(fd_in, request.body.c_str(), request.body.size()) == -1)
+    {
+        this->status_code = "500 Internal Server Error\r\n";
+        return ;
+    }
+    pid = fork();
+    lseek(fd_in, 0, SEEK_SET);
+    if (pid == -1)
+    {
+        std::cerr << "Fork() Failed Error : " << errno << std::endl;
+        this->status_code = "500 Internal Server Error\r\n";
+        return ;
+    }
+    else if (pid == 0)
+    {
+        if (dup2(fd_out, STDOUT_FILENO) == -1)
+        {
+            std::cerr << "dup2() Failed Error : " << errno << std::endl;
+            write(fd_out, "500\r\n", 6);
+        }
+        if (dup2(fd_in, STDIN_FILENO) == -1)
+        {
+            std::cerr << "dup2() Failed Error : " << errno << std::endl;
+            write(fd_out, "500\r\n", 6);
+        }
+        if (strrchr(request.uri.c_str(), '.') == NULL)
+            cgi_path = "";
+        if (!strcmp(strrchr(cur_server.locations[this->index].cgi_path.c_str(), '/') + 1, "php-cgi"))
+            cgi_path = this->cgi_uri + request.uri;
+        char * const argv[3] = {
+            (char *) cur_server.locations[this->index].cgi_path.c_str(),
+            (char *) cgi_path.c_str(),
+            NULL
+        };
+        if (execve(cur_server.locations[this->index].cgi_path.c_str(), argv, (char * const *)env) == -1)
+        {
+            std::cerr << "execve() Failed Error : " << errno << std::endl;
+            perror("Error :");
+            write(fd_out, "500\r\n", 6);
+            return ;
+        }
+    }
+    else {
+        char buff[1000];
+        waitpid(-1, NULL, 0);
+        lseek(fd_out, 0, SEEK_SET);
+        while (1)
+        {
+            memset(&buff, 0, sizeof(buff));
+            if (read(fd_out, buff, sizeof(buff) - 1) <= 0)
+                break;
+            res_line.append(buff);
+        }
+        // std::cout << "start THE FILE \n"  << this->file <<  "\n <<<<<<<<<THATS THE BODY>>>>>>>>>>>" <<  std::endl;
+    }
+    close(fd_in);
+    close(fd_out);
+    fclose(inFile);
+    fclose(outFile);
+    delete [] env;
+    // if (pid == 0)
+    //    exit(10);
+    std::stringstream tmp(res_line);
+    std::string line;
+    size_t len;
+    if (std::getline(tmp, line))
+    {
+        if (line.find("Content-type:") != std::string::npos)
+        {
+            len = line.size();
+            line.erase(0, 14);
+            this->content_type = line;
+            std::cout << this->content_type << "THATS THE WORD\n";
+        }
+    }
+    res_line.erase(0, len);
+    // std::cout << "||||||||||||||||" << res_line << "||||||||||||||||||||\n";
+    this->file = res_line;
+    std::ostringstream cgi_file_len;
+    cgi_file_len << this->file.length();
+    this->content_length = cgi_file_len.str();
+    std::cout << "content_length-------------" << this->content_length << std::endl;
+    response_generator();
+    //here i need to generate a response
+}
+
+
 void Response::initEnv(ServerBlock &cur_server, req &request)
 {   
-    // std::cout << "initEnv called" << std::endl;
-    std::vector<std::string> _env;
-    if (request.Header.find("Accept") != request.Header.end()){
-        // std::cout << "shit\n";
-        _env.push_back(std::string("HTTP_ACCEPT=") + request.Header["Accept"]);
-    }
+    std::vector<std::string> vecEnv;
+    if (request.Header.find("Accept") != request.Header.end())
+        vecEnv.push_back(std::string("HTTP_ACCEPT=") + request.Header["Accept"]);
+    // if (request.method == "POST"){
+        
+    // }
+
+    vecEnv.push_back(std::string("SCRIPT_NAME=") + cur_server.locations[this->index].cgi_path);
+    vecEnv.push_back(std::string("PATH_TRANSLATED=") + this->cgi_uri + request.uri);
+    if (request.method == "POST")
     if (request.Header.find("Content-Type") != request.Header.end())
-        _env.push_back(std::string("CONTENT-TYPE=") + request.Header["Content-Type"]);
+        vecEnv.push_back(std::string("CONTENT-TYPE=") + request.Header["Content-Type"]);
     if (request.Header.find("Content-lenght") != request.Header.end())
-        _env.push_back(std::string("CONTENT_LENGTH=") + request.Header["Content-Length"]);   
-    _env.push_back(std::string("PATH_INFO=") + request.uri);
-    _env.push_back(std::string("REQUEST_METHOD=") + request.method);
-    _env.push_back(std::string("QUERY_STRING=") + request.query);
-    _env.push_back(std::string("SERVER_PORT=") + cur_server.port);
+        vecEnv.push_back(std::string("CONTENT_LENGTH=") + request.Header["Content-Length"]);   
+    vecEnv.push_back(std::string("PATH_INFO=") + this->cgi_uri + request.uri);
+    vecEnv.push_back(std::string("REDIRECT_STATUS=200"));
+    vecEnv.push_back(std::string("REQUEST_METHOD=") + request.method);
+    vecEnv.push_back(std::string("QUERY_STRING=") + request.query);
+    vecEnv.push_back(std::string("SERVER_PORT=") + cur_server.port);
     if (request.Header.find("Host") != request.Header.end())
-        _env.push_back(std::string("SERVER_NAME=") + request.Header["Host"]);
-    // for (long unsigned int i = 0; i < _env.size(); i++)
-    //     std::cout << "env >>>>> :" << _env[i] << std::endl;
+        vecEnv.push_back(std::string("SERVER_NAME=") + request.Header["Host"]);
+    execCgi(cur_server, request, vecEnv);
+   
+    // for (long unsigned int i = 0; i < vecEnv.size(); i++)
+    //     std::cout << "env >>>>> :" << vecEnv[i] << std::endl;
 }
 void Response::init(ServerBlock &cur_server, req&request){
     // std::cout << "you're using the init function" <<   std::endl;
-    if(method == "GET"){
-        GET(cur_server);
-        initEnv(cur_server, request);}
+    if(method == "GET")
+        GET(cur_server, request);
         // std::cout << "GETTING" << std::endl;
     else if(method == "POST")
-        POST(cur_server);
+        POST(cur_server, request);
         // std::cout << "POSTING" << std::endl;
     else if(method == "DELETE")
         std::cout << "DELETING" << std::endl;
@@ -141,6 +265,7 @@ void Response::uri_fix(std::string &uri, ServerBlock &cur_server){
     // std::cout << "prefixed uri : " << this->uri << std::endl;
     // std::cout << "location : " << cur_server.locations[this->index].root << std::endl;
     // std::cout << cur_server.locations[this->index].root + 'v' << " << HERE " << std::endl;
+    this->cgi_uri = cur_server.locations[this->index].root;
     this->fixed_uri += cur_server.locations[this->index].root + '/' + this->uri; 
     // std::cout << "fixed_uri --------: " << cur_server.locations[this-].path << std::endl;
 
