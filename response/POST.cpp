@@ -6,7 +6,7 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/21 22:20:15 by OMI               #+#    #+#             */
-/*   Updated: 2023/09/24 23:07:06 by OMI              ###   ########.fr       */
+/*   Updated: 2023/09/25 03:19:54 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,10 +20,21 @@ void Response::selectUP_location(ServerBlock &cur_server){
     // stat(this->UP_path.c_str(), );
 }
 
+std::string Response::NameGEN(){
+    std::string name;
+    std::string charset = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+    for (int i = 0; i < 3; i++)
+        name += charset[rand() % charset.length()];
+    return (name);
+}
+
 void Response::File_append(){
+    std::string name = NameGEN();
     this->UP_path.append(this->uri);
-    this->UP_path += "file";
+    this->UP_path += name;
     this->UP_path += this->content_type;
+    std::cout << "content type" << this->content_type << std::endl;
+    std::cout << "UP_path : " << this->UP_path << std::endl;
     std::ifstream file("1st part");
 
     file.seekg(0, std::ios::end);
@@ -40,6 +51,7 @@ void Response::File_append(){
     // std::cout << "bodyPOST SIZE : " << this->body.size() << std::endl;
     _ofile << file.rdbuf();
     _ofile.close();
+    std::remove("1st part");
     this->content_length =  fileSizeStream.str();
 }
 
@@ -50,14 +62,46 @@ void Response::reverse_MIME_lookup(){
             this->MIME_type = it->second;
     }
     std::cout << "content typeee : " << this->MIME_type << std::endl;
+//IMAGES
     if (this->MIME_type == "image/jpeg\r")
         this->content_type = ".jpeg";
-    else if (this->MIME_type == "video/mp4\r")
-        this->content_type == ".mp4";
+    else if (this->MIME_type == "image/webp\r")
+        this->content_type = ".webp";
+    else if (this->MIME_type == "image/gif\r")
+        this->content_type = ".gif";
+    else if (this->MIME_type == "image/png\r")
+        this->content_type = ".png";
+    else if (this->MIME_type == "image/svg+xml\r")
+        this->content_type = ".svg";
+//VIDEOS
+    else if (this->MIME_type == "video/mp4\r"){
+        this->content_type = ".mp4";
+        // std::cout << "-----------WAAAAA VIDDDDYOOOOO---------" << std::endl;
+    }
+    else if (this->MIME_type ==  "video/webm\r")
+        this->content_type = ".webm";
+    else if (this->MIME_type == "video/ogg\r")
+        this->content_type = ".ogg";
+    else if (this->MIME_type == "video/mpeg\r")
+        this->content_type = ".mpeg";
+    else if (this->MIME_type == "video/quicktime\r")
+        this->content_type = ".mov";
+//AUDIO
+    else if (this->MIME_type == "audio/mpeg\r")
+        this->content_type = ".mp3";
+    else if (this->MIME_type == "audio/x-m4a\r")
+        this->content_type = ".m4a";
+//TEXT / OTHER
     else if (this->MIME_type == "application/x-httpd-php\r")
         this->content_type = ".php";
     else if (this->MIME_type == "text/html\r")
         this->content_type = ".html";
+    else if (this->MIME_type == "application/pdf\r")
+        this->content_type = ".pdf";
+    else if (this->MIME_type ==  "application/zip\r")
+        this->content_type = ".zip";
+    
+    // else if ()
 }
 
 void Response::POST(ServerBlock &cur_server){
@@ -70,23 +114,14 @@ void Response::POST(ServerBlock &cur_server){
     
     reverse_MIME_lookup();
     selectUP_location(cur_server);
+    std::cout << "the type : ---->" << this->content_type << std::endl;
     File_append();
-    std::cout << "--------------------------NEW----------------------------" << std::endl;
-    std::cout << "content length : " << this->content_length << std::endl;
-    std::cout << "content type : " << this->content_type << std::endl;
+
     
-    
-    std::cout << "you : " << this->uri << std::endl;
    
     this->status_code = "201 Created";
-    // Error_BODY_GEN();
-    // std::cout << "content_length : " << this->content_length << std::endl;
+    this->content_type = this->MIME_type;
+    
     
     response_generator();
-    // if (check_type(this->uri) == "File")
-    //     std::cout << "yay" << std::endl;
-    // else if (check_type(this->uri) == "Directory")
-    //     this->status_code = "501 Not Implemented";
-
-    // uri_fix(this->location, cur_server);
 }

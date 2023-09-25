@@ -27,6 +27,7 @@ class Response {
     std::string UP_path;
     std::string redirect;
     std::string MIME_type;
+    std::string MIME_type_init;
     std::map<std::string, std::string> _Header;
     Response(ServerBlock &cur_server, req &request);
     Response();
@@ -49,6 +50,7 @@ class Response {
     void initEnv(ServerBlock &cur_server, req &request);
     void File_append();
     void reverse_MIME_lookup();
+    std::string NameGEN();
 
 
 

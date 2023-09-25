@@ -3,28 +3,3 @@ Listening...
 Setting socket...
 Socket created successfully
 Waiting for connection...
-your flag == 1
-status code : --------------------400 Bad Request : URI contains bad character
-POST
-----------loc_match called------------
-REQUESTED URI : 
-location : /
-location : /images
-location : /vids
-location : /errors
-----------------------------iterator---------------------------------
-content typeee : image/jpeg
-path : /home/omi/Desktop/webserv/upload/file.jpeg
---------------------------NEW----------------------------
-content length : 985493
-content type : .jpeg
-you : /
-response called
-status code : 201 Created
-Error_BODY_GEN called
-201 Created
-response_string : HTTP/1.1 201 Created
-Content-Type : video/mp4
-Content-length : 985493
-
-
