@@ -6,7 +6,7 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/30 01:42:40 by omi               #+#    #+#             */
-/*   Updated: 2023/09/24 07:34:28 by OMI              ###   ########.fr       */
+/*   Updated: 2023/09/25 04:44:40 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,6 +38,7 @@ void req::init(ServerBlock &cur_server, ClientBlock &client){
     // std::string str; 
     (void) client;
     buffer_append(client, cur_server);
+    // this->status_code = "200 OK\r\n";
 
     // request_line(str, cur_server, client);
     // std::cout << this->method << std::endl;

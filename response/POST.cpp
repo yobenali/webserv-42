@@ -6,7 +6,7 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/21 22:20:15 by OMI               #+#    #+#             */
-/*   Updated: 2023/09/25 03:19:54 by OMI              ###   ########.fr       */
+/*   Updated: 2023/09/25 04:09:52 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,7 +76,6 @@ void Response::reverse_MIME_lookup(){
 //VIDEOS
     else if (this->MIME_type == "video/mp4\r"){
         this->content_type = ".mp4";
-        // std::cout << "-----------WAAAAA VIDDDDYOOOOO---------" << std::endl;
     }
     else if (this->MIME_type ==  "video/webm\r")
         this->content_type = ".webm";

@@ -6,7 +6,7 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/10 04:45:48 by omi               #+#    #+#             */
-/*   Updated: 2023/09/25 03:15:51 by OMI              ###   ########.fr       */
+/*   Updated: 2023/09/25 05:03:26 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,11 @@ void Response::init(ServerBlock &cur_server, req&request){
         // std::cout << "POSTING" << std::endl;
     else if(method == "DELETE")
         std::cout << "DELETING" << std::endl;
-    
+    else{
+        this->status_code = "405 Method Not Allowed\r\n";
+        response_generator();
+        }
+        
     (void) request;
     
 }
@@ -93,11 +97,13 @@ void Response::Error_BODY_GEN() {
             content_length_header << file_size;
             // Set the content length in the response
             this->content_length = content_length_header.str();
-            std::cout << "ERROR content_length : " << this->content_length << std::endl;
+            this->content_type = "text/html";
+            // std::cout << "ERROR content_length : " << this->content_length << std::endl;
 
             // Close the file
             myfile.close();
         }
+        std::cout << "Your current status code : " << this->status_code << std::endl;
         
     }
 }
@@ -107,7 +113,7 @@ Response::Response(ServerBlock &cur_server, req &request){
     this->uri = request.uri;
     this->Header = request.Header;
     this->status_code = request.status_code;
-    std::cout << "status code : --------------------" << request.status_code << std::endl;
+    // std::cout << "status code : --------------------" << request.status_code << std::endl;
     this->http_version = request.http_version;
     this->method = request.method;
     this->body = request.body;
@@ -379,6 +385,7 @@ void Response::response_generator(){
         this->response_string += "Content-length : " + this->content_length + "\r\n\r\n";
         // std::cout << this->content_type <<std::endl;
         this->response_string += this->file + "\r\n\r\n";
+        std::cout << "--------response_string : ---------\n" << this->response_string << std::endl;
     }
     // std::cout << "response_string : " << this->response_string << std::endl;
 }

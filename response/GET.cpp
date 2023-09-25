@@ -6,7 +6,7 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/21 20:56:03 by OMI               #+#    #+#             */
-/*   Updated: 2023/09/23 04:01:55 by OMI              ###   ########.fr       */
+/*   Updated: 2023/09/25 04:53:44 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,11 +14,15 @@
 
 
 void Response::GET(ServerBlock &cur_server){
+    // if (this->status_code == "405 Method Not Allowed\r\n"){
+    //     // Error_BODY_GEN();
+    //     response_generator();
+    // }
     // std::cout << "1st : size : " << cur_server.locations.size() << std::endl;
     // std::cout << cur_server.server_name << std::endl;'
     // std::cout << "first :" << this->uri << std::endl;
     // std::cout << "-----------" << this->uri << std::endl;
-    std::cout << "PRE REQUESTED  : " << this->uri << std::endl;
+    // std::cout << "PRE REQUESTED  : " << this->uri << std::endl;
     loc_match(this->uri, cur_server);
     // std::cout << "location : " << this->location << std::endl;
     uri_fix(this->location, cur_server);
@@ -34,8 +38,11 @@ void Response::GET(ServerBlock &cur_server){
        }
     else if (check_type(this->fixed_uri) == "Directory")
       dir_handler(this->fixed_uri, cur_server);
-    else
-        std::cout << "File Not Found" << std::endl;
+    else {
+        this->status_code = "404 Not Found\r\n";
+        // Error_BODY_GEN();
+        // std::cout << "File Not Found" << std::endl;
+    }
     response_generator();
     
     // parse_uri();
