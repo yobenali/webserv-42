@@ -16,6 +16,7 @@
 class LocationBlock {
 public:
     bool autoindex;
+    unsigned long clientMsize;
     std::string path;
     std::string index;
     std::string root;
@@ -33,7 +34,6 @@ public:
 class ServerBlock {
 public:
     int sockfd;
-    int clientMsize;
     int listen_ports;
     int flag;
     unsigned long int loc_size;

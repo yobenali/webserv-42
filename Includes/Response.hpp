@@ -32,6 +32,7 @@ class Response {
     std::string cgi_fixed_uri;
     std::string cgi_uri;
     std::string Client_Name;
+    int body_length;
     int cgi_flag;
     std::map<std::string, std::string> _Header;
     Response(ServerBlock &cur_server, req &request);
@@ -43,6 +44,7 @@ class Response {
     void init(ServerBlock &cur_server, req &request);
     void response_generator();
     void content_typeFetch();
+    int size_check(ServerBlock &cur_server, req &request);
     //GET methods
     void GET(ServerBlock &cur_server, req &request);
     void loc_match(std::string uri, ServerBlock &cur_server);

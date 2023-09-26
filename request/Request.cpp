@@ -6,7 +6,7 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/30 01:42:40 by omi               #+#    #+#             */
-/*   Updated: 2023/09/26 08:28:31 by OMI              ###   ########.fr       */
+/*   Updated: 2023/09/26 14:07:37 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,27 +90,22 @@ void req::buffer_append(ClientBlock &client, ServerBlock &cur_server)
 			request_line(this->buffers, cur_server, client);
             fillMap(this->buffers, cur_server, client);
             contentCheck(cur_server);
-
-            
-            if (Header.count("Content-Length") > 0)
+            long unsigned int test = atoi(Header.find("Content-Length")->second.c_str());
+            std::cout << "TEST " << test << std::endl;
+            if (this->temp_lenght < test){
+                std::cout << "You are reading" << std::endl;
                 this->flag = BODY_READ;
-            else
+            }
+            else{
                 this->flag = DONE;
+                std::cout << "You are done reading" << std::endl;
+                }
 
-            // std::cout << "flag : " << this->flag << std::endl;
-            // std::cout << "Content-Length : " << this->Header["Content-Length"] << std::endl;
-            // return "";
 		}
         else if (this->flag == BODY_READ)
         {    
-            // std::ifstream tempfile("1st part");
-            // std::streampos size = tempfile.tellg();
-            
-            // std::string _leftovers;
-            // std::cout << "SIZE BEFORE : " << this->body.size() << std::endl;
-            // std::cout << "Content-Length : " << this->Header["Content-Length"] << std::endl;
+
             std::ofstream file(this->Client_Name.c_str(), std::ios::app);
-            // std::cout << "before we are here" << std::endl;
             
             if (this->temp_lenght < (long unsigned int)atoi(this->Header["Content-Length"].c_str())){
                 // int re;
@@ -128,16 +123,18 @@ void req::buffer_append(ClientBlock &client, ServerBlock &cur_server)
                 
                 // _leftovers.append(buf,re);      
                 // std::cout << "we are here" << std::endl;
+                this->body += buf;
                 file.write(buf, re);
                 this->temp_lenght += re;
+                // std::cout << "REQUEST : temp_lenght : " << this->temp_lenght << std::endl;
                 
                 // this->body += _leftovers;
             }
                 file.close();
-            if (this->temp_lenght == (long unsigned int)atoi(this->Header["Content-Length"].c_str())){
-                this->flag = DONE;
+            if (this->temp_lenght == (unsigned long)atoi(this->Header["Content-Length"].c_str())){
+                this->flag = DONE;                
             }
-        
+        std::cout << "REQUEST : temp_lenght : " << this->temp_lenght << std::endl;
         // fillMap(buffer, cur_server, client);
         // return "";
 
@@ -146,6 +143,7 @@ void req::buffer_append(ClientBlock &client, ServerBlock &cur_server)
 
 void req::request_line(std::string str, ServerBlock &cur_server, ClientBlock &client){
     std::cout << "---------------request_line----------------" << std::endl;
+    // std::cout << "body  " << this->body << std::endl;
     std::string line;
     std::istringstream iss(str);
     std::getline(iss, line);
@@ -181,9 +179,11 @@ void req::fillMap(std::string str, ServerBlock &cur_server, ClientBlock &client)
         }
     // std::cout << "body : " << this->body;
     // std::cout << this->body << std::endl;
-    // std::map<std::string, std::string>::iterator it;
+    std::map<std::string, std::string>::iterator it;
     // for (it = this->Header.begin(); it != this->Header.end(); ++it) {
-    //     std::cout << "Key: " << it->first << " | Value: " << it->second << std::endl;
+    //     if (it->first == "Content-Length")
+    //         std::cout << "Key: " << it->first << " | Value: " << it->second << std::endl;
+        
     // }
     // exit(10);
 
@@ -243,8 +243,9 @@ void req::contentCheck(ServerBlock &cur_server){
     //     std::cout << "POSTING" << std::endl;
     // else if(method == "DELETE")
     //     std::cout << "DELETING" << std::endl;
+//    this->flag = DONE;
+//    std::cout << this->flag << std::endl;
    std::cout << "-------------centent check completed-----------" << std::endl;
-   this->flag = DONE;
 
 }
 

@@ -6,7 +6,7 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/21 22:20:15 by OMI               #+#    #+#             */
-/*   Updated: 2023/09/26 10:17:24 by OMI              ###   ########.fr       */
+/*   Updated: 2023/09/26 13:33:22 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -98,6 +98,8 @@ void Response::reverse_MIME_lookup(){
         this->content_type = ".pdf";
     else if (this->MIME_type ==  "application/zip\r")
         this->content_type = ".zip";
+    else if (this->MIME_type == "text/plain")
+        this->content_type = ".txt";
     
     // else if ()
 }
@@ -105,7 +107,12 @@ void Response::reverse_MIME_lookup(){
 void Response::POST(ServerBlock &cur_server, req &request){
     std::cout  << "-----POST-------" << std::endl;
     loc_match(this->uri, cur_server);    
-    if (!check_Method(cur_server, request)){
+    if (size_check(cur_server, request)){
+        this->status_code = "413 Request Entity Too Large\r\n";
+        response_generator();
+        return;
+    }
+    else if (!check_Method(cur_server, request)){
         this->status_code = "405 Method Not Allowed\r\n";
         response_generator();
     }
@@ -125,5 +132,5 @@ void Response::POST(ServerBlock &cur_server, req &request){
         response_generator();
     }
     std::cout << "YOUR URI : " << this->uri << std::endl;
-    (void) request;
+    // (void) request;
 }

@@ -6,7 +6,7 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/21 20:56:03 by OMI               #+#    #+#             */
-/*   Updated: 2023/09/26 10:05:26 by OMI              ###   ########.fr       */
+/*   Updated: 2023/09/26 13:31:54 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,13 +46,30 @@ int Response::loc_fix(ServerBlock &cur_server){
 }
 
 
+int Response::size_check(ServerBlock &cur_server, req &request){
+    cur_server.locations[this->index].clientMsize *= 1000000;
+    if (request.temp_lenght > cur_server.locations[this->index].clientMsize){
+        std::cout << "---------------TA FIN GHADI A WLD L3BD!!---------------------" << std::endl;
+        this->status_code = "413 Request Entity Too Large\r\n";
+        return 1;
+    }
+    return 0;
+}
+    
+
 void Response::GET(ServerBlock &cur_server, req &request){
+
 
     std::string tmp = this->uri;
     loc_match(this->uri, cur_server);
     uri_fix(this->location, cur_server);
+    if (size_check(cur_server, request)){
+        this->status_code = "413 Request Entity Too Large\r\n";
+        response_generator();
+        return;
+    }
     // std::cout << "this is ------------->" << this->fixed_uri << std::endl;
-    if (!check_Method(cur_server, request)){
+    else if (!check_Method(cur_server, request)){
         this->status_code = "405 Method Not Allowed\r\n";
         response_generator();
         // return;
@@ -64,6 +81,7 @@ void Response::GET(ServerBlock &cur_server, req &request){
     }
     
     else {
+        std::cout << "LAST ELSE" << std::endl;
     // std::cout << "location : " << this->location << std::endl;
         // uri_fix(this->location, cur_server);
 
@@ -72,8 +90,8 @@ void Response::GET(ServerBlock &cur_server, req &request){
             std::cout << "PHP" << std::endl;
             // return ;
         }
-        
         else {
+            std::cout << "NOT PHP" << std::endl;
             if (check_type(this->fixed_uri) == "File"){
                 std::cout << "File" << std::endl;
                 file_handler(this->fixed_uri, cur_server);
@@ -82,10 +100,11 @@ void Response::GET(ServerBlock &cur_server, req &request){
                 std::cout << "-----Directory--------" << std::endl;
                 dir_handler(this->fixed_uri, cur_server);
             }
-            else if (check_type(this->fixed_uri) == "Not Found") {
+            else {
+                std::cout << "-----Not Found--------" << std::endl;
                 this->status_code = "404 Not Found\r\n";
-                // Error_BODY_GEN();
-                // std::cout << "File Not Found" << std::endl;
+                response_generator();
+                return;
             }
             response_generator();
         }

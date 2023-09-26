@@ -49,6 +49,7 @@ LocationBlock::LocationBlock(const LocationBlock &obj)
 	this->cgi_exec = obj.cgi_exec;
 	this->upload_path = obj.upload_path;
 	this->redirect_path = obj.redirect_path;
+	this->clientMsize = obj.clientMsize;
 }
 
 LocationBlock &LocationBlock::operator=(const LocationBlock &obj)
@@ -62,6 +63,7 @@ LocationBlock &LocationBlock::operator=(const LocationBlock &obj)
 	this->cgi_exec = obj.cgi_exec;
 	this->upload_path = obj.upload_path;
 	this->redirect_path = obj.redirect_path;
+	this->clientMsize = obj.clientMsize;
 	return (*this);
 }
 
@@ -221,6 +223,7 @@ int CheckClientBodySize(std::string str, int &nb)
 		i++;	
 	}
 	nb = atoi(str.c_str());
+	std::cout << "HA NUMBER !!!!!!        " << nb << std::endl;
 	if (nb != 0)
 		return nb;
 	return 0;
@@ -371,7 +374,7 @@ void    ServerBlock::Location_parsing(std::vector<std::string> &tmpS, ServerBloc
 				exit(1);
 			}
 			if (CheckClientBodySize(word, nb))
-				cur_server.clientMsize = nb;
+				cur_location.clientMsize = nb;
 		}
 		else if (p_it->find("return 301") != std::string::npos){
 			int index = 0;

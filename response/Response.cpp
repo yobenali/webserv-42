@@ -6,7 +6,7 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/10 04:45:48 by omi               #+#    #+#             */
-/*   Updated: 2023/09/26 10:34:55 by OMI              ###   ########.fr       */
+/*   Updated: 2023/09/26 13:34:32 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -187,7 +187,7 @@ void Response::initEnv(ServerBlock &cur_server, req &request)
     //     std::cout << "env >>>>> :" << vecEnv[i] << std::endl;
 }
 void Response::init(ServerBlock &cur_server, req&request){
-    // std::cout << "you're using the init function" <<   std::endl;
+    std::cout << "you're using the init function" <<   std::endl;
     if(method == "GET")
         GET(cur_server, request);
         // std::cout << "GETTING" << std::endl;
@@ -200,9 +200,7 @@ void Response::init(ServerBlock &cur_server, req&request){
         this->status_code = "405 Method Not Allowed\r\n";
         response_generator();
         }
-        
-    (void) request;
-    
+            
 }
 
 void Response::Error_BODY_GEN() {
@@ -266,6 +264,9 @@ Response::Response(ServerBlock &cur_server, req &request){
     this->_Header = request.Header;
     this->Client_Name = request.Client_Name;
     init(cur_server, request);
+    this->body_length = request.temp_lenght;
+    // std::cout << "RESPONSE body length : " << this->body_length << std::endl;
+    // std::cout << "REQUEST body length : " << request.temp_lenght << std::endl;
     // std::cout << this->uri << std::endl;
     // uri_fix(this->uri);
     // GET(cur_server);   
@@ -288,14 +289,14 @@ void Response::uri_fix(std::string &uri, ServerBlock &cur_server){
     // std::cout << " uri pre : " << this->uri << std::endl;
     // this->uri.erase(0,1);
     std::cout << this->uri << " << uri\n";
-    // this->uri.erase(this->location.length(), 1);
+    this->uri.erase(this->location.length(), 1);
 
     // std::cout << "prefixed uri : " << this->uri << std::endl;
     // std::cout << "location : " << cur_server.locations[this->index].root << std::endl;
     // std::cout << cur_server.locations[this->index].root + 'v' << " << HERE " << std::endl;
     this->cgi_uri = cur_server.locations[this->index].root;
     this->cgi_fixed_uri = cur_server.locations[this->index].root + '/' + this->uri;
-    this->fixed_uri += cur_server.locations[this->index].root + this->uri; 
+    this->fixed_uri += cur_server.locations[this->index].root + '/' + this->uri; 
     this->fixed_uri.erase(this->fixed_uri.length(), 1);
     std::cout << "fixed_uri --------: " << this->fixed_uri << std::endl;
 
@@ -572,6 +573,5 @@ void Response::response_generator(){
 }
 
 Response::~Response(){
-    // delete *this;
-    // std::cout << "Responsse destructor called" << std::endl;
+    
 }
