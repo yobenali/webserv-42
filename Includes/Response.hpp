@@ -30,6 +30,7 @@ class Response {
     std::string MIME_type;
     std::string MIME_type_init;
     std::string cgi_uri;
+    int cgi_flag;
     std::map<std::string, std::string> _Header;
     Response(ServerBlock &cur_server, req &request);
     Response();
@@ -46,6 +47,7 @@ class Response {
     void file_handler(std::string path, ServerBlock &cur_server);
     void dir_handler(std::string uri, ServerBlock &cur_server);
     void set_autoindex(std::string uri);
+    int check_Method(ServerBlock &cur_server, req &request);
     //POST methods
     void POST(ServerBlock &cur_server, req &request);
     void selectUP_location(ServerBlock &cur_server);

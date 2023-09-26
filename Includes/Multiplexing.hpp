@@ -21,6 +21,8 @@ class ClientBlock {
 		req request;
 		Response response;
 
+		ClientBlock();
+
 };
 
 class Multiplexing {

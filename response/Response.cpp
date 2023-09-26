@@ -6,7 +6,7 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/10 04:45:48 by omi               #+#    #+#             */
-/*   Updated: 2023/09/25 09:58:54 by OMI              ###   ########.fr       */
+/*   Updated: 2023/09/26 01:43:21 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -116,14 +116,22 @@ void Response::execCgi(ServerBlock &cur_server, req &request, std::vector<std::s
     std::stringstream tmp(res_line);
     std::string line;
     size_t len;
+            std::cout << "-------------->HERE\n";
     if (std::getline(tmp, line))
     {
         if (line.find("Content-type:") != std::string::npos)
         {
             len = line.size();
-            line.erase(0, 14);
-            this->content_type = line;
-            // std::cout << this->content_type << "THATS THE WORD\n";
+            // line.erase(0, 14);
+            // len = line.size();
+            // if(line.find("\r\n\r\n") != std::string::npos)
+            //     line.erase(len - 4, len - 4);
+            // else
+                // line.erase(len, len - 8);
+            // this->content_type = "text/html\r\n";
+            // line.erase(len, len - 8);
+            std::cout << this->content_type << ": CONTENT TYPE" << std::endl;
+            std::cout <<  "-----------------" << std::endl;
         }
     }
     res_line.erase(0, len);
@@ -131,7 +139,10 @@ void Response::execCgi(ServerBlock &cur_server, req &request, std::vector<std::s
     this->file = res_line;
     std::ostringstream cgi_file_len;
     cgi_file_len << this->file.length();
+    this->status_code = "200 OK\r\n";
+    this->content_type = "text/html";
     this->content_length = cgi_file_len.str();
+    this->cgi_flag = 1;
     // std::cout << "content_length-------------" << this->content_length << std::endl;
     response_generator();
     //here i need to generate a response
@@ -140,6 +151,7 @@ void Response::execCgi(ServerBlock &cur_server, req &request, std::vector<std::s
 
 void Response::initEnv(ServerBlock &cur_server, req &request)
 {   
+    this->cgi_flag = 0;
     std::vector<std::string> vecEnv;
     if (request.Header.find("Accept") != request.Header.end())
         vecEnv.push_back(std::string("HTTP_ACCEPT=") + request.Header["Accept"]);
@@ -305,7 +317,6 @@ void Response::set_autoindex(std::string uri){
     // this->content_length = std::wstring(this->file.length());
     // std::cout << "thiiiii"  << this->content_length << std::endl;
 
-
     // this->body = outputFile.c_str();
     // std::cout << outputFile << std::endl;
 }
@@ -372,7 +383,7 @@ void Response::dir_handler(std::string uri, ServerBlock &cur_server){
                 break;// Found index.html in the directory
             }
         }
-        // closedir(dir);
+        closedir(dir);
         if (foundIndexHtml == true)
             std::cout << "yay" << std::endl;
         else if (foundIndexHtml == false)
@@ -467,7 +478,7 @@ void Response::content_typeFetch(){
     else if (type == "pdf")
         this->content_type = "application/pdf";
     else if (type == "php")
-        this->content_type = "application/x-httpd-php";
+        this->content_type = "text/html";
     else
         this->content_type = "text/html";
     
@@ -498,7 +509,18 @@ void Response::response_generator(){
         // std::cout << "--------response_string : ---------\n" << this->response_string << std::endl;
         
     }
-    // std::cout << this->status_code << std::endl;
+    
+    else if (this->cgi_flag == 1){
+        std::cout << "CGI FLAG" << std::endl;
+
+        this->response_string = "";
+        this->response_string += "HTTP/1.1 200 OK\r\n";
+        this->response_string += "Content-Type: " + this->content_type + "\r\n";
+        this->response_string += "Content-length : " + this->content_length + "\r\n\r\n";
+        this->response_string += this->file + "\r\n\r\n";
+        // std::cout << "--------response_string : ---------\n" << this->response_string << std::endl;
+        
+        }// std::cout << this->status_code << std::endl;
     else  {
         this->response_string = "";
         // this->http_version = "HTTP/1.1";
@@ -511,8 +533,9 @@ void Response::response_generator(){
         this->response_string += "Content-length : " + this->content_length + "\r\n\r\n";
         // std::cout << this->content_type <<std::endl;
         this->response_string += this->file + "\r\n\r\n";
-        std::cout << "--------response_string : ---------\n" << this->response_string << std::endl;
+        // std::cout << "--------response_string : ---------\n" << this->response_string << std::endl;
     }
+    
     // std::cout << "response_string : " << this->response_string << std::endl;
 }
 

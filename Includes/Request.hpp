@@ -10,6 +10,12 @@
 #include "../Includes/Parsing.hpp"
 // #include "../Includes/Multiplexing.hpp"
 
+enum {
+    DONE = 1,
+    BODY_READ = 2,
+};
+
+
 class ClientBlock;
 
 class req {

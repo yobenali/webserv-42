@@ -6,7 +6,7 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/30 01:42:40 by omi               #+#    #+#             */
-/*   Updated: 2023/09/25 04:44:40 by OMI              ###   ########.fr       */
+/*   Updated: 2023/09/26 01:14:06 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,17 +56,20 @@ void req::buffer_append(ClientBlock &client, ServerBlock &cur_server)
 	
 	re = recv(client.socket, buf, 1024, 0);
     // std:: cout << re << std::endl;
-		if (re <= 0)
-			return;
+		if (re <= 0){
+            close (client.socket);
+            client.socket = -1;
+            return ;
+        }
         // buf[re] = '\0';
         
 		this->buffers.append(buf,re);
-        std::ofstream file("1st part", std::ios::app);
         // file.open("buffer");
         // file.write(buf, re);
 		//handle the buffer for the body as a char * 
 		//reading and appending should be seperate
 		if (this->buffers.find("\r\n\r\n") != std::string::npos){
+            std::ofstream file("1st part");
             // std::cout << "You're have finished reading the header" << std::endl;
             this->body = this->buffers.substr(this->buffers.find("\r\n\r\n") + 4, this->buffers.length() - this->buffers.find("\r\n\r\n") - 4);
             // std::cout << "the number of bytes you've read from the body : " << this->body.length()  << "------" << std::endl;
@@ -80,13 +83,54 @@ void req::buffer_append(ClientBlock &client, ServerBlock &cur_server)
             fillMap(this->buffers, cur_server, client);
             contentCheck(cur_server);
 
+            
+            if (Header.count("Content-Length") > 0)
+                this->flag = BODY_READ;
+            else
+                this->flag = DONE;
 
             // return "";
 		}
+        else if (flag == BODY_READ)
+        {    
+            // std::ifstream tempfile("1st part");
+            // std::streampos size = tempfile.tellg();
+            
+            std::string _leftovers;
+            // std::cout << "SIZE BEFORE : " << this->body.size() << std::endl;
+            // std::cout << "Content-Length : " << this->Header["Content-Length"] << std::endl;
+            std::ofstream file("1st part", std::ios::app);
+            
+            if (this->temp_lenght < (long unsigned int)atoi(this->Header["Content-Length"].c_str())){
+                // int re;
+                // char buf[2000];
+                //open the file
+                // std::ofstream file("buffer", std::ios::app);
+                // std::cout << "AT SOME POINT, YOU WERE HERE" << std::endl;
+                // re = recv(client.socket, buf, 1024, 0);
+                // // std::cout << re << std::endl;
+                // if (re <= 0)
+                //     return ;
+                // this->temp_lenght += re;
+                // file.write(buf, re);
+                // buf[re] = '\0';
+                
+                _leftovers.append(buf,re);      
+                file.write(buf, re);
+                
+                // this->body += _leftovers;
+            }
+                file.close();
+            if (this->temp_lenght == (long unsigned int)atoi(this->Header["Content-Length"].c_str())){
+                this->flag = DONE;
+            }
+        
         // fillMap(buffer, cur_server, client);
         // return "";
 
+        }
 }
+
 void req::request_line(std::string str, ServerBlock &cur_server, ClientBlock &client){
     // std::cout << "---------------request_line----------------" << std::endl;
     std::string line;
@@ -103,8 +147,9 @@ void req::request_line(std::string str, ServerBlock &cur_server, ClientBlock &cl
     // fillMap(str, cur_server, client);
 }
 
-void req::fillMap(std::string str,ServerBlock &cur_server, ClientBlock &client){
+void req::fillMap(std::string str, ServerBlock &cur_server, ClientBlock &client){
     (void) cur_server;
+    (void) client;
     g_timeout++;
     // std::cout << "g_timeout : " << g_timeout << std::endl;
     
@@ -133,43 +178,12 @@ void req::fillMap(std::string str,ServerBlock &cur_server, ClientBlock &client){
     //2nd : recv to the file exactly the content length
     //3rd : 
   
-    std::ifstream tempfile("1st part");
-    // std::streampos size = tempfile.tellg();
-    
-    std::string _leftovers;
-    // std::cout << "SIZE BEFORE : " << this->body.size() << std::endl;
-    // std::cout << "Content-Length : " << this->Header["Content-Length"] << std::endl;
-    std::ofstream file("1st part", std::ios::app);
-    
-    if (this->temp_lenght < (long unsigned int)atoi(this->Header["Content-Length"].c_str())){
-        int re;
-        char buf[2000];
-        //open the file
-        // std::ofstream file("buffer", std::ios::app);
-        // std::cout << "AT SOME POINT, YOU WERE HERE" << std::endl;
-        re = recv(client.socket, buf, 1024, 0);
-        // std::cout << re << std::endl;
-        if (re <= 0)
-            return ;
-        this->temp_lenght += re;
-        // file.write(buf, re);
-        // buf[re] = '\0';
-        
-        _leftovers.append(buf,re);      
-        file << _leftovers;
-        
-        this->body += _leftovers;
-    }
-        file.close();
-    if (this->temp_lenght == (long unsigned int)atoi(this->Header["Content-Length"].c_str())){
-        this->flag = 1;
     // std::ifstream file;
     
         // if (this->body.size() > (long unsigned int)atoi(this->Header["Content-Length"].c_str()))
         //     this->body = this->body.substr(0, atoi(this->Header["Content-Length"].c_str()));
     // std::cout << "SIZE AFTER : " << this->body.size() << std::endl;
 
-}
 }
 
 //400 if the transfer-encoding doesn't exit || content length doesn't exist 

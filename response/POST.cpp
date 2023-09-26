@@ -6,7 +6,7 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/21 22:20:15 by OMI               #+#    #+#             */
-/*   Updated: 2023/09/25 05:37:04 by OMI              ###   ########.fr       */
+/*   Updated: 2023/09/25 23:11:33 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -105,21 +105,20 @@ void Response::reverse_MIME_lookup(){
 
 void Response::POST(ServerBlock &cur_server, req &request){
     loc_match(this->uri, cur_server);    
+     if (!check_Method(cur_server, request)){
+        std::cout << "you got here" << std::endl;
+        return ;
+    }
+    else if (this->uri.find(".php") != std::string::npos){
+        initEnv(cur_server, request);
+    }
+    else {
+        reverse_MIME_lookup();
+        selectUP_location(cur_server);
+        File_append();
+        this->status_code = "201 Created";
+        this->content_type = this->MIME_type;
+        response_generator();
+    }
     (void) request;
-    // // uri_fix(this->uri, cur_server);
-    // if (this->uri.find(".php") != std::string::npos){
-    //     initEnv(cur_server, request);
-    //     // return ;
-    // }
-    reverse_MIME_lookup();
-    selectUP_location(cur_server);
-    File_append();
-
-    
-   
-    this->status_code = "201 Created";
-    this->content_type = this->MIME_type;
-    
-    
-    response_generator();
 }
