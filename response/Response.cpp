@@ -6,7 +6,7 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/10 04:45:48 by omi               #+#    #+#             */
-/*   Updated: 2023/09/26 04:17:02 by OMI              ###   ########.fr       */
+/*   Updated: 2023/09/26 07:08:56 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,13 +51,17 @@ void Response::execCgi(ServerBlock &cur_server, req &request, std::vector<std::s
     this->env = vectorToDptr(vecEnv);
     fd_in = fileno(inFile);
     fd_out = fileno(outFile);
-    if (write(fd_in, request.body.c_str(), request.body.size()) == -1)
+    int a = 0;
+    if ((a = write(fd_in, request.body.c_str(), request.body.size() + 1)) == -1)
     {
+        
         this->status_code = "500 Internal Server Error\r\n";
         return ;
     }
+    write(fd_in, "\0", 1);
     pid = fork();
     lseek(fd_in, 0, SEEK_SET);
+   
     if (pid == -1)
     {
         std::cerr << "Fork() Failed Error : " << errno << std::endl;
@@ -122,6 +126,7 @@ void Response::execCgi(ServerBlock &cur_server, req &request, std::vector<std::s
         if (line.find("Content-type:") != std::string::npos)
         {
             len = line.size();
+            res_line.erase(0, len);
             // line.erase(0, 14);
             // len = line.size();
             // if(line.find("\r\n\r\n") != std::string::npos)
@@ -134,7 +139,6 @@ void Response::execCgi(ServerBlock &cur_server, req &request, std::vector<std::s
             std::cout <<  "-----------------" << std::endl;
         }
     }
-    res_line.erase(0, len);
     // std::cout << "||||||||||||||||" << res_line << "||||||||||||||||||||\n";
     this->file = res_line;
     std::ostringstream cgi_file_len;
@@ -143,7 +147,8 @@ void Response::execCgi(ServerBlock &cur_server, req &request, std::vector<std::s
     this->content_type = "text/html";
     this->content_length = cgi_file_len.str();
     this->cgi_flag = 1;
-    // std::cout << "content_length-------------" << this->content_length << std::endl;
+    // std::cout
+    std::cout << "content_length-------------\n" << this->file << std::endl;
     response_generator();
     //here i need to generate a response
 }
@@ -160,19 +165,22 @@ void Response::initEnv(ServerBlock &cur_server, req &request)
     // }
 
     vecEnv.push_back(std::string("SCRIPT_NAME=") + cur_server.locations[this->index].cgi_path);
-    vecEnv.push_back(std::string("PATH_TRANSLATED=") + this->cgi_uri + request.uri);
+    vecEnv.push_back(std::string("PATH_TRANSLATED=") + "/home/omi/Desktop/webserv/" + this->cgi_uri + request.uri);
     if (request.method == "POST")
     if (request.Header.find("Content-Type") != request.Header.end())
         vecEnv.push_back(std::string("CONTENT-TYPE=") + request.Header["Content-Type"]);
     if (request.Header.find("Content-lenght") != request.Header.end())
         vecEnv.push_back(std::string("CONTENT_LENGTH=") + request.Header["Content-Length"]);   
-    vecEnv.push_back(std::string("PATH_INFO=") + this->cgi_uri + request.uri);
+    vecEnv.push_back(std::string("PATH_INFO=") + "/home/omi/Desktop/webserv/" + this->cgi_uri + request.uri);
     vecEnv.push_back(std::string("REDIRECT_STATUS=200"));
     vecEnv.push_back(std::string("REQUEST_METHOD=") + request.method);
     vecEnv.push_back(std::string("QUERY_STRING=") + request.query);
     vecEnv.push_back(std::string("SERVER_PORT=") + cur_server.port);
     if (request.Header.find("Host") != request.Header.end())
         vecEnv.push_back(std::string("SERVER_NAME=") + request.Header["Host"]);
+    // for(size_t i = 0; i < vecEnv.size(); i++){
+    //     std::cout << vecEnv[i] << std::endl;
+    // }
     execCgi(cur_server, request, vecEnv);
    
     // for (long unsigned int i = 0; i < vecEnv.size(); i++)
@@ -247,6 +255,7 @@ void Response::Error_BODY_GEN() {
 
 
 Response::Response(ServerBlock &cur_server, req &request){
+    std::cout << "Response constructor called" << std::endl;
     this->uri = request.uri;
     this->Header = request.Header;
     this->status_code = request.status_code;

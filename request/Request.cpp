@@ -6,7 +6,7 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/30 01:42:40 by omi               #+#    #+#             */
-/*   Updated: 2023/09/26 03:57:18 by OMI              ###   ########.fr       */
+/*   Updated: 2023/09/26 05:45:03 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -181,10 +181,10 @@ void req::fillMap(std::string str, ServerBlock &cur_server, ClientBlock &client)
         }
     // std::cout << "body : " << this->body;
     // std::cout << this->body << std::endl;
-    // std::map<std::string, std::string>::iterator it;
-    // for (it = this->Header.begin(); it != this->Header.end(); ++it) {
-    //     std::cout << "Key: " << it->first << " | Value: " << it->second << std::endl;
-    // }
+    std::map<std::string, std::string>::iterator it;
+    for (it = this->Header.begin(); it != this->Header.end(); ++it) {
+        std::cout << "Key: " << it->first << " | Value: " << it->second << std::endl;
+    }
     // exit(10);
 
     //1st : create the file to store the body 
@@ -192,7 +192,9 @@ void req::fillMap(std::string str, ServerBlock &cur_server, ClientBlock &client)
     //3rd : 
   
     // std::ifstream file;
-    
+    std::cout << this->method << std::endl;
+    std::cout << this->uri << std::endl;
+   std::cout << "-------------request completed-----------" << std::endl;
         // if (this->body.size() > (long unsigned int)atoi(this->Header["Content-Length"].c_str()))
         //     this->body = this->body.substr(0, atoi(this->Header["Content-Length"].c_str()));
     // std::cout << "SIZE AFTER : " << this->body.size() << std::endl;
@@ -209,7 +211,7 @@ void req::fillMap(std::string str, ServerBlock &cur_server, ClientBlock &client)
 // }
 
 void req::contentCheck(ServerBlock &cur_server){
-    // std::cout << "---------------content_check----------------" << std::endl;
+    std::cout << "---------------content_check----------------" << std::endl;
     (void)cur_server;
     std::map<std::string, std::string>::iterator it;
     // std::cout << "uri length : " <<this->uri.length() << std::endl;
@@ -241,6 +243,9 @@ void req::contentCheck(ServerBlock &cur_server){
     //     std::cout << "POSTING" << std::endl;
     // else if(method == "DELETE")
     //     std::cout << "DELETING" << std::endl;
+   std::cout << "-------------centent check completed-----------" << std::endl;
+   this->flag = DONE;
+
 }
 
 

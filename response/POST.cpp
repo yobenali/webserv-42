@@ -6,7 +6,7 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/21 22:20:15 by OMI               #+#    #+#             */
-/*   Updated: 2023/09/26 04:15:34 by OMI              ###   ########.fr       */
+/*   Updated: 2023/09/26 05:51:39 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -110,6 +110,7 @@ void Response::POST(ServerBlock &cur_server, req &request){
         this->status_code = "405 Method Not Allowed\r\n";
         response_generator();
     }
+    
     else if (this->uri.find(".php") != std::string::npos){
         initEnv(cur_server, request);
     }
@@ -125,5 +126,6 @@ void Response::POST(ServerBlock &cur_server, req &request){
         this->status_code = "201 Created\r\n";
         response_generator();
     }
+    std::cout << "YOUR URI : " << this->uri << std::endl;
     (void) request;
 }
