@@ -1,0 +1,77 @@
+Binding socket to local address...
+Listening...
+Setting socket...
+Socket created successfully
+Waiting for connection...
+---------------request_line----------------
+-------------request completed-----------
+---------------content_check----------------
+-------------centent check completed-----------
+Response constructor called
+------uri_fix-------
+/vids << uri
+/vids << uri
+this is ------------->/home/omi/Desktop/webserv//vids
+---------------request_line----------------
+-------------request completed-----------
+---------------content_check----------------
+-------------centent check completed-----------
+Response constructor called
+------uri_fix-------
+/vids/ << uri
+/ << uri
+this is ------------->/home/omi/Desktop/webserv/vids//
+FIX LOCATION
+redirect_path : /home/omi/Desktop/webserv/
+-------Response_string-------
+HTTP/1.1 302 Moved Temporarely
+location: /home/omi/Desktop/webserv//
+
+
+
+-----------
+---------------request_line----------------
+-------------request completed-----------
+---------------content_check----------------
+-------------centent check completed-----------
+Response constructor called
+------uri_fix-------
+/home/omi/Desktop/webserv// << uri
+home/omi/Desktop/webserv// << uri
+this is ------------->/home/omi/Desktop/webserv/home/omi/Desktop/webserv//
+---------------request_line----------------
+-------------request completed-----------
+---------------content_check----------------
+-------------centent check completed-----------
+Response constructor called
+------uri_fix-------
+/vids << uri
+/vids << uri
+this is ------------->/home/omi/Desktop/webserv//vids
+---------------request_line----------------
+-------------request completed-----------
+---------------content_check----------------
+-------------centent check completed-----------
+Response constructor called
+------uri_fix-------
+/vids/ << uri
+/ << uri
+this is ------------->/home/omi/Desktop/webserv/vids//
+FIX LOCATION
+redirect_path : /home/omi/Desktop/webserv/
+-------Response_string-------
+HTTP/1.1 302 Moved Temporarely
+location: /home/omi/Desktop/webserv//
+
+
+
+-----------
+---------------request_line----------------
+-------------request completed-----------
+---------------content_check----------------
+-------------centent check completed-----------
+Response constructor called
+------uri_fix-------
+/home/omi/Desktop/webserv// << uri
+home/omi/Desktop/webserv// << uri
+this is ------------->/home/omi/Desktop/webserv/home/omi/Desktop/webserv//

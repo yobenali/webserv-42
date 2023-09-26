@@ -6,7 +6,7 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/10 04:45:48 by omi               #+#    #+#             */
-/*   Updated: 2023/09/26 07:08:56 by OMI              ###   ########.fr       */
+/*   Updated: 2023/09/26 09:27:13 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -273,7 +273,7 @@ Response::Response(ServerBlock &cur_server, req &request){
 }
 
 void Response::uri_fix(std::string &uri, ServerBlock &cur_server){
-    // std::cout << "------uri_fix-------" << std::endl; 
+    std::cout << "------uri_fix-------" << std::endl; 
     // if (uri[0] == '/')
     //     uri->erase(0, 1);
     // if (uri[uri.length() - 1] == '/')
@@ -283,14 +283,20 @@ void Response::uri_fix(std::string &uri, ServerBlock &cur_server){
     // (void)cur_server;
     // std::cout << this->index << " << index\n"; 
     this->fixed_uri = "";
+    std::cout << this->uri << " << uri\n";
+    std::cout << cur_server.locations[this->index].root << " << root\n";
     // std::cout << " uri pre : " << this->uri << std::endl;
-    this->uri.erase(0, this->location.length());
+    // this->uri.erase(0,1);
+    std::cout << this->uri << " << uri\n";
+    // this->uri.erase(this->location.length(), 1);
+
     // std::cout << "prefixed uri : " << this->uri << std::endl;
     // std::cout << "location : " << cur_server.locations[this->index].root << std::endl;
     // std::cout << cur_server.locations[this->index].root + 'v' << " << HERE " << std::endl;
     this->cgi_uri = cur_server.locations[this->index].root;
-    this->fixed_uri += cur_server.locations[this->index].root + '/' + this->uri; 
-    // std::cout << "fixed_uri --------: " << cur_server.locations[this-].path << std::endl;
+    this->fixed_uri += cur_server.locations[this->index].root + this->uri; 
+    this->fixed_uri.erase(this->fixed_uri.length(), 1);
+    std::cout << "fixed_uri --------: " << this->fixed_uri << std::endl;
 
 }
 
@@ -416,7 +422,7 @@ std::string Response::check_type(std::string path){
     else if (S_ISREG(state.st_mode))
         return ("File");
     else
-        return ("Unknown");
+        return ("Not Found");
 }
 
 void Response::loc_match(std::string uri, ServerBlock &cur_server) {
@@ -509,6 +515,13 @@ void Response::response_generator(){
         this->redirect = "location: " + this->uri + "/\r\n";
         // std::cout << this->redirect << "<<<<<<<<<" << std::endl;
         this->response_string += this->redirect + "\r\n\r\n";
+    }
+    else if (this->status_code == "302 Moved Temporarely\r\n"){
+        this->response_string = "";
+        this->response_string += "HTTP/1.1 302 Moved Temporarely\r\n";
+        // this->redirect = "location: " + this->uri + "/\r\n";
+        this->response_string += this->redirect + "\r\n\r\n";
+        std::cout << "-------Response_string-------\n" << this->response_string << std::endl;
     }
     else if (this->status_code == "201 Created\r\n"){
         this->response_string = "";

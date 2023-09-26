@@ -1,0 +1,148 @@
+Binding socket to local address...
+Listening...
+Setting socket...
+Socket created successfully
+Waiting for connection...
+---------------request_line----------------
+-------------request completed-----------
+---------------content_check----------------
+-------------centent check completed-----------
+Response constructor called
+------uri_fix-------
+/ << uri
+/home/omi/Desktop/webserv << root
+/ << uri
+fixed_uri --------: /home/omi/Desktop/webserv/
+-----Directory--------
+---------------request_line----------------
+-------------request completed-----------
+---------------content_check----------------
+-------------centent check completed-----------
+Response constructor called
+------uri_fix-------
+/vids << uri
+/home/omi/Desktop/webserv << root
+/vids << uri
+fixed_uri --------: /home/omi/Desktop/webserv/vids
+-----Directory--------
+---------------request_line----------------
+-------------request completed-----------
+---------------content_check----------------
+-------------centent check completed-----------
+Response constructor called
+------uri_fix-------
+/vids/ << uri
+/home/omi/Desktop/webserv/vids << root
+/vids/ << uri
+fixed_uri --------: /home/omi/Desktop/webserv/vids/vids/
+you got here at some point
+FIX LOCATION
+redirect_path : /
+-------Response_string-------
+HTTP/1.1 302 Moved Temporarely
+location: /
+
+
+
+------REDIR-----
+location: /
+
+---------------request_line----------------
+-------------request completed-----------
+---------------content_check----------------
+-------------centent check completed-----------
+Response constructor called
+------uri_fix-------
+/ << uri
+/home/omi/Desktop/webserv << root
+/ << uri
+fixed_uri --------: /home/omi/Desktop/webserv/
+-----Directory--------
+---------------request_line----------------
+-------------request completed-----------
+---------------content_check----------------
+-------------centent check completed-----------
+Response constructor called
+------uri_fix-------
+/ << uri
+/home/omi/Desktop/webserv << root
+/ << uri
+fixed_uri --------: /home/omi/Desktop/webserv/
+-----Directory--------
+---------------request_line----------------
+-------------request completed-----------
+---------------content_check----------------
+-------------centent check completed-----------
+Response constructor called
+------uri_fix-------
+/ << uri
+/home/omi/Desktop/webserv << root
+/ << uri
+fixed_uri --------: /home/omi/Desktop/webserv/
+-----Directory--------
+---------------request_line----------------
+-------------request completed-----------
+---------------content_check----------------
+-------------centent check completed-----------
+Response constructor called
+------uri_fix-------
+/vids/ << uri
+/home/omi/Desktop/webserv/vids << root
+/vids/ << uri
+fixed_uri --------: /home/omi/Desktop/webserv/vids/vids/
+you got here at some point
+FIX LOCATION
+redirect_path : /
+-------Response_string-------
+HTTP/1.1 302 Moved Temporarely
+location: /
+
+
+
+------REDIR-----
+location: /
+
+---------------request_line----------------
+-------------request completed-----------
+---------------content_check----------------
+-------------centent check completed-----------
+Response constructor called
+------uri_fix-------
+/ << uri
+/home/omi/Desktop/webserv << root
+/ << uri
+fixed_uri --------: /home/omi/Desktop/webserv/
+-----Directory--------
+---------------request_line----------------
+-------------request completed-----------
+---------------content_check----------------
+-------------centent check completed-----------
+Response constructor called
+------uri_fix-------
+/images << uri
+/home/omi/Desktop/webserv << root
+/images << uri
+fixed_uri --------: /home/omi/Desktop/webserv/images
+-----Directory--------
+---------------request_line----------------
+-------------request completed-----------
+---------------content_check----------------
+-------------centent check completed-----------
+Response constructor called
+------uri_fix-------
+/images/ << uri
+/home/omi/Desktop/webserv/images << root
+/images/ << uri
+fixed_uri --------: /home/omi/Desktop/webserv/images/images/
+you got here at some point
+FIX LOCATION
+redirect_path : http://www.google.com
+-------Response_string-------
+HTTP/1.1 302 Moved Temporarely
+location: http://www.google.com
+
+
+
+------REDIR-----
+location: http://www.google.com
+
