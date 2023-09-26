@@ -6,7 +6,7 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/10 04:45:48 by omi               #+#    #+#             */
-/*   Updated: 2023/09/26 09:59:50 by OMI              ###   ########.fr       */
+/*   Updated: 2023/09/26 10:34:55 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -506,8 +506,15 @@ void Response::response_generator(){
     // this->status_code = "505 HTTP Version Not Supported\r\n";
     // std::cout << "status code : " << this->status_code << std::endl;
     Error_BODY_GEN();
-    content_typeFetch();
     // this->status_code = "200 OK\r\n";
+    if (this->status_code == "204 No Content\r\n"){
+        this->response_string = "";
+        this->response_string += "HTTP/1.1 204 No Content\r\n";
+        this->response_string += "Content-Type: " + this->content_type + "\r\n";
+        this->response_string += "Content-length : " + this->content_length + "\r\n\r\n";
+        this->response_string += this->file + "\r\n\r\n";
+        // std::cout << "--------response_string : ---------\n" << this->response_string << std::endl;
+    }
     if (this->status_code == "301 Moved Permanently\r\n")
     {
         this->response_string = "";
@@ -546,6 +553,7 @@ void Response::response_generator(){
         
         }// std::cout << this->status_code << std::endl;
     else  {
+        content_typeFetch();
         this->response_string = "";
         // this->http_version = "HTTP/1.1";
         this->response_string += "HTTP/1.1";
