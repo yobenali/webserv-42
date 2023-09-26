@@ -378,9 +378,10 @@ void    ServerBlock::Location_parsing(std::vector<std::string> &tmpS, ServerBloc
 			std::string ret = "return";
 			std::stringstream returnStream(*p_it);
 			word.clear();
-			returnStream >> ret >> index >> word >> str;
-			if (!word.empty() && word[0] != ';' && !returnStream && isPathValid(word.erase(word.size() - 1).c_str()))
-				cur_location.redirect_path = word;
+			str.clear();
+			returnStream >> ret >> index >> word;
+			if (!word.empty() && word[word.size() - 1] == ';' && word.size() > 1 && word.find_first_not_of(";") != std::string::npos)
+				cur_location.redirect_path = word.erase(word.size() - 1);
 			else {
 				std::cerr << "Invaide redirect" << std::endl;
 				std::exit(1);

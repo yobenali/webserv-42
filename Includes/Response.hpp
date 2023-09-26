@@ -30,6 +30,7 @@ class Response {
     std::string MIME_type;
     std::string MIME_type_init;
     std::string cgi_uri;
+    std::string Client_Name;
     int cgi_flag;
     std::map<std::string, std::string> _Header;
     Response(ServerBlock &cur_server, req &request);

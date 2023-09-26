@@ -153,13 +153,13 @@ void Multiplexing::Start(Servers &server)
 		if (re < 0)
 			continue ;
 		//create a for loop to go through fds and prints the file descriptors that are ready
-		std::cout << "client map size : " << clientMap.size() << std::endl;
-		std::cout << "re : " << re << std::endl;
-		for (size_t i = 0; i < nfds; i++)
-		{
-			if (fds[i].fd != -1)
-				std::cout << "this fd is ready : " << fds[i].fd << std::endl;
-		}
+		// std::cout << "client map size : " << clientMap.size() << std::endl;
+		// std::cout << "re : " << re << std::endl;
+		// for (size_t i = 0; i < nfds; i++)
+		// {
+		// 	if (fds[i].fd != -1)
+		// 		std::cout << "this fd is ready : " << fds[i].fd << std::endl;
+		// }
 		for (long unsigned int i = 0; i < nfds && re > 0; i++) {
 			if (fds[i].fd != -1 && fds[i].revents != 0){
 				// std::cout << "well we here, re : " << re << " " << fds[i].fd << std::endl;
@@ -171,7 +171,7 @@ void Multiplexing::Start(Servers &server)
 						ClientBlock client;
 						client.socket = accept(fds[i].fd, (struct sockaddr *) &(client.addr), &(client.addr_len));
 						clientMap[client.socket] = client;
-						std::cout << "something " << client.socket << " " << errno << std::endl;
+						// std::cout << "something " << client.socket << " " << errno << std::endl;
 						AddSocket(client.socket);
 						// std::cout << "new request " << std::endl;
 						SetEvents(client.socket, POLLIN);
@@ -179,7 +179,7 @@ void Multiplexing::Start(Servers &server)
 					}
 					else {
 						// std::cout << "POLLIN" << std::endl;
-						std::cout << "new request " << fds[i].fd << std::endl;
+						// std::cout << "new request " << fds[i].fd << std::endl;
 						//mehdi aji
 						// char *buffer = new char[10000];
 						// std::string buffer = buffer_append(clientMap[fds[i].fd]);
@@ -223,7 +223,7 @@ void Multiplexing::Start(Servers &server)
 				}
 				else if (fds[i].revents & POLLOUT)
 				{	//NOPE , cant hear
-					std::cout << "response" << std::endl;
+					// std::cout << "response" << std::endl;
 
 					// char *res = "HTTP/1.1 200 OK \r\n\r\n"; 
 					// std::cout << send(clientMap[fds[i].fd].socket, clientMap[fds[i].fd].response.response_string.c_str(), clientMap[fds[i].fd].response.response_string.size(), 0) << std::endl;

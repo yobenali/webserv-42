@@ -6,7 +6,7 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/10 04:45:48 by omi               #+#    #+#             */
-/*   Updated: 2023/09/26 01:43:21 by OMI              ###   ########.fr       */
+/*   Updated: 2023/09/26 04:17:02 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -204,7 +204,7 @@ void Response::Error_BODY_GEN() {
     // Populate the map with status codes and their corresponding error file paths
     errorFiles["400 Bad Request\r\n"] = "errors/400.html";
     errorFiles["204 No Content\r\n"] = "errors/204.html";
-    errorFiles["201 Created"] = "errors/201.html";
+    errorFiles["201 Created\r\n"] = "errors/201.html";
     errorFiles["404 Not Found\r\n"] = "errors/404.html";
     errorFiles["405 Method Not Allowed\r\n"] = "errors/405.html";
     errorFiles["413 Request Entity Too Large\r\n"] = "errors/413.html";
@@ -255,6 +255,7 @@ Response::Response(ServerBlock &cur_server, req &request){
     this->method = request.method;
     this->body = request.body;
     this->_Header = request.Header;
+    this->Client_Name = request.Client_Name;
     init(cur_server, request);
     // std::cout << this->uri << std::endl;
     // uri_fix(this->uri);
@@ -500,11 +501,11 @@ void Response::response_generator(){
         // std::cout << this->redirect << "<<<<<<<<<" << std::endl;
         this->response_string += this->redirect + "\r\n\r\n";
     }
-    else if (this->status_code == "201 Created"){
+    else if (this->status_code == "201 Created\r\n"){
         this->response_string = "";
         this->response_string += "HTTP/1.1 201 Created\r\n";
         this->response_string += "Content-Type: " + this->content_type + "\r\n";
-        this->response_string += "Content-length : " + this->content_length + "\r\n\r\n";
+        this->response_string += "Content-length: " + this->content_length + "\r\n\r\n";
         this->response_string += this->file + "\r\n\r\n";
         // std::cout << "--------response_string : ---------\n" << this->response_string << std::endl;
         
@@ -518,7 +519,7 @@ void Response::response_generator(){
         this->response_string += "Content-Type: " + this->content_type + "\r\n";
         this->response_string += "Content-length : " + this->content_length + "\r\n\r\n";
         this->response_string += this->file + "\r\n\r\n";
-        // std::cout << "--------response_string : ---------\n" << this->response_string << std::endl;
+        std::cout << "--------response_string : ---------\n" << this->response_string << std::endl;
         
         }// std::cout << this->status_code << std::endl;
     else  {

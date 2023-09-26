@@ -6,28 +6,24 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/21 20:56:03 by OMI               #+#    #+#             */
-/*   Updated: 2023/09/25 23:03:36 by OMI              ###   ########.fr       */
+/*   Updated: 2023/09/26 04:19:11 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../Includes/Response.hpp"
 
 int Response::check_Method(ServerBlock &cur_server, req &req){
+    (void) req;
     if (cur_server.locations[this->index].methods.size() == 0)
-        printf("-----------no methods-------------\n");
+        return 1;
     else if (cur_server.locations[this->index].methods.size() > 0){
         for (size_t i = 0; i < cur_server.locations[this->index].methods.size(); i++){
             if (cur_server.locations[this->index].methods[i] == req.method){
-                printf("-----------method found-------------\n");
+                return 1;
             }
         }
-        this->status_code = "405 Method Not Allowed\r\n";
-        // Error_BODY_GEN();
-        response_generator();
-        return 0;
     }
-    (void) req;
-    return 1;
+    return 0;
 }
 
 
@@ -45,8 +41,8 @@ void Response::GET(ServerBlock &cur_server, req &request){
     std::string tmp;
     loc_match(this->uri, cur_server);
     if (!check_Method(cur_server, request)){
-        std::cout << "you got here" << std::endl;
-        return ;
+        this->status_code = "405 Method Not Allowed\r\n";
+        response_generator();
     }
     else {
     // std::cout << "location : " << this->location << std::endl;

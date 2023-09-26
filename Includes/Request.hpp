@@ -32,7 +32,7 @@ class req {
         void parse_uri();
         void contentCheck(ServerBlock &cur_server);
 		void buffer_append(ClientBlock &client, ServerBlock &cur_server);
-
+        std::string _NameGEN();
         // void GET(ServerBlock &cur_server);
         // std::string check_type();
         // std::string file_handler(std::string path);
@@ -54,6 +54,7 @@ class req {
         std::string fragment;
         std::string file_content;
         std::string req_line;
+        std::string Client_Name;
 };
 
 #endif

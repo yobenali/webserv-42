@@ -6,7 +6,7 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/08/30 01:42:40 by omi               #+#    #+#             */
-/*   Updated: 2023/09/26 01:14:06 by OMI              ###   ########.fr       */
+/*   Updated: 2023/09/26 03:57:18 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,15 @@ int g_timeout = 0;
 req::req(){
     this->flag = 0;
     this->temp_lenght = 0;
+    this->Client_Name = "./Temp/Client_" + _NameGEN();
     // std::cout << "request constructor called" << std::endl;
+}
+std::string req::_NameGEN(){
+    std::string name;
+    std::string charset = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+    for (int i = 0; i < 3; i++)
+        name += charset[rand() % charset.length()];
+    return (name);
 }
 // req::req(ServerBlock &cur_server, ClientBlock &client){ 
 //     std::cout << "----------" << std::endl;
@@ -68,8 +76,8 @@ void req::buffer_append(ClientBlock &client, ServerBlock &cur_server)
         // file.write(buf, re);
 		//handle the buffer for the body as a char * 
 		//reading and appending should be seperate
-		if (this->buffers.find("\r\n\r\n") != std::string::npos){
-            std::ofstream file("1st part");
+		if (this->buffers.find("\r\n\r\n") != std::string::npos && this->flag == 0){
+            std::ofstream file(this->Client_Name.c_str(), std::ios::trunc);
             // std::cout << "You're have finished reading the header" << std::endl;
             this->body = this->buffers.substr(this->buffers.find("\r\n\r\n") + 4, this->buffers.length() - this->buffers.find("\r\n\r\n") - 4);
             // std::cout << "the number of bytes you've read from the body : " << this->body.length()  << "------" << std::endl;
@@ -89,17 +97,20 @@ void req::buffer_append(ClientBlock &client, ServerBlock &cur_server)
             else
                 this->flag = DONE;
 
+            // std::cout << "flag : " << this->flag << std::endl;
+            // std::cout << "Content-Length : " << this->Header["Content-Length"] << std::endl;
             // return "";
 		}
-        else if (flag == BODY_READ)
+        else if (this->flag == BODY_READ)
         {    
             // std::ifstream tempfile("1st part");
             // std::streampos size = tempfile.tellg();
             
-            std::string _leftovers;
+            // std::string _leftovers;
             // std::cout << "SIZE BEFORE : " << this->body.size() << std::endl;
             // std::cout << "Content-Length : " << this->Header["Content-Length"] << std::endl;
-            std::ofstream file("1st part", std::ios::app);
+            std::ofstream file(this->Client_Name.c_str(), std::ios::app);
+            // std::cout << "before we are here" << std::endl;
             
             if (this->temp_lenght < (long unsigned int)atoi(this->Header["Content-Length"].c_str())){
                 // int re;
@@ -115,8 +126,10 @@ void req::buffer_append(ClientBlock &client, ServerBlock &cur_server)
                 // file.write(buf, re);
                 // buf[re] = '\0';
                 
-                _leftovers.append(buf,re);      
+                // _leftovers.append(buf,re);      
+                // std::cout << "we are here" << std::endl;
                 file.write(buf, re);
+                this->temp_lenght += re;
                 
                 // this->body += _leftovers;
             }
@@ -132,7 +145,7 @@ void req::buffer_append(ClientBlock &client, ServerBlock &cur_server)
 }
 
 void req::request_line(std::string str, ServerBlock &cur_server, ClientBlock &client){
-    // std::cout << "---------------request_line----------------" << std::endl;
+    std::cout << "---------------request_line----------------" << std::endl;
     std::string line;
     std::istringstream iss(str);
     std::getline(iss, line);
