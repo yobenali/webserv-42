@@ -6,7 +6,7 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/21 22:20:15 by OMI               #+#    #+#             */
-/*   Updated: 2023/09/26 05:51:39 by OMI              ###   ########.fr       */
+/*   Updated: 2023/09/26 10:17:24 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,6 @@ void Response::File_append(){
     this->UP_path += name;
     this->UP_path += this->content_type;
     // std::cout << "content type" << this->content_type << std::endl;
-    // std::cout << "UP_path : " << this->UP_path << std::endl;
     std::ifstream file(this->Client_Name.c_str());
 
     file.seekg(0, std::ios::end);
@@ -117,7 +116,6 @@ void Response::POST(ServerBlock &cur_server, req &request){
     else {
         std::cout << "YOU HAVE A FILE TO WORK WITH" << std::endl;
         reverse_MIME_lookup();
-        this->content_type = this->MIME_type;
         std::cout << "YOUR FILE TYPE : " << this->content_type << std::endl;
         selectUP_location(cur_server);
         std::cout << "YOUR UP_path : " << this->UP_path << std::endl;

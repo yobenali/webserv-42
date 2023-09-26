@@ -6,7 +6,7 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/21 20:56:03 by OMI               #+#    #+#             */
-/*   Updated: 2023/09/26 09:26:14 by OMI              ###   ########.fr       */
+/*   Updated: 2023/09/26 10:05:26 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,7 @@ int Response::loc_fix(ServerBlock &cur_server){
 
 void Response::GET(ServerBlock &cur_server, req &request){
 
-    std::string tmp;
+    std::string tmp = this->uri;
     loc_match(this->uri, cur_server);
     uri_fix(this->location, cur_server);
     // std::cout << "this is ------------->" << this->fixed_uri << std::endl;
@@ -69,6 +69,7 @@ void Response::GET(ServerBlock &cur_server, req &request){
 
         if (tmp.find(".php") != std::string::npos){
             initEnv(cur_server, request);
+            std::cout << "PHP" << std::endl;
             // return ;
         }
         

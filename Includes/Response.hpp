@@ -29,6 +29,7 @@ class Response {
     std::string redirect;
     std::string MIME_type;
     std::string MIME_type_init;
+    std::string cgi_fixed_uri;
     std::string cgi_uri;
     std::string Client_Name;
     int cgi_flag;

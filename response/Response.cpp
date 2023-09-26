@@ -6,7 +6,7 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/10 04:45:48 by omi               #+#    #+#             */
-/*   Updated: 2023/09/26 09:27:13 by OMI              ###   ########.fr       */
+/*   Updated: 2023/09/26 09:59:50 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -165,13 +165,13 @@ void Response::initEnv(ServerBlock &cur_server, req &request)
     // }
 
     vecEnv.push_back(std::string("SCRIPT_NAME=") + cur_server.locations[this->index].cgi_path);
-    vecEnv.push_back(std::string("PATH_TRANSLATED=") + "/home/omi/Desktop/webserv/" + this->cgi_uri + request.uri);
+    vecEnv.push_back(std::string("PATH_TRANSLATED=") + this->cgi_uri + request.uri);
     if (request.method == "POST")
     if (request.Header.find("Content-Type") != request.Header.end())
         vecEnv.push_back(std::string("CONTENT-TYPE=") + request.Header["Content-Type"]);
     if (request.Header.find("Content-lenght") != request.Header.end())
         vecEnv.push_back(std::string("CONTENT_LENGTH=") + request.Header["Content-Length"]);   
-    vecEnv.push_back(std::string("PATH_INFO=") + "/home/omi/Desktop/webserv/" + this->cgi_uri + request.uri);
+    vecEnv.push_back(std::string("PATH_INFO=") + this->cgi_uri + request.uri);
     vecEnv.push_back(std::string("REDIRECT_STATUS=200"));
     vecEnv.push_back(std::string("REQUEST_METHOD=") + request.method);
     vecEnv.push_back(std::string("QUERY_STRING=") + request.query);
@@ -294,6 +294,7 @@ void Response::uri_fix(std::string &uri, ServerBlock &cur_server){
     // std::cout << "location : " << cur_server.locations[this->index].root << std::endl;
     // std::cout << cur_server.locations[this->index].root + 'v' << " << HERE " << std::endl;
     this->cgi_uri = cur_server.locations[this->index].root;
+    this->cgi_fixed_uri = cur_server.locations[this->index].root + '/' + this->uri;
     this->fixed_uri += cur_server.locations[this->index].root + this->uri; 
     this->fixed_uri.erase(this->fixed_uri.length(), 1);
     std::cout << "fixed_uri --------: " << this->fixed_uri << std::endl;
