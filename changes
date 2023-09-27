@@ -1,0 +1,184 @@
+diff --git a/Includes/Response.hpp b/Includes/Response.hpp
+index 6b8ecb5..a9fa8e8 100644
+--- a/Includes/Response.hpp
++++ b/Includes/Response.hpp
+@@ -42,13 +42,14 @@ class Response {
+     void response_generator();
+     void content_typeFetch();
+     //GET methods
++    int loc_fix(ServerBlock &cur_server);
++    int check_Method(ServerBlock &cur_server, req &request);
+     void GET(ServerBlock &cur_server, req &request);
+     void loc_match(std::string uri, ServerBlock &cur_server);
+     void uri_fix(std::string &uri, ServerBlock &cur_server);
+     void file_handler(std::string path, ServerBlock &cur_server);
+     void dir_handler(std::string uri, ServerBlock &cur_server);
+     void set_autoindex(std::string uri);
+-    int check_Method(ServerBlock &cur_server, req &request);
+     //POST methods
+     void POST(ServerBlock &cur_server, req &request);
+     void selectUP_location(ServerBlock &cur_server);
+diff --git a/Webserv b/Webserv
+index 6a6137a..e3764c2 100755
+Binary files a/Webserv and b/Webserv differ
+diff --git a/config/websrv.conf b/config/websrv.conf
+index ee92d3e..8e6d338 100755
+--- a/config/websrv.conf
++++ b/config/websrv.conf
+@@ -55,7 +55,7 @@ server {
+         cgi_exec .php;
+         cgi_path /home/omi/Desktop/webserv/bin/php-cgi;
+         upload /home/omi/Desktop/webserv/upload;
+-        return 301 http://www.google.com;
++        # return 301 http://www.google.com;
+     }
+     
+     location /vids {
+@@ -67,6 +67,7 @@ server {
+         upload /home/omi/Desktop/webserv/upload;
+         cgi_exec .php;
+         cgi_path /home/omi/Desktop/webserv/bin/php-cgi;
++        # return 301 /home/omi/Desktop/webserv;
+     }
+     location /errors {
+         index index.html;
+diff --git a/request/Request.cpp b/request/Request.cpp
+index 411d8dd..5973014 100644
+--- a/request/Request.cpp
++++ b/request/Request.cpp
+@@ -6,7 +6,7 @@
+ /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
+ /*                                                +#+#+#+#+#+   +#+           */
+ /*   Created: 2023/08/30 01:42:40 by omi               #+#    #+#             */
+-/*   Updated: 2023/09/26 05:45:03 by OMI              ###   ########.fr       */
++/*   Updated: 2023/09/26 07:33:02 by OMI              ###   ########.fr       */
+ /*                                                                            */
+ /* ************************************************************************** */
+ 
+@@ -181,10 +181,10 @@ void req::fillMap(std::string str, ServerBlock &cur_server, ClientBlock &client)
+         }
+     // std::cout << "body : " << this->body;
+     // std::cout << this->body << std::endl;
+-    std::map<std::string, std::string>::iterator it;
+-    for (it = this->Header.begin(); it != this->Header.end(); ++it) {
+-        std::cout << "Key: " << it->first << " | Value: " << it->second << std::endl;
+-    }
++    // std::map<std::string, std::string>::iterator it;
++    // for (it = this->Header.begin(); it != this->Header.end(); ++it) {
++    //     std::cout << "Key: " << it->first << " | Value: " << it->second << std::endl;
++    // }
+     // exit(10);
+ 
+     //1st : create the file to store the body 
+@@ -192,8 +192,8 @@ void req::fillMap(std::string str, ServerBlock &cur_server, ClientBlock &client)
+     //3rd : 
+   
+     // std::ifstream file;
+-    std::cout << this->method << std::endl;
+-    std::cout << this->uri << std::endl;
++    // std::cout << this->method << std::endl;
++    // std::cout << this->uri << std::endl;
+    std::cout << "-------------request completed-----------" << std::endl;
+         // if (this->body.size() > (long unsigned int)atoi(this->Header["Content-Length"].c_str()))
+         //     this->body = this->body.substr(0, atoi(this->Header["Content-Length"].c_str()));
+diff --git a/response/GET.cpp b/response/GET.cpp
+index b71779b..cf5e756 100644
+--- a/response/GET.cpp
++++ b/response/GET.cpp
+@@ -6,7 +6,7 @@
+ /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
+ /*                                                +#+#+#+#+#+   +#+           */
+ /*   Created: 2023/09/21 20:56:03 by OMI               #+#    #+#             */
+-/*   Updated: 2023/09/26 04:19:11 by OMI              ###   ########.fr       */
++/*   Updated: 2023/09/26 08:17:26 by OMI              ###   ########.fr       */
+ /*                                                                            */
+ /* ************************************************************************** */
+ 
+@@ -26,7 +26,22 @@ int Response::check_Method(ServerBlock &cur_server, req &req){
+     return 0;
+ }
+ 
+-
++int Response::loc_fix(ServerBlock &cur_server){
++    std::cout << "FIX LOCATION" << std::endl;
++    std::string tmp;
++    tmp = cur_server.locations[this->index].redirect_path;
++    std::cout << "redirect_path : " << tmp << std::endl;  
++    if (!tmp.empty()){
++        this->status_code = "302 Moved Temporarely\r\n";
++        this->redirect = "location: " + tmp + "\r\n";
++        // response_generator();
++        std::cout << "-----------" << this->Header["Location"] << std::endl;
++        return 1;
++    }
++    else
++        return 0;
++         
++}
+ 
+ void Response::GET(ServerBlock &cur_server, req &request){
+     // if (this->status_code == "405 Method Not Allowed\r\n"){
+diff --git a/response/Response.cpp b/response/Response.cpp
+index 5c2c310..c5fdedf 100644
+--- a/response/Response.cpp
++++ b/response/Response.cpp
+@@ -6,7 +6,7 @@
+ /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
+ /*                                                +#+#+#+#+#+   +#+           */
+ /*   Created: 2023/09/10 04:45:48 by omi               #+#    #+#             */
+-/*   Updated: 2023/09/26 07:08:56 by OMI              ###   ########.fr       */
++/*   Updated: 2023/09/26 08:02:34 by OMI              ###   ########.fr       */
+ /*                                                                            */
+ /* ************************************************************************** */
+ 
+@@ -289,7 +289,7 @@ void Response::uri_fix(std::string &uri, ServerBlock &cur_server){
+     // std::cout << "location : " << cur_server.locations[this->index].root << std::endl;
+     // std::cout << cur_server.locations[this->index].root + 'v' << " << HERE " << std::endl;
+     this->cgi_uri = cur_server.locations[this->index].root;
+-    this->fixed_uri += cur_server.locations[this->index].root + '/' + this->uri; 
++    this->fixed_uri += cur_server.locations[this->index].root + '/' +  this->uri; 
+     // std::cout << "fixed_uri --------: " << cur_server.locations[this-].path << std::endl;
+ 
+ }
+@@ -402,7 +402,7 @@ void Response::dir_handler(std::string uri, ServerBlock &cur_server){
+         //check if dir has index.html
+         // this->status_code = "200 OK"; // Check if index.html exists
+     else
+-        this->status_code = "404 Not Found\r\n\r\n";
++        this->status_code = "404 Not Found\r\n";
+ }
+ 
+ std::string Response::check_type(std::string path){
+@@ -506,7 +506,7 @@ void Response::response_generator(){
+         this->response_string = "";
+         // std::cout << "----------" << this->uri << std::endl;
+         this->response_string = "HTTP/1.1 301 Moved Permanently\r\n";
+-        this->redirect = "location: " + this->uri + "/\r\n";
++        this->redirect = "location: " + this->uri + "\r\n";
+         // std::cout << this->redirect << "<<<<<<<<<" << std::endl;
+         this->response_string += this->redirect + "\r\n\r\n";
+     }
+@@ -519,7 +519,13 @@ void Response::response_generator(){
+         // std::cout << "--------response_string : ---------\n" << this->response_string << std::endl;
+         
+     }
+-    
++    // else if (this->status_code == "302 Moved Temporarely\r\n"){
++    //     this->response_string = "";
++    //     this->response_string += "HTTP/1.1 302 Moved Temporarely\r\n";
++    //     this->response_string += this->redirect + "\r\n\r\n";
++    //     std::cout << "------------response-------\n" << this->response_string << std::endl;
++        
++    // }
+     else if (this->cgi_flag == 1){
+         std::cout << "CGI FLAG" << std::endl;
+ 
+@@ -528,7 +534,7 @@ void Response::response_generator(){
+         this->response_string += "Content-Type: " + this->content_type + "\r\n";
+         this->response_string += "Content-length : " + this->content_length + "\r\n\r\n";
+         this->response_string += this->file + "\r\n\r\n";
+-        std::cout << "--------response_string : ---------\n" << this->response_string << std::endl;
++        // std::cout << "--------response_string : ---------\n" << this->response_string << std::endl;
+         
+         }// std::cout << this->status_code << std::endl;
+     else  {
