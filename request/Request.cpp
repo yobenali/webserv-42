@@ -62,7 +62,7 @@ void req::buffer_append(ClientBlock &client, ServerBlock &cur_server)
 	char buf[102400];
 	int re;
 	
-	re = recv(client.socket, buf, 1024, 0);
+	re = recv(client.socket, buf, 10000, 0);
     // std:: cout << re << std::endl;
 		if (re <= 0){
             close (client.socket);
@@ -90,16 +90,19 @@ void req::buffer_append(ClientBlock &client, ServerBlock &cur_server)
 			request_line(this->buffers, cur_server, client);
             fillMap(this->buffers, cur_server, client);
             contentCheck(cur_server);
-            long unsigned int test = atoi(Header.find("Content-Length")->second.c_str());
-            std::cout << "TEST " << test << std::endl;
-            if (this->temp_lenght < test){
-                std::cout << "You are reading" << std::endl;
-                this->flag = BODY_READ;
+            if (Header.count("Content-Length")) {
+
+                long unsigned int test = atoi(Header.find("Content-Length")->second.c_str());
+                std::cout << "TEST " << test << std::endl;
+                if (this->temp_lenght < test) {
+                    std::cout << "You are reading" << std::endl;
+                    this->flag = BODY_READ;
+                }
             }
-            else{
+            else {
                 this->flag = DONE;
                 std::cout << "You are done reading" << std::endl;
-                }
+            }
 
 		}
         else if (this->flag == BODY_READ)
@@ -134,7 +137,7 @@ void req::buffer_append(ClientBlock &client, ServerBlock &cur_server)
             if (this->temp_lenght == (unsigned long)atoi(this->Header["Content-Length"].c_str())){
                 this->flag = DONE;                
             }
-        std::cout << "REQUEST : temp_lenght : " << this->temp_lenght << std::endl;
+        // std::cout << "REQUEST : temp_lenght : " << this->temp_lenght << std::endl;
         // fillMap(buffer, cur_server, client);
         // return "";
 

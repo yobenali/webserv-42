@@ -223,7 +223,6 @@ int CheckClientBodySize(std::string str, int &nb)
 		i++;	
 	}
 	nb = atoi(str.c_str());
-	std::cout << "HA NUMBER !!!!!!        " << nb << std::endl;
 	if (nb != 0)
 		return nb;
 	return 0;
@@ -315,7 +314,6 @@ void    ServerBlock::Location_parsing(std::vector<std::string> &tmpS, ServerBloc
 				std::cerr << "Invalide Root\n";
 				std::exit(1);
 			}
-			// std::cout << "root : " << cur_location.root << std::endl;
 		}
 		else if (p_it->find("cgi_exec") != std::string::npos){
 			std::string index = "cgi_exec";
@@ -391,7 +389,7 @@ void    ServerBlock::Location_parsing(std::vector<std::string> &tmpS, ServerBloc
 			}
 		}
 		else {
-			std::cout << "Invalide location block" << std::endl;
+			std::cerr << "Invalide location block" << std::endl;
 			exit(1);
 		}
 		p_it++;
@@ -406,11 +404,7 @@ void	Servers::Server_parsing(std::vector<std::string> &tmpV, Servers &server, Se
     std::vector<std::string>::iterator l_it = tmpV.end();
 	std::string str;
     std::string word;
-	// for(size_t i = 0; i < tmpV.size(); i++)
-	// {
-	// 	std::cout << tmpV[i] << std::endl;
-		
-	// }
+
 	cur_server.sockfd = -1;
 	while (p_it != l_it)
 	{
@@ -503,7 +497,6 @@ void	Servers::Server_parsing(std::vector<std::string> &tmpV, Servers &server, Se
     		LocationBlock cur_location;
             std::vector<std::string> tmpS;
             while ((*p_it).find("}") == std::string::npos){
-				// std::cout << "|" << *p_it << "|" << std::endl;
                 tmpS.push_back(*p_it);
                 p_it++;
             }
@@ -513,36 +506,20 @@ void	Servers::Server_parsing(std::vector<std::string> &tmpV, Servers &server, Se
 		else {
 			if (p_it->find("}") != std::string::npos);
 			else {
-				// std::cout << "shit" << *p_it << std::endl;
-
-				std::cout << "Invalide server block" << std::endl;
+				std::cerr << "Invalide server block" << std::endl;
 				exit(1);
 			}
 		}
 		p_it++;
 
     }
-	// std::cout << "shit >>>>>>>>>>>>>>>>>>>>>>>>>." << std::endl; 
-		cur_server.loc_size = cur_server.locations.size();
-		// std::cout << "loc_size : " << server.loc_size << std::endl;
+	cur_server.loc_size = cur_server.locations.size();
 	std::vector<ServerBlock> sl = server.server_list;
-	// std::cout << sl.size() << " <<< \n";
 	for (long unsigned int i = 0; i < sl.size(); i++)
 	{
-	// 	for (long unsigned int j = 0; j < sl[i].locations.size(); j++)
-	// 	{
-	// 		if ((sl[i].locations[j].index.empty() && !sl[i].locations[j].autoindex) || (!sl[i].locations[j].index.empty() && sl[i].locations[j].autoindex)){
-	// 			std::cout << "Invalide indexing" << std::endl;
-	// 			exit(1);
-	// 		}
-	// 	}
-		std::cout << "inedx value : >>>>>>>>> " << sl.size() << std::endl;
-		if (sl.size() > 2 && sl[i].listen_ports == cur_server.listen_ports && sl[i].host == cur_server.host){
-			if (sl[i].server_name == cur_server.server_name){
-				// std::cout << sl[i].server_name << " " << cur_server.server_name << std::endl;
-				std::cout << "Invalide conf file  <<" << std::endl;
-				exit(1);
-			}
+		if (sl[i].listen_ports == cur_server.listen_ports && sl[i].host == cur_server.host){
+			std::cerr << "Invalide conf file " << std::endl;
+			exit(1);
 		}
 	}
 	server.server_list.push_back(cur_server);

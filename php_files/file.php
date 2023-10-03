@@ -9,11 +9,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $avatar_error = $avatar['error'];
 
     $avatar_ext = explode('.', $avatar_name);
-    $avatar_actual_ext = strtolower(end($avatar_ext));
+    // $avatar_actual_ext = strtolower(end($avatar_ext));
 
     $allowed = array('jpg', 'jpeg', 'png');
 
-    if (in_array($avatar_actual_ext, $allowed)) {
+    if (in_array($allowed)) {
         if ($avatar_error === 0) {
             if ($avatar_size < 1000000) {
                 $avatar_name_new = uniqid('', true) . '.' . $avatar_actual_ext;
@@ -30,7 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 exit(1);
             }
         } else {
-            echo '<h1>Error</h1>';
+            echo '<h1>Error< /h1>';
             exit(1);
         }
     } else {

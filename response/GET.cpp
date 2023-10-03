@@ -47,7 +47,10 @@ int Response::loc_fix(ServerBlock &cur_server){
 
 
 int Response::size_check(ServerBlock &cur_server, req &request){
+
+    std::cout << "CLIENT BEFORE -------------> " << cur_server.locations[this->index].clientMsize << std::endl;
     cur_server.locations[this->index].clientMsize *= 1000000;
+    std::cout << "CLIENT -------------> " << cur_server.locations[this->index].clientMsize << std::endl;
     if (request.temp_lenght > cur_server.locations[this->index].clientMsize){
         std::cout << "---------------TA FIN GHADI A WLD L3BD!!---------------------" << std::endl;
         this->status_code = "413 Request Entity Too Large\r\n";

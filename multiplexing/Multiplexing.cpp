@@ -78,18 +78,18 @@ int Multiplexing::CreatSocket(const char* host, const char *port)
 	optval = 1;
     setsockopt(socket_listen, SOL_SOCKET, SO_REUSEPORT, &optval, sizeof(optval));
 	if (socket_listen < 0) {
-		std::cerr << "socket() failed. (" << errno << ")" << std::endl;
+		std::cerr << "socket() failed. " << std::endl;
 		exit(1);	std::cout << "| " << host << " " << port << std::endl;
 	}
  	std::cout << "Binding socket to local address...\n";
  	if (bind(socket_listen,bind_address->ai_addr, bind_address->ai_addrlen)) {
-		std::cerr << "bind() failed. (" << errno << ")" << std::endl;
+		std::cerr << "bind() failed. " << std::endl;
  		exit(1);
  	}
  	freeaddrinfo(bind_address);
 	std::cout << "Listening..." << std::endl;
  	if (listen(socket_listen, 10) < 0) {
- 		std::cerr << "listen() failed. (" << errno << ")" << std::endl;
+ 		std::cerr << "listen() failed. " << std::endl;
  		exit(1);
  	}
 	std::cout << "Setting socket..." << std::endl;
@@ -136,6 +136,7 @@ bool Multiplexing::CheckFds(int fd, Servers &server)
 // 	return (buffer);
 // //IT DOES (approx 200MB/sec) kinda yeah, btw u dropping lot of vocal frames
 // }
+
 void Multiplexing::Start(Servers &server)
 {
 	int re;
@@ -171,7 +172,6 @@ void Multiplexing::Start(Servers &server)
 						ClientBlock client;
 						client.socket = accept(fds[i].fd, (struct sockaddr *) &(client.addr), &(client.addr_len));
 						clientMap[client.socket] = client;
-						// std::cout << "something " << client.socket << " " << errno << std::endl;
 						AddSocket(client.socket);
 						// std::cout << "new request " << std::endl;
 						SetEvents(client.socket, POLLIN);
@@ -224,7 +224,7 @@ void Multiplexing::Start(Servers &server)
 				}
 				else if (fds[i].revents & POLLOUT)
 				{	//NOPE , cant hear
-					// std::cout << "response" << std::endl;
+					std::cout << "response" << std::endl;
 
 					// char *res = "HTTP/1.1 200 OK \r\n\r\n"; 
 					// std::cout << send(clientMap[fds[i].fd].socket, clientMap[fds[i].fd].response.response_string.c_str(), clientMap[fds[i].fd].response.response_string.size(), 0) << std::endl;
@@ -235,7 +235,7 @@ void Multiplexing::Start(Servers &server)
 					// send(client.socket, client.file.c_str(), client.body.size(), 0);
 					// SetEvents(client.socket, POLLIN);
 					if (close(fds[i].fd)) {
-						std::cerr << "close() failed. (" << errno << ")" << std::endl;
+						std::cerr << "close() failed. " << std::endl;
 						exit(1);
 					}
 					clientMap.erase(fds[i].fd);
