@@ -20,25 +20,18 @@ class ClientBlock;
 
 class req {
     public:
-        // std::istringstream *iss_ptr;
         req();
         void init(ServerBlock &cur_server, ClientBlock &client);
         ~req();
         std::map<std::string, std::string> Header;
         void status_error(std::string str);
-        void request_line(std::string line, ServerBlock &cur_server, ClientBlock &client);
+        void request_line(std::string line);
         void contentFill(std::string req_line, ServerBlock &cur_server);
-        void fillMap(std::string str, ServerBlock &cur_server, ClientBlock &client);
+        void fillMap(std::string str);
         void parse_uri();
         void contentCheck(ServerBlock &cur_server);
 		void buffer_append(ClientBlock &client, ServerBlock &cur_server);
         std::string _NameGEN();
-        // void GET(ServerBlock &cur_server);
-        // std::string check_type();
-        // std::string file_handler(std::string path);
-        // std::string dir_handler(std::string uri);
-        // void POST();
-        // void DELETE();
         int flag;
         unsigned long temp_lenght;
         std::string buffers;

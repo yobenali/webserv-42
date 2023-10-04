@@ -112,37 +112,11 @@ bool Multiplexing::CheckFds(int fd, Servers &server)
 	}
 	return (false);
 }
-// std::string Multiplexing::buffer_append(ClientBlock &client)
-// {
-// 	std::cout << "buffer append" << std::endl;
-// 	//YAha? btw i still havent fixed this issue, ram thing took my time 
-// 	std::string buffer;
-// 	char buf[102400];
-// 	int re;
-	
-// 	re = recv(client.socket, buf, 1024, 0);
-// 		if (re <= 0) //drop the client 
-// 			return "";
-// 		//So what should i do here?
-// 		if (strstr(buf, "\r\n\r\n") == NULL)
-// 			std::cout << "no carriage return" << std::endl;
-// 		buffer.append(buf,re);
-// 		//handle the buffer for the body as a char * 
-// 		//reading and appending should be seperate
-// 		if (buffer.find("\r\n\r\n") == std::string::npos){
-// 			return (buffer);
-// 			std::cout << "buffer : \n " << buffer << std::endl;
-// 		}
-// 	return (buffer);
-// //IT DOES (approx 200MB/sec) kinda yeah, btw u dropping lot of vocal frames
-// }
-
 void Multiplexing::Start(Servers &server)
 {
 	int re;
 	std::vector<ServerBlock> &ll = server.server_list;
 	for (long unsigned int x = 0; x < ll.size(); x++){
-        // std::cout << ll[x].host << " " << ll[x].port << std::endl;
 		ll[x].sockfd = CreatSocket(ll[x].host.c_str(), ll[x].port.c_str());
 	}
 	signal(SIGPIPE, SIG_IGN);
@@ -150,46 +124,21 @@ void Multiplexing::Start(Servers &server)
 	while (1)
 	{
 		re = poll(fds, nfds, 1000);
-		// std::cout << re << std::endl;
 		if (re < 0)
 			continue ;
-		//create a for loop to go through fds and prints the file descriptors that are ready
-		// std::cout << "client map size : " << clientMap.size() << std::endl;
-		// std::cout << "re : " << re << std::endl;
-		// for (size_t i = 0; i < nfds; i++)
-		// {
-		// 	if (fds[i].fd != -1)
-		// 		std::cout << "this fd is ready : " << fds[i].fd << std::endl;
-		// }
 		for (long unsigned int i = 0; i < nfds && re > 0; i++) {
 			if (fds[i].fd != -1 && fds[i].revents != 0){
-				// std::cout << "well we here, re : " << re << " " << fds[i].fd << std::endl;
 				if (fds[i].revents & POLLIN)
 				{
-					// std::cout << "POLLIN" << std::endl;
 					if (CheckFds(fds[i].fd, server))
 					{
 						ClientBlock client;
 						client.socket = accept(fds[i].fd, (struct sockaddr *) &(client.addr), &(client.addr_len));
 						clientMap[client.socket] = client;
 						AddSocket(client.socket);
-						// std::cout << "new request " << std::endl;
 						SetEvents(client.socket, POLLIN);
-						// std::cout << "POLLIN SET " << clientMap[fds[i].fd].socket << std::endl;
 					}
 					else {
-						// std::cout << "POLLIN" << std::endl;
-						// std::cout << "new request " << fds[i].fd << std::endl;
-						//mehdi aji
-						// char *buffer = new char[10000];
-						// std::string buffer = buffer_append(clientMap[fds[i].fd]);
-						//std::cout << " buffer  :  "  << buffer << std::endl;
-						// recv(client.socket, buffer, 1000, 0);
-						// if (recv(client.socket, buffer, 1000, MSG_DONTWAIT) < 0){
-						// 	// I need to create a method that takes the buffer and appends it to a string and then returns the string for the request to take place.
-						// 	// things to take notice of : need to append the buffer to the string and then check for the carriage return to not lose any extra data.
-						// 	// store the body in a seperate file no need to store it in the request class.
-
 						clientMap[fds[i].fd].request.init(server.server_list[server.index_server], clientMap[fds[i].fd]);
 						
 						
@@ -198,49 +147,24 @@ void Multiplexing::Start(Servers &server)
 							RemoveSocket(fds[i].fd);
 							continue ;
 						}
-						// 	std::cout << "errrr---------------------------" << std::endl;			
-						// 	exit(10);
-						// }
-						// req(req(buffer, server));
-						// std::cout << buffer << std::endl;
-						// req req(buffer, server.server_list[server.index_server]);
-						// std::cout << re << std::endl;
-						// re--;
-
-						// std::cout << "your flag == " << cur_server.flag << std::endl;
-						// exit(10);
-						// std::cout << "FLAG =  " << clientMap[fds[i].fd].request.flag << std::endl;
 						if (clientMap[fds[i].fd].request.flag == DONE){
-							// std::cout << "your flag == 1" << std::endl;
 							SetEvents(clientMap[fds[i].fd].socket, POLLOUT);
 							clientMap[fds[i].fd].response = Response(server.server_list[server.index_server], clientMap[fds[i].fd].request);
 						}
-						// std::cout << "POLLOUT SET " << clientMap[fds[i].fd].socket << std::endl;
-						// std::cout << "fds[i].fd " << fds[i].fd << std::endl;
-
 
 					}
 
 				}
 				else if (fds[i].revents & POLLOUT)
-				{	//NOPE , cant hear
-					std::cout << "response" << std::endl;
-
-					// char *res = "HTTP/1.1 200 OK \r\n\r\n"; 
-					// std::cout << send(clientMap[fds[i].fd].socket, clientMap[fds[i].fd].response.response_string.c_str(), clientMap[fds[i].fd].response.response_string.size(), 0) << std::endl;
-					// std::cout << clientMap[fds[i].fd].response.file.c_str() << std::endl;
-					// std::cout << ""
+				{
 					send(clientMap[fds[i].fd].socket, clientMap[fds[i].fd].response.response_string.c_str(), clientMap[fds[i].fd].response.response_string.size(), 0);
 
-					// send(client.socket, client.file.c_str(), client.body.size(), 0);
-					// SetEvents(client.socket, POLLIN);
 					if (close(fds[i].fd)) {
 						std::cerr << "close() failed. " << std::endl;
 						exit(1);
 					}
 					clientMap.erase(fds[i].fd);
 					RemoveSocket(fds[i].fd);
-					// exit(10);
 				}
 			re--;
 			}	

@@ -6,7 +6,7 @@
 /*   By: OMI <mcharouh@student.1337.ma>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/09/21 22:20:15 by OMI               #+#    #+#             */
-/*   Updated: 2023/09/26 13:33:22 by OMI              ###   ########.fr       */
+/*   Updated: 2023/10/04 19:48:35 by OMI              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,6 @@ void Response::File_append(){
     this->UP_path.append(this->uri);
     this->UP_path += name;
     this->UP_path += this->content_type;
-    // std::cout << "content type" << this->content_type << std::endl;
     std::ifstream file(this->Client_Name.c_str());
 
     file.seekg(0, std::ios::end);
@@ -46,8 +45,6 @@ void Response::File_append(){
 
     
     std::ofstream _ofile(this->UP_path.c_str());
-    // std::cout << "path : " << this->UP_path  << std::endl;
-    // std::cout << "bodyPOST SIZE : " << this->body.size() << std::endl;
     _ofile << file.rdbuf();
     _ofile.close();
     unlink(this->Client_Name.c_str());
@@ -60,7 +57,6 @@ void Response::reverse_MIME_lookup(){
        if (it->first == "Content-Type")
             this->MIME_type = it->second;
     }
-    // std::cout << "content typeee : " << this->MIME_type << std::endl;
 //IMAGES
     if (this->MIME_type == "image/jpeg\r")
         this->content_type = ".jpeg";
@@ -101,11 +97,9 @@ void Response::reverse_MIME_lookup(){
     else if (this->MIME_type == "text/plain")
         this->content_type = ".txt";
     
-    // else if ()
 }
 
 void Response::POST(ServerBlock &cur_server, req &request){
-    std::cout  << "-----POST-------" << std::endl;
     loc_match(this->uri, cur_server);    
     if (size_check(cur_server, request)){
         this->status_code = "413 Request Entity Too Large\r\n";
@@ -121,16 +115,10 @@ void Response::POST(ServerBlock &cur_server, req &request){
         initEnv(cur_server, request);
     }
     else {
-        std::cout << "YOU HAVE A FILE TO WORK WITH" << std::endl;
         reverse_MIME_lookup();
-        std::cout << "YOUR FILE TYPE : " << this->content_type << std::endl;
         selectUP_location(cur_server);
-        std::cout << "YOUR UP_path : " << this->UP_path << std::endl;
         File_append();
-        std::cout << "YOUR APPENDED FILE LENGTH : " << this->content_length << std::endl;
         this->status_code = "201 Created\r\n";
         response_generator();
     }
-    std::cout << "YOUR URI : " << this->uri << std::endl;
-    // (void) request;
 }
